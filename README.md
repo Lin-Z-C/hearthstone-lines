@@ -20,6 +20,7 @@ docs/                 ← GitHub Pages 发布目录（纯静态，可直接双�
   style.css
   app.js              ← 归一化 + 字面/拼音双通道打分 + 渲染 + 音频播放
   data.js             ← 构建产物：window.HS_DATA = { meta, lines }
+  data-py.js          ← 构建产物：window.HS_PY（每条台词的拼音，与 lines 下标一一对应）
   audio/              ← 语音 mp3（约 2.4 万个文件，~216MB）
 tools/
   build_data.py       ← 合并所有来源，生成 docs/data.js
@@ -113,3 +114,12 @@ git push -u origin main
 4. 等一两分钟，访问 `https://<你的用户名>.github.io/hearthstone-lines/`
 
 之后改了 `docs/` 下任何文件，`git add . && git commit && git push` 就会自动更新线上。
+
+### 加载提速与 CDN 固定版本（重要）
+
+- 页面用内联加载器按顺序取 `data.js` → `app.js` → `data-py.js`：`data.js` 到货即可做字面检索，拼音库随后补上同音字检索（首屏 gzip 约 1.85MB，比合并时少 0.8MB）。
+- 加载器优先走 jsDelivr（国内比 github.io 快数倍），失败或 4 秒内没有新数据就并行回退同源，谁先到用谁；一旦 CDN 不可用，后续文件直接走同源。
+- `docs/index.html` 里的 `CDN` 常量**固定到某个提交 SHA**（jsDelivr 对固定 SHA 缓存一年，不会出现新旧文件混用）。因此每次更新 `data.js` / `data-py.js` / `app.js` 后：
+  1. 先提交并推送这些内容文件，记下提交 SHA；
+  2. 把 `index.html` 里 `@<SHA>` 改成新的 SHA，再提交推送一次。
+- `file://` 双击打开时走普通 `<script>` 加载，不走 CDN。
