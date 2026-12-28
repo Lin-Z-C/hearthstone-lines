@@ -28,7 +28,7 @@ tools/
   wiki/               ← 维基抓取 / 音频下载 / 转码 脚本（维护用，见下）
 data_src/             ← 中间数据（大多不进 git，见下）
   wiki_voice.json     ← 维基语音台词（3.2MB，**已提交**）
-  cards_zhcn.json / cards_enus.json   ← 卡牌名映射（HearthstoneJSON，可按 README 命令下载）
+  cards_zhcn.json / cards_enus.json / cards_zhtw.json   ← 卡牌名映射与简/繁卡牌趣闻（HearthstoneJSON，可按 README 命令下载）
   wiki_raw.jsonl      ← 维基抓取原始 wikitext（~26MB，不进 git）
 .tmp/                 ← 临时产物，不进 git
 ```
@@ -96,6 +96,7 @@ python tools/build_data.py
 ```bash
 curl -s https://api.hearthstonejson.com/v1/latest/zhCN/cards.json -o data_src/cards_zhcn.json
 curl -s https://api.hearthstonejson.com/v1/latest/enUS/cards.json -o data_src/cards_enus.json
+curl -s https://api.hearthstonejson.com/v1/latest/zhTW/cards.json -o data_src/cards_zhtw.json   # 卡牌趣闻的繁体版本
 ```
 
 ## 部署到 GitHub Pages
