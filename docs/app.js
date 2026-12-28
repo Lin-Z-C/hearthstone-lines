@@ -71,7 +71,7 @@
       var r = src[i];
       var p = r[5] || '';
       items[i] = {
-        t: r[0], n: r[1], k: r[2], g: r[3], s: r[4],
+        t: r[0], n: r[1], k: r[2], g: r[3], s: r[4], a: r[6] || '',
         p: p, pp: ' ' + p + ' ', pl: p ? p.split(' ').length : 0,
         m: normalize(r[0])
       };
@@ -122,6 +122,9 @@
     return n;
   }
 
+  var ICON_PLAY = '<svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var ICON_PAUSE = '<svg class="ic-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+
   function initUI() {
     var data = global.HS_DATA;
     if (!data) return;
@@ -138,8 +141,9 @@
     var $stats = document.getElementById('stats');
 
     if ($stats) {
+      var audioNote = meta.audioLines ? (' · ' + meta.audioLines.toLocaleString() + ' 条带语音') : '';
       $stats.textContent = '已收录 ' + (meta.total || data.lines.length).toLocaleString() +
-        ' 条台词 · 英雄皮肤 / 表情 / 冒险首领 / 教程 · 数据生成于 ' + (meta.builtAt || '');
+        ' 条台词' + audioNote + ' · 英雄皮肤 / 表情 / 冒险首领 / 随从 / 教程 · 数据生成于 ' + (meta.builtAt || '');
     }
 
     EXAMPLES.forEach(function (ex) {
@@ -207,7 +211,20 @@
         li.appendChild(score);
 
         var body = el('div', 'body');
-        body.appendChild(el('p', 'line', it.t));
+        var lineRow = el('div', 'line-row');
+        lineRow.appendChild(el('p', 'line', it.t));
+        if (it.a) {
+          var playBtn = el('button', 'play');
+          playBtn.type = 'button';
+          playBtn.title = '播放语音';
+          playBtn.setAttribute('aria-label', '播放语音');
+          playBtn.innerHTML = ICON_PLAY + ICON_PAUSE;
+          (function (b, item) {
+            b.addEventListener('click', function () { togglePlay(b, item); });
+          })(playBtn, it);
+          lineRow.appendChild(playBtn);
+        }
+        body.appendChild(lineRow);
 
         var metaRow = el('div', 'meta');
         var who = el('span', 'who' + (it.n ? '' : ' unknown'), it.n || '未知角色');
@@ -220,6 +237,85 @@
         li.appendChild(body);
         $list.appendChild(li);
       }
+    }
+
+    /* ---------- 音频播放（同一时间只播一条；音频打包在 audio/pack-NN.bin，用 HTTP Range 按需取）---------- */
+    var audioEl = new Audio();
+    audioEl.preload = 'none';
+    var curBtn = null, curToken = 0, audioUrlCache = {};
+
+    function resetBtn() {
+      if (curBtn) {
+        curBtn.classList.remove('playing', 'loading');
+        curBtn.setAttribute('aria-label', '播放语音');
+        curBtn.title = '播放语音';
+        curBtn = null;
+      }
+    }
+    audioEl.addEventListener('ended', resetBtn);
+    audioEl.addEventListener('error', function () {
+      if (curBtn) {
+        curBtn.classList.remove('playing', 'loading');
+        curBtn.classList.add('failed');
+        curBtn.title = '语音加载失败';
+        curBtn = null;
+      }
+    });
+
+    function fetchAudioUrl(id) {
+      if (audioUrlCache[id]) return Promise.resolve(audioUrlCache[id]);
+      var meta = (global.HS_AUDIO || {})[id];
+      if (!meta) return Promise.reject(new Error('no audio meta'));
+      var url = 'audio/pack-' + ('0' + meta[0]).slice(-2) + '.bin';
+      var start = meta[1], len = meta[2];
+      return fetch(url, { headers: { Range: 'bytes=' + start + '-' + (start + len - 1) } }).then(function (r) {
+        if (r.status === 206) return r.arrayBuffer();
+        if (r.ok) return r.arrayBuffer().then(function (b) { return b.slice(start, start + len); });
+        throw new Error('http ' + r.status);
+      }).then(function (buf) {
+        var u = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+        audioUrlCache[id] = u;
+        return u;
+      });
+    }
+
+    function togglePlay(btn, it) {
+      // 再点同一条正在播的：暂停
+      if (curBtn === btn && !audioEl.paused) {
+        audioEl.pause();
+        btn.classList.remove('playing');
+        btn.setAttribute('aria-label', '播放语音');
+        btn.title = '播放语音';
+        return;
+      }
+      // 同一条暂停后继续
+      if (curBtn === btn && audioEl.src) {
+        btn.classList.add('playing');
+        btn.setAttribute('aria-label', '暂停语音');
+        btn.title = '暂停语音';
+        audioEl.play().catch(function () {});
+        return;
+      }
+      if (curBtn && curBtn !== btn) { audioEl.pause(); resetBtn(); }
+      curBtn = btn;
+      btn.classList.remove('failed');
+      btn.classList.add('loading', 'playing');
+      btn.setAttribute('aria-label', '暂停语音');
+      btn.title = '暂停语音';
+      var token = ++curToken;
+      fetchAudioUrl(it.a).then(function (u) {
+        if (token !== curToken || !curBtn) return;
+        audioEl.src = u;
+        return audioEl.play();
+      }).then(function () {
+        if (token === curToken) btn.classList.remove('loading');
+      }).catch(function () {
+        if (token !== curToken) return;
+        btn.classList.remove('loading', 'playing');
+        btn.classList.add('failed');
+        btn.title = location.protocol === 'file:' ? '本地双击模式无法加载音频，请用线上链接或本地服务器' : '语音加载失败';
+        curBtn = null;
+      });
     }
 
     var timer = null;

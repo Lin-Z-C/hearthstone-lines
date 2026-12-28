@@ -399,11 +399,21 @@ def load_rows(fn):
     return rows
 
 
+def safe_audio(aid: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_\-]", "_", aid)
+
+
 def main():
     t0 = time.time()
     zh, en2zh = load_cards()
+    packidx = ROOT / "docs" / "audio" / "packidx.js"
+    audio_set = set()
+    if packidx.exists():
+        pj = packidx.read_text(encoding="utf-8").strip()
+        audio_set = set(json.loads(pj[len("window.HS_AUDIO="):].rstrip(";")).keys())
+
     lines = []
-    stats = {"empty_norm": 0, "by_src": {}, "name_empty": 0, "name_english": Counter()}
+    stats = {"empty_norm": 0, "by_src": {}, "name_empty": 0, "name_english": Counter(), "audio": 0}
 
     sources = [
         ("GAMEPLAY_AUDIO.txt", 1, parse_gameplay),
@@ -421,13 +431,67 @@ def main():
                 stats["empty_norm"] += 1
                 continue
             py = to_py(m)
-            lines.append([disp, name, kind, tag, sid, py])
+            ab = safe_audio(tag.replace(" ", ""))
+            af = ab if ab in audio_set else ""
+            if af:
+                stats["audio"] += 1
+            lines.append([disp, name, kind, tag, sid, py, af])
             if not name:
                 stats["name_empty"] += 1
             elif not re.search(r"[\u4e00-\u9fff]", name):
                 stats["name_english"][name] += 1
             n_src += 1
         stats["by_src"][fn] = n_src
+
+    # ---- 维基补充：普通随从 / 法术 / 首领台词（带音频） ----
+    n_wiki = 0
+    n_wiki_dup = 0
+    local_tags = set(x[3].replace(" ", "") for x in lines)
+    seen_zh = set()
+    for x in lines:  # 本地已有的台词文本（按 归一化文本+角色名）用于去重
+        seen_zh.add((re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", x[0].lower()), x[1]))
+    wiki_path = ROOT / "data_src" / "wiki_voice.json"
+    if wiki_path.exists():
+        wiki_items = json.load(open(wiki_path, encoding="utf-8"))
+        # 本地台词若没有 TAG 音频，可按（归一化文本 + 角色名）去维基找同句音频
+        wiki_by_text = {}
+        for it in wiki_items:
+            zt = (it.get("t") or "").strip()
+            if not zt:
+                continue
+            k = (re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", zt.lower()), it.get("n", ""))
+            if k not in wiki_by_text:
+                wiki_by_text[k] = safe_audio((it.get("a") or "").strip())
+        for x in lines:
+            if x[6]:
+                continue
+            af = wiki_by_text.get((re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", x[0].lower()), x[1]), "")
+            if af and af in audio_set:
+                x[6] = af
+                stats["audio"] += 1
+        for it in wiki_items:
+            aid = (it.get("a") or "").strip()
+            if not aid or aid in local_tags:
+                continue  # 本地数据里已有同一条语音，音频已挂到本地那条
+            zh_text = (it.get("t") or "").strip()
+            if not zh_text:
+                continue
+            key = (zh_text, it.get("n", ""))
+            if key in seen_zh:
+                n_wiki_dup += 1
+                continue
+            seen_zh.add(key)
+            m = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", zh_text.lower())
+            if not m:
+                continue
+            af = safe_audio(aid)
+            if af not in audio_set:
+                af = ""
+            lines.append([zh_text, it.get("n", ""), it.get("k", "其他"), aid, 4, to_py(m), af])
+            if af:
+                stats["audio"] += 1
+            n_wiki += 1
+    stats["by_src"]["wiki_voice.json"] = n_wiki
 
     meta = {
         "total": len(lines),
@@ -436,17 +500,18 @@ def main():
         "nameEmpty": stats["name_empty"],
         "nameEnglish": sum(stats["name_english"].values()),
         "emptySkipped": stats["empty_norm"],
-        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程"},
+        "audioLines": stats["audio"],
+        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基"},
         "py": CHAR_PY,
     }
     payload = "window.HS_DATA=" + json.dumps({"meta": meta, "lines": lines}, ensure_ascii=False, separators=(",", ":")) + ";\n"
     OUT.write_text(payload, encoding="utf-8")
 
     print("总条数:", len(lines), "| 用时 %.1fs" % (time.time() - t0))
-    print("各来源:", stats["by_src"])
+    print("各来源:", stats["by_src"], "| 维基去重跳过:", n_wiki_dup)
+    print("带音频的台词条数:", stats["audio"], "/", len(lines))
     print("角色名为空:", stats["name_empty"], "| 仍是英文的台词条数:", sum(stats["name_english"].values()),
           "(%.1f%%)" % (100 * sum(stats["name_english"].values()) / max(1, len(lines))))
-    print("英文名 top20:", stats["name_english"].most_common(20))
     print("类型分布:", Counter(x[2] for x in lines).most_common(12))
     print("输出:", OUT, "%.1f MB" % (OUT.stat().st_size / 1e6))
 

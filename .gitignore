@@ -2,7 +2,8 @@
 .tmp/
 
 # 卡牌名映射缓存（体积大，可由 README 中的命令重新下载）
-data_src/
+data_src/*
+!data_src/wiki_voice.json
 
 # 助手工作区记录
 .workbuddy/

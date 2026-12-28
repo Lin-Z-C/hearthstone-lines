@@ -1,8 +1,10 @@
 # 炉石台词查询
 
-输入一句印象中的《炉石传说》台词，帮你定位它出自哪张卡、哪个角色。纯静态网页，检索在浏览器里完成，可以离线双击打开，也能直接托管到 GitHub Pages 分享链接。
+输入一句印象中的《炉石传说》台词，帮你定位它出自哪张卡、哪个角色，并且能**直接播放这句台词的语音**。纯静态网页，检索在浏览器里完成，可以离线双击打开，也能直接托管到 GitHub Pages 分享链接。
 
 **在线地址：<https://lin-z-c.github.io/hearthstone-lines/>**（支持 `?q=台词` 直接分享一次查询）
+
+目前收录约 **4.3 万条**台词，其中约 **2.5 万条带语音**（可播放的条目右侧有 ▶ 按钮）。
 
 ## 在线体验 / 本地打开
 
@@ -16,14 +18,38 @@
 docs/                 ← GitHub Pages 发布目录（纯静态，可直接双击打开）
   index.html
   style.css
-  app.js              ← 归一化 + 字面/拼音双通道打分 + 渲染
+  app.js              ← 归一化 + 字面/拼音双通道打分 + 渲染 + 音频播放
   data.js             ← 构建产物：window.HS_DATA = { meta, lines }
+  audio/              ← 语音 mp3（约 2.4 万个文件，~216MB）
 tools/
-  build_data.py       ← 从本地炉石客户端 Strings 文本生成 docs/data.js
+  build_data.py       ← 合并所有来源，生成 docs/data.js
+  parse_wiki.py       ← 解析维基 wikitext → data_src/wiki_voice.json
   test_search.js      ← Node 回归脚本（可选，验证检索效果）
-data_src/             ← 卡牌名映射缓存（不进 git，见下方下载命令）
+  wiki/               ← 维基抓取 / 音频下载 / 转码 脚本（维护用，见下）
+data_src/             ← 中间数据（大多不进 git，见下）
+  wiki_voice.json     ← 维基语音台词（3.2MB，**已提交**）
+  cards_zhcn.json / cards_enus.json   ← 卡牌名映射（HearthstoneJSON，可按 README 命令下载）
+  wiki_raw.jsonl      ← 维基抓取原始 wikitext（~26MB，不进 git）
 .tmp/                 ← 临时产物，不进 git
 ```
+
+## 数据来源
+
+| 来源 | 内容 | 条目 |
+|---|---|---|
+| 客户端 `Strings/zhCN/{GAMEPLAY,MISSION,TUTORIAL}_AUDIO.txt` | 英雄 / 皮肤语音与表情、冒险模式首领、教程 | 35,440 |
+| [炉石传说中文维基](https://wiki.ifindhs.com) 卡牌页「语音」表 | 普通随从 / 法术 / 地标的登场、攻击、死亡、触发、对战彩蛋等；另有少量英雄/皮肤补充 | 新增 7,443 |
+| 维基同页面的音频文件（`images/` 下的 ogg） | 转码为单声道 22.05kHz 24kbps MP3，共 24,335 个 | 覆盖 25,312 条台词 |
+
+维基那 7,443 条也附带角色中文名（页面名）与音频 id；同一段的英雄/皮肤语音优先用本地那条（音频按 TAG 或「文本+角色名」挂上去）。
+
+### 覆盖范围与已知短板
+
+- 绝大多数有语音的条目（台词 / 表情 / 登场 / 攻击 / 死亡 / 首领）都能查到并试听
+- 约 556 个维基登记的音频在维基上没传文件，这些条目只有文字、没有 ▶
+- 仍有约 5.6% 的条目角色名显示为英文或内部 ID（很新的皮肤、部分冒险代号，HearthstoneJSON 只更新到泰坦版本）
+- 约 2,000 条维基台词未识别出中文类型，归为「其他」
+- 台词与语音版权归暴雪娱乐所有，本项目仅作爱好者学习交流使用，请勿商用
 
 ## 检索怎么做的
 
@@ -34,31 +60,43 @@ data_src/             ← 卡牌名映射缓存（不进 git，见下方下载�
    - ≥ 78%：很可能就是这句
    - 42% – 78%：疑似台词
    - < 42%：未找到（附最接近的几条，仅作参考）
+5. 带音频的条目录制 `audio/<id>.mp3` 路径，点击 ▶ 播放（同一时间只播一条）
 
 ## 重新生成数据
 
-`docs/data.js` 已随仓库提供，一般不用重新生成；客户端更新了台词想刷新时：
+`docs/data.js` 与 `docs/audio/` 已随仓库提供，一般不用重新生成。
+
+### A. 只重建 data.js（台词 / 音频清单变了，但音频文件不用动）
 
 ```bash
-# 1. 可选：更新卡牌名映射（HearthstoneJSON）
-curl -s https://api.hearthstonejson.com/v1/latest/zhCN/cards.json -o data_src/cards_zhcn.json
-curl -s https://api.hearthstonejson.com/v1/latest/enUS/cards.json -o data_src/cards_enus.json
+python tools/build_data.py        # 需要 pypinyin
+```
 
-# 2. 需要 pypinyin（装进你自己的 Python）
-python -m pip install pypinyin
+依赖：`data_src/wiki_voice.json`（已提交）、`data_src/cards_*.json`（按下方命令下载）、本机客户端 `D:/hearthstone/Hearthstone/Strings/zhCN/`、`docs/audio/`（判断哪些 id 有音频）。
 
-# 3. 生成 docs/data.js（默认读 D:/hearthstone/Hearthstone/Strings/zhCN）
+### B. 从零更新维基数据与音频（维护用，约 1–2 小时）
+
+```bash
+# 0) 装依赖：Node + Chrome + npm i puppeteer-core；Python 装 requests / imageio-ffmpeg / pypinyin
+# 1) 抓维基（约 10 分钟；可中断续跑）
+node tools/wiki/scrape_wiki.js
+# 2) 解析成 wiki_voice.json
+python tools/parse_wiki.py
+# 3) 取 Anubis 会话 cookie（用 Chrome 过反爬），再批量下载 ogg（约 1 小时，约 640MB 到 .tmp/audio_raw）
+node tools/wiki/get_cookie.js
+python tools/wiki/download_audio.py
+# 4) 转码成 mp3 → docs/audio/
+python tools/wiki/encode_audio.py
+# 5) 重建 data.js
 python tools/build_data.py
 ```
 
-数据来源：本地客户端 `Strings/zhCN/{GAMEPLAY,MISSION,TUTORIAL}_AUDIO.txt`，共约 3.5 万条官方中文台词文本。
+卡牌名映射（可选更新，卡牌新版本时用）：
 
-### 覆盖范围与已知短板
-
-- 有：英雄 / 皮肤语音、英雄表情、冒险模式首领、教程台词
-- 没有：普通随从、法术的入场 / 攻击 / 死亡语音文本（客户端里只有音频、没有官方字幕，所以查不到“我是火车王”这类随从台词；其中「火车王」皮肤版能查到）
-- 约 12% 的条目没有中文角色名（新皮肤 / 冒险代号尚未被 HearthstoneJSON 收录），会显示内部 ID 或英文名
-- 台词文本版权归暴雪娱乐所有，本项目仅作爱好者检索使用，请勿商用
+```bash
+curl -s https://api.hearthstonejson.com/v1/latest/zhCN/cards.json -o data_src/cards_zhcn.json
+curl -s https://api.hearthstonejson.com/v1/latest/enUS/cards.json -o data_src/cards_enus.json
+```
 
 ## 部署到 GitHub Pages
 
@@ -66,10 +104,6 @@ python tools/build_data.py
 2. 推上去：
 
 ```bash
-git init
-git add .
-git commit -m "炉石台词查询"
-git branch -M main
 git remote add origin https://github.com/<你的用户名>/hearthstone-lines.git
 git push -u origin main
 ```

@@ -8,14 +8,17 @@ const S = require(path.join(root, 'docs', 'app.js'));
 
 const t0 = Date.now();
 const idx = S.buildIndex(window.HS_DATA);
-console.log('index built:', idx.items.length, 'lines in', Date.now() - t0, 'ms');
+console.log('index built:', idx.items.length, 'lines,', idx.items.filter(x => x.a).length, 'with audio in', Date.now() - t0, 'ms');
 
 const cases = [
   ['面对加拉克苏斯吧', '命中'],
   ['打的不错', '命中'],
   ["Lok'tar", '命中'],
   ['加拉克苏思', '命中'],
-  ['我带来了生命', '疑似'],
+  ['我带来了生命', '命中'],
+  ['末日降临', '命中'],
+  ['火球术', '命中'],
+  ['我是火车王', '命中'],
   ['迅雷不及掩耳', '未找到'],
   ['完全不存在的一句话哈哈', '未找到']
 ];
@@ -30,6 +33,6 @@ for (const [q, expect] of cases) {
   console.log(`${flag} [${tier}] ${q} (${ms.toFixed(0)}ms, ${res.hits.length} hits)`);
   res.hits.slice(0, 3).forEach(h => {
     const it = idx.items[h.i];
-    console.log('    ', Math.round(h.s * 100) + '%', '|', it.t.replace(/\n/g, ' ').slice(0, 26), '|', it.n, '|', it.k);
+    console.log('    ', Math.round(h.s * 100) + '%', '|', it.t.replace(/\n/g, ' ').slice(0, 26), '|', it.n, '|', it.k, '|', it.a ? '▶' + it.a.slice(0, 34) : '(无音频)');
   });
 }
