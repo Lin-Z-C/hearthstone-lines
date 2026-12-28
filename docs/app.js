@@ -76,21 +76,88 @@
         m: normalize(r[0])
       };
     }
-    return { items: items, pyMap: pyMap, meta: data.meta || {} };
+    return { items: items, pyMap: pyMap, meta: data.meta || {}, postings: null };
   }
 
-  function query(idx, raw) {
+  /* 倒排索引：字面 2-gram → 条目号；拼音音节 2-gram → 条目号。
+     异步分块构建，构建完成前 query 自动走全量扫描的旧路径。 */
+  function buildPostings(idx, sync) {
+    var items = idx.items, n = items.length;
+    var litMap = new Map(), pyBgMap = new Map();
+    var done = 0, CHUNK = 4000;
+
+    function run() {
+      var end = Math.min(done + CHUNK, n);
+      for (var i = done; i < end; i++) {
+        var m = items[i].m;
+        for (var j = 0; j < m.length - 1; j++) {
+          var bg = m.slice(j, j + 2);
+          var a = litMap.get(bg);
+          if (!a) { a = []; litMap.set(bg, a); }
+          if (a[a.length - 1] !== i) a.push(i);
+        }
+        var p = items[i].p;
+        if (p) {
+          var syl = p.split(' ');
+          for (var k = 0; k < syl.length - 1; k++) {
+            var sb = syl[k] + ' ' + syl[k + 1];
+            var b = pyBgMap.get(sb);
+            if (!b) { b = []; pyBgMap.set(sb, b); }
+            if (b[b.length - 1] !== i) b.push(i);
+          }
+        }
+      }
+      done = end;
+      if (done < n) {
+        if (sync) run(); else setTimeout(run, 0);
+      } else {
+        idx.postings = {
+          litMap: litMap, pyBgMap: pyBgMap,
+          cntL: new Uint16Array(n), cntP: new Uint16Array(n), best: new Float64Array(n)
+        };
+      }
+    }
+    run();
+  }
+
+  function schedulePostings(idx) {
+    if (typeof setTimeout !== 'function' || idx.postings || idx._building) return;
+    idx._building = true;
+    var start = function () {
+      idx._building = false;
+      if (!idx.postings) buildPostings(idx, false);
+    };
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(start, { timeout: 900 });
+    } else {
+      setTimeout(start, 80);
+    }
+  }
+
+  /* 旧的全量扫描：用于倒排索引尚未构建完成时 */
+  function querySlow(idx, raw) {
     var qn = normalize(raw);
     if (!qn) return { qn: '', hits: [] };
     var syl = toSyllables(qn, idx.pyMap);
     var sylBg = [];
     for (var k = 0; k < syl.length - 1; k++) sylBg.push(syl[k] + ' ' + syl[k + 1]);
     var qbg = bigrams(qn);
+    var joined = syl.join(' ');
     var items = idx.items, out = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       var a = fieldScore(qn, qbg, it.m);
-      var b = pinyinScore(syl, sylBg, it) * 0.97; // 拼音略降权
+      var b = 0;
+      if (syl.length) {
+        if (it.pp.indexOf(' ' + joined + ' ') !== -1) {
+          b = composeScore(syl.length, it.pl, 0, 1, true);
+        } else if (syl.length > 1 && it.pl) {
+          var hit = 0;
+          for (var h = 0; h < sylBg.length; h++) if (it.pp.indexOf(' ' + sylBg[h] + ' ') !== -1) hit++;
+          b = composeScore(syl.length, it.pl, hit, sylBg.length, false);
+        }
+        b *= 0.97;
+      }
       var s = a > b ? a : b;
       if (s >= MIN_SHOW) out.push({ i: i, s: s, m: it.m.length });
     }
@@ -98,10 +165,97 @@
     return { qn: qn, hits: out.slice(0, 8) };
   }
 
+  /* 走倒排索引的查询 */
+  function queryFast(idx, raw) {
+    var qn = normalize(raw);
+    if (!qn) return { qn: '', hits: [] };
+    var items = idx.items, n = items.length;
+    var syl = toSyllables(qn, idx.pyMap);
+
+    // 单字（或单音节拼音）无法用 2-gram 倒排，退回扫描
+    if (qn.length === 1 || syl.length === 1) return querySlow(idx, raw);
+
+    var P = idx.postings;
+    var cntL = P.cntL, cntP = P.cntP, best = P.best;
+    var touchedL = [], touchedP = [], touchedAll = [];
+
+    // 字面 2-gram 聚合（查询里重复的 bigram 记权重）
+    var qbg = bigrams(qn), totalL = qbg.length;
+    var agg = new Map();
+    for (var a = 0; a < qbg.length; a++) agg.set(qbg[a], (agg.get(qbg[a]) || 0) + 1);
+    agg.forEach(function (w, bg) {
+      var post = P.litMap.get(bg);
+      if (!post) return;
+      for (var k = 0; k < post.length; k++) {
+        var i = post[k];
+        if (cntL[i] === 0) touchedL.push(i);
+        cntL[i] += w;
+      }
+    });
+
+    // 拼音音节 2-gram
+    var sylBg = [], totalP = syl.length - 1;
+    for (var b = 0; b < totalP; b++) sylBg.push(syl[b] + ' ' + syl[b + 1]);
+    var aggP = new Map();
+    for (var c = 0; c < sylBg.length; c++) aggP.set(sylBg[c], (aggP.get(sylBg[c]) || 0) + 1);
+    aggP.forEach(function (w, bg) {
+      var post = P.pyBgMap.get(bg);
+      if (!post) return;
+      for (var k = 0; k < post.length; k++) {
+        var i = post[k];
+        if (cntP[i] === 0) touchedP.push(i);
+        cntP[i] += w;
+      }
+    });
+
+    var joined = syl.join(' ');
+    for (var x = 0; x < touchedL.length; x++) {
+      var i = touchedL[x], it = items[i], L = it.m.length, s;
+      if (cntL[i] === totalL && it.m.indexOf(qn) !== -1) {
+        s = composeScore(qn.length, L, 0, totalL, true);
+      } else {
+        s = composeScore(qn.length, L, cntL[i], totalL, false);
+      }
+      if (s >= MIN_SHOW) { best[i] = s; touchedAll.push(i); }
+    }
+    for (var y = 0; y < touchedP.length; y++) {
+      var j = touchedP[y], jt = items[j], pl = jt.pl;
+      if (!pl) continue;
+      var ps;
+      if (cntP[j] === totalP && jt.pp.indexOf(' ' + joined + ' ') !== -1) {
+        ps = composeScore(syl.length, pl, 0, totalP, true);
+      } else {
+        ps = composeScore(syl.length, pl, cntP[j], totalP, false);
+      }
+      ps *= 0.97;
+      if (ps >= MIN_SHOW && ps > best[j]) {
+        if (best[j] === 0) touchedAll.push(j);
+        best[j] = ps;
+      }
+    }
+
+    var out = [];
+    for (var z = 0; z < touchedAll.length; z++) {
+      var ii = touchedAll[z];
+      out.push({ i: ii, s: best[ii], m: items[ii].m.length });
+      best[ii] = 0;
+    }
+    for (var r1 = 0; r1 < touchedL.length; r1++) cntL[touchedL[r1]] = 0;
+    for (var r2 = 0; r2 < touchedP.length; r2++) cntP[touchedP[r2]] = 0;
+    out.sort(function (p1, p2) { return p2.s - p1.s || p1.m - p2.m || p1.i - p2.i; });
+    return { qn: qn, hits: out.slice(0, 8) };
+  }
+
+  function query(idx, raw) {
+    return idx.postings ? queryFast(idx, raw) : querySlow(idx, raw);
+  }
+
   var api = {
     normalize: normalize,
     toSyllables: toSyllables,
     buildIndex: buildIndex,
+    buildPostings: buildPostings,
+    schedulePostings: schedulePostings,
     query: query,
     HIT_THRESHOLD: HIT_THRESHOLD,
     MAYBE_THRESHOLD: MAYBE_THRESHOLD
@@ -129,6 +283,7 @@
     var data = global.HS_DATA;
     if (!data) return;
     var idx = buildIndex(data);
+    schedulePostings(idx);
     var meta = data.meta || {};
 
     var $q = document.getElementById('q');
@@ -262,8 +417,29 @@
       }
     });
 
+    var audioIdxLoading = null;
+    function ensureAudioIndex() {
+      if (global.HS_AUDIO) return Promise.resolve(global.HS_AUDIO);
+      if (audioIdxLoading) return audioIdxLoading;
+      if (location.protocol === 'file:') return Promise.reject(new Error('audio unavailable on file://'));
+      audioIdxLoading = new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = 'audio/packidx.js';
+        sc.onload = function () { if (global.HS_AUDIO) resolve(global.HS_AUDIO); else reject(new Error('bad audio idx')); };
+        sc.onerror = function () { audioIdxLoading = null; reject(new Error('audio idx load failed')); };
+        document.head.appendChild(sc);
+      });
+      return audioIdxLoading;
+    }
+
     function fetchAudioUrl(id) {
       if (audioUrlCache[id]) return Promise.resolve(audioUrlCache[id]);
+      return ensureAudioIndex().then(function () {
+        return fetchAudioUrlReady(id);
+      });
+    }
+
+    function fetchAudioUrlReady(id) {
       var meta = (global.HS_AUDIO || {})[id];
       if (!meta) return Promise.reject(new Error('no audio meta'));
       var url = 'audio/pack-' + ('0' + meta[0]).slice(-2) + '.bin';
@@ -336,7 +512,7 @@
     $q.addEventListener('input', function () {
       clearTimeout(timer);
       $clear.hidden = !$q.value;
-      timer = setTimeout(run, 120);
+      timer = setTimeout(run, 80);
     });
     $q.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { $q.value = ''; run(); }
