@@ -4,6 +4,9 @@
 # 卡牌名映射缓存（体积大，可由 README 中的命令重新下载）
 data_src/
 
+# 助手工作区记录
+.workbuddy/
+
 # 系统 / 编辑器杂项
 .DS_Store
 Thumbs.db
