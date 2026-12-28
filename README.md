@@ -123,3 +123,10 @@ git push -u origin main
   1. 先提交并推送这些内容文件，记下提交 SHA；
   2. 把 `index.html` 里 `@<SHA>` 改成新的 SHA，再提交推送一次。
 - `file://` 双击打开时走普通 `<script>` 加载，不走 CDN。
+
+### 语音播放提速
+
+- 每条台词的语音位置（`包号:偏移:长度`）由 `tools/build_data.py` 从 `docs/audio/packidx.js` 写进 `docs/data.js`，页面点击 ▶ 时**不再单独下载 `packidx.js`**（`packidx.js` 只在重建数据时用）。
+- 结果渲染后 350ms 自动预取前 3 条语音（每条十几 KB），点 ▶ 基本秒播。
+- 语音分片来源见 `docs/app.js` 里的 `AUDIO_BASES`：先试 GitHub 镜像（`gh-proxy.com` / `ghfast.top`），失败、6 秒超时或返回长度不符就回退到同源。不想用第三方镜像，删掉数组前两项即可。
+- 音频包（`docs/audio/pack-*.bin`，共 ~216MB）超过 jsDelivr 的仓库体积上限，所以语音不走 jsDelivr。
