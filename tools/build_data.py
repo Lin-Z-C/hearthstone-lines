@@ -526,6 +526,21 @@ def main():
     stats["by_src"]["flavor_cn"] = n_fl_cn
     stats["by_src"]["flavor_tw"] = n_fl_tw
 
+    # ---- 手工补充（玩家提供 / 官方文本表未收录的语音） ----
+    n_manual = 0
+    manual_path = ROOT / "data_src" / "manual_lines.json"
+    if manual_path.exists():
+        for it in json.load(open(manual_path, encoding="utf-8")):
+            txt = (it.get("text") or "").strip()
+            if not txt:
+                continue
+            m = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", txt.lower())
+            if not m:
+                continue
+            lines.append([txt, it.get("name", ""), it.get("kind", "其他"), it.get("tag", "MANUAL"), 7, to_py(m), ""])
+            n_manual += 1
+    stats["by_src"]["manual_lines.json"] = n_manual
+
     meta = {
         "total": len(lines),
         "bySrc": stats["by_src"],
@@ -534,7 +549,7 @@ def main():
         "nameEnglish": sum(stats["name_english"].values()),
         "emptySkipped": stats["empty_norm"],
         "audioLines": stats["audio"],
-        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基", "5": "卡牌趣闻", "6": "卡牌趣闻·繁中"},
+        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基", "5": "卡牌趣闻", "6": "卡牌趣闻·繁中", "7": "酒馆战棋"},
         "py": CHAR_PY,
     }
     payload = "window.HS_DATA=" + json.dumps({"meta": meta, "lines": lines}, ensure_ascii=False, separators=(",", ":")) + ";\n"
