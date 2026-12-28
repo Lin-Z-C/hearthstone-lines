@@ -280,3 +280,10 @@ h1 {
   .line { font-size: 17px; }
   .play { width: 32px; height: 32px; }
 }
+
+/* 拼音库加载提示 */
+.pynote {
+  margin: 10px 2px 0;
+  font-size: 12.5px;
+  color: #9a8f7a;
+}

@@ -4,6 +4,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 global.window = global;
 require(path.join(root, 'docs', 'data.js'));
+require(path.join(root, 'docs', 'data-py.js'));
 const S = require(path.join(root, 'docs', 'app.js'));
 
 const t0 = Date.now();

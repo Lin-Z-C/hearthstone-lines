@@ -48,6 +48,7 @@
      （旧方案建索引会卡主线程 ~0.7s、占 ~100MB 内存）。 */
   function buildIndex(data) {
     var src = data.lines, pyMap = (data.meta && data.meta.py) || {};
+    var pyArr = global.HS_PY || null; // 拼音文件（data-py.js）到货后才有；没到时只做字面匹配
     var n = src.length;
     var items = new Array(n);
     var litParts = new Array(n), pyParts = new Array(n);
@@ -55,7 +56,7 @@
     var lpos = 0, ppos = 0;
     for (var i = 0; i < n; i++) {
       var r = src[i];
-      var p = r[5] || '';
+      var p = (pyArr && pyArr[i]) || r[5] || '';
       var pp = ' ' + p + ' ';
       var m = normalize(r[0]);
       items[i] = {
@@ -73,7 +74,8 @@
       pyBlob: pyParts.join('\u0002') + '\u0002',
       litOffsets: litOffsets, pyOffsets: pyOffsets,
       cntL: new Uint16Array(n), cntP: new Uint16Array(n),
-      best: new Float64Array(n), seen: new Int32Array(n), seenId: 0
+      best: new Float64Array(n), seen: new Int32Array(n), seenId: 0,
+      hasPy: !!(pyArr && pyArr.length)
     };
   }
 
@@ -225,6 +227,7 @@
     var $clear = document.getElementById('clear');
     var $hint = document.getElementById('hint');
     var $loading = document.getElementById('loading');
+    var $pynote = document.getElementById('pynote');
     var $verdict = document.getElementById('verdict');
     var $verdictText = document.getElementById('verdictText');
     var $list = document.getElementById('list');
@@ -254,6 +257,7 @@
       var res = query(idx, $q.value);
       $list.textContent = '';
       $clear.hidden = !$q.value;
+      if ($pynote) $pynote.hidden = !res.qn || idx.hasPy;
 
       if (!res.qn) {
         $hint.hidden = false;
@@ -466,6 +470,14 @@
       run();
       $q.focus();
     });
+
+    // 拼音文件（data-py.js）到货后重建索引并重跑当前查询
+    global.__HS_ON_PY = function () {
+      idx = buildIndex(data);
+      if ($pynote) $pynote.hidden = true;
+      render();
+    };
+    if (!idx.hasPy && typeof global.__HS_PY_LOAD === 'function') global.__HS_PY_LOAD();
 
     // 预填 ?q= 参数
     var m = /[?&]q=([^&]*)/.exec(location.search);
