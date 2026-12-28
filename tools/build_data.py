@@ -408,9 +408,11 @@ def main():
     zh, en2zh = load_cards()
     packidx = ROOT / "docs" / "audio" / "packidx.js"
     audio_set = set()
+    audio_map = {}
     if packidx.exists():
         pj = packidx.read_text(encoding="utf-8").strip()
-        audio_set = set(json.loads(pj[len("window.HS_AUDIO="):].rstrip(";")).keys())
+        audio_map = json.loads(pj[len("window.HS_AUDIO="):].rstrip(";"))
+        audio_set = set(audio_map.keys())
 
     lines = []
     stats = {"empty_norm": 0, "by_src": {}, "name_empty": 0, "name_english": Counter(), "audio": 0}
@@ -579,6 +581,15 @@ def main():
         "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基", "5": "卡牌趣闻", "6": "卡牌趣闻·繁中", "7": "酒馆战棋"},
         "py": CHAR_PY,
     }
+    # 语音位置（包号:偏移:长度）直接写进 data.js：页面点击 ▶ 时不必再单独下载 1.4MB 的 packidx.js
+    for x in lines:
+        a = x[6]
+        if a and a in audio_map:
+            pk, of, ln = audio_map[a]
+            x[6] = "%d:%d:%d" % (pk, of, ln)
+        else:
+            x[6] = ""
+
     # 拼音单独拆成 docs/data-py.js（window.HS_PY，与 lines 下标一一对应）：
     # 台词正文先到就能先搜（字面匹配），拼音到了再补上同音字检索，首屏少下载约 0.8MB。
     py_list = [x[5] for x in lines]

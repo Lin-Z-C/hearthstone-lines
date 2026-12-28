@@ -297,9 +297,11 @@
         return;
       }
 
+      var shown = [];
       for (var j = 0; j < showN; j++) {
         var h = hits[j];
         var it = idx.items[h.i];
+        shown.push(it);
         var li = el('li', 'item ' + (h.s >= HIT_THRESHOLD ? 'hit' : h.s >= MAYBE_THRESHOLD ? 'maybe' : 'low'));
 
         var score = el('div', 'score');
@@ -334,12 +336,22 @@
         li.appendChild(body);
         $list.appendChild(li);
       }
+      prefetchAudio(shown);
     }
 
     /* ---------- 音频播放（同一时间只播一条；音频打包在 audio/pack-NN.bin，用 HTTP Range 按需取）---------- */
     var audioEl = new Audio();
     audioEl.preload = 'none';
-    var curBtn = null, curToken = 0, audioUrlCache = {};
+    var curBtn = null, curToken = 0;
+    var audioCache = {}; // "包:偏移:长度" → Promise<blobURL>
+
+    /* 语音分片来源：先试国内更快的 GitHub 镜像，失败 / 超时 / 返回内容不对就回退到同源（GitHub Pages）。
+       只想用同源时，把数组前两项删掉即可。 */
+    var AUDIO_BASES = [
+      'https://gh-proxy.com/https://raw.githubusercontent.com/Lin-Z-C/hearthstone-lines/main/docs/',
+      'https://ghfast.top/https://raw.githubusercontent.com/Lin-Z-C/hearthstone-lines/main/docs/',
+      ''
+    ];
 
     function resetBtn() {
       if (curBtn) {
@@ -359,42 +371,52 @@
       }
     });
 
-    var audioIdxLoading = null;
-    function ensureAudioIndex() {
-      if (global.HS_AUDIO) return Promise.resolve(global.HS_AUDIO);
-      if (audioIdxLoading) return audioIdxLoading;
-      if (location.protocol === 'file:') return Promise.reject(new Error('audio unavailable on file://'));
-      audioIdxLoading = new Promise(function (resolve, reject) {
-        var sc = document.createElement('script');
-        sc.src = 'audio/packidx.js';
-        sc.onload = function () { if (global.HS_AUDIO) resolve(global.HS_AUDIO); else reject(new Error('bad audio idx')); };
-        sc.onerror = function () { audioIdxLoading = null; reject(new Error('audio idx load failed')); };
-        document.head.appendChild(sc);
-      });
-      return audioIdxLoading;
-    }
-
-    function fetchAudioUrl(id) {
-      if (audioUrlCache[id]) return Promise.resolve(audioUrlCache[id]);
-      return ensureAudioIndex().then(function () {
-        return fetchAudioUrlReady(id);
-      });
-    }
-
-    function fetchAudioUrlReady(id) {
-      var meta2 = (global.HS_AUDIO || {})[id];
-      if (!meta2) return Promise.reject(new Error('no audio meta'));
-      var url = 'audio/pack-' + ('0' + meta2[0]).slice(-2) + '.bin';
-      var start = meta2[1], len = meta2[2];
-      return fetch(url, { headers: { Range: 'bytes=' + start + '-' + (start + len - 1) } }).then(function (r) {
-        if (r.status === 206) return r.arrayBuffer();
-        if (r.ok) return r.arrayBuffer().then(function (b) { return b.slice(start, start + len); });
-        throw new Error('http ' + r.status);
+    function fetchSlice(url, start, len) {
+      var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+      var opt = { headers: { Range: 'bytes=' + start + '-' + (start + len - 1) } };
+      if (ctrl) opt.signal = ctrl.signal;
+      var timer = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} }, 6000);
+      return fetch(url, opt).then(function (r) {
+        if (r.status !== 206) throw new Error('http ' + r.status);
+        return r.arrayBuffer();
       }).then(function (buf) {
-        var u = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
-        audioUrlCache[id] = u;
-        return u;
+        clearTimeout(timer);
+        if (buf.byteLength !== len) throw new Error('bad length');
+        return buf;
+      }, function (e) { clearTimeout(timer); throw e; });
+    }
+
+    function loadAudio(loc) {
+      if (audioCache[loc]) return audioCache[loc];
+      var parts = String(loc).split(':');
+      var pack = ('0' + parts[0]).slice(-2), start = +parts[1], len = +parts[2];
+      var i = 0;
+      function attempt() {
+        if (i >= AUDIO_BASES.length) return Promise.reject(new Error('audio failed'));
+        var base = AUDIO_BASES[i++];
+        return fetchSlice(base + 'audio/pack-' + pack + '.bin', start, len).catch(attempt);
+      }
+      var p = attempt().then(function (buf) {
+        return URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
       });
+      p.catch(function () { if (audioCache[loc] === p) delete audioCache[loc]; });
+      audioCache[loc] = p;
+      return p;
+    }
+
+    /* 结果出来后把前几条的语音提前取回来（每条只有十几 KB），点 ▶ 基本就是秒播 */
+    var prefetchTimer = null;
+    function prefetchAudio(items) {
+      clearTimeout(prefetchTimer);
+      prefetchTimer = setTimeout(function () {
+        var n = 0;
+        for (var k = 0; k < items.length && n < 3; k++) {
+          var a = items[k].a;
+          if (!a || audioCache[a]) continue;
+          n++;
+          loadAudio(a).catch(function () {});
+        }
+      }, 350);
     }
 
     function togglePlay(btn, it) {
@@ -421,7 +443,7 @@
       btn.setAttribute('aria-label', '暂停语音');
       btn.title = '暂停语音';
       var token = ++curToken;
-      fetchAudioUrl(it.a).then(function (u) {
+      loadAudio(it.a).then(function (u) {
         if (token !== curToken || !curBtn) return;
         audioEl.src = u;
         return audioEl.play();
