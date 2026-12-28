@@ -143,7 +143,7 @@
     if ($stats) {
       var audioNote = meta.audioLines ? (' · ' + meta.audioLines.toLocaleString() + ' 条带语音') : '';
       $stats.textContent = '已收录 ' + (meta.total || data.lines.length).toLocaleString() +
-        ' 条台词' + audioNote + ' · 英雄皮肤 / 表情 / 冒险首领 / 随从 / 教程 · 数据生成于 ' + (meta.builtAt || '');
+        ' 条台词' + audioNote + ' · 英雄皮肤 / 表情 / 冒险首领 / 随从 / 卡牌趣闻 / 教程 · 数据生成于 ' + (meta.builtAt || '');
     }
 
     EXAMPLES.forEach(function (ex) {

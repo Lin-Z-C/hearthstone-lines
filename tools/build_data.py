@@ -493,6 +493,39 @@ def main():
             n_wiki += 1
     stats["by_src"]["wiki_voice.json"] = n_wiki
 
+    # ---- 卡牌趣闻（flavor text）：简体 + 繁体（两地文案不同，都收） ----
+    n_fl_cn = n_fl_tw = 0
+    SKIP_SETS = {"BATTLEGROUNDS", "LETTUCE", "CREDITS", "MISSIONS", "TB", "TUTORIAL"}
+    SKIP_TYPES = {"ENCHANTMENT", "HERO_POWER", "GAME_MODE_BUTTON", "MOVE_MINION_HOVER_TARGET"}
+    tw_path = ROOT / "data_src" / "cards_zhtw.json"
+    tw = {}
+    if tw_path.exists():
+        tw = {c["id"]: c for c in json.load(open(tw_path, encoding="utf-8"))}
+    zh_all = {c["id"]: c for c in json.load(open(CARDS_ZH, encoding="utf-8"))}
+    for cid, c in zh_all.items():
+        if c.get("set") in SKIP_SETS or c.get("type") in SKIP_TYPES:
+            continue
+        name = (c.get("name") or "").strip()
+        for lang, card, sid, label in (("CN", c, 5, "卡牌趣闻"), ("TW", tw.get(cid), 6, "卡牌趣闻·繁中")):
+            if not card:
+                continue
+            fl = (card.get("flavor") or "").strip()
+            if not fl:
+                continue
+            fl = re.sub(r"</?[bi]>", "", fl)
+            m = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", fl.lower())
+            if not m:
+                continue
+            nm = name or (card.get("name") or "").strip()
+            tag = "FLAVOR_" + cid + ("" if lang == "CN" else "_TW")
+            lines.append([fl, nm, "卡牌趣闻", tag, sid, to_py(m), ""])
+            if lang == "CN":
+                n_fl_cn += 1
+            else:
+                n_fl_tw += 1
+    stats["by_src"]["flavor_cn"] = n_fl_cn
+    stats["by_src"]["flavor_tw"] = n_fl_tw
+
     meta = {
         "total": len(lines),
         "bySrc": stats["by_src"],
@@ -501,7 +534,7 @@ def main():
         "nameEnglish": sum(stats["name_english"].values()),
         "emptySkipped": stats["empty_norm"],
         "audioLines": stats["audio"],
-        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基"},
+        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基", "5": "卡牌趣闻", "6": "卡牌趣闻·繁中"},
         "py": CHAR_PY,
     }
     payload = "window.HS_DATA=" + json.dumps({"meta": meta, "lines": lines}, ensure_ascii=False, separators=(",", ":")) + ";\n"
