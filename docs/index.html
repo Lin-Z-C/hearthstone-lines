@@ -7,7 +7,7 @@
 <meta name="description" content="炉石传说台词模糊查询：输入你记得的一句台词，定位到角色、卡牌与出场语音。离线可用，纯静态网页。">
 <meta name="theme-color" content="#f6f1e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%231e2a3a%27 stroke=%27%23b8862b%27 stroke-width=%274%27/%3E%3Cpath d=%27M32 14l4.2 12.3L49 30l-12.8 3.7L32 46l-4.2-12.3L15 30l12.8-3.7z%27 fill=%27%23f3d68a%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261228c">
 </head>
 <body>
 <main class="wrap">
@@ -27,7 +27,8 @@
   </section>
 
   <section id="results" class="results" aria-live="polite">
-    <div class="hint" id="hint">
+    <div class="hint" id="loading"><p>正在加载台词库（首次约 3 MB，加载过一次后浏览器会缓存，再打开就快了）…</p></div>
+    <div class="hint" id="hint" hidden>
       <p>怎么查：记得多少打多少，记不全、错一两个字、只会念不会写都没关系——同音字也会被找出来；完全没印象的句子会明确提示「未找到」。结果右侧有 ▶ 的条目可以直接播放语音。除了语音台词，卡牌的「趣闻」（风味文本，含简体和繁体两个版本）也一起收录了——有些印象里的“台词”其实出自卡牌趣闻。</p>
     </div>
     <div class="verdict" id="verdict" hidden><span class="dot"></span><span id="verdictText"></span></div>
@@ -39,7 +40,7 @@
     <p>当前覆盖：英雄 / 皮肤语音与表情、冒险模式首领、教程，普通随从 / 法术 / 地标的登场、攻击、死亡等语音（维基补充），以及所有可收集卡牌的卡牌趣闻（简中 + 繁中）；语音已转码为 mp3 随页面托管。</p>
   </footer>
 </main>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script defer src="data.js?v=20261228c"></script>
+<script defer src="app.js?v=20261228c"></script>
 </body>
 </html>

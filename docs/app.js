@@ -34,7 +34,7 @@
     return arr;
   }
 
-  /* 通用打分：n=查询长度，L=目标长度，hit/nq=命中比例，contain=查询是否整体出现 */
+  /* 通用打分：n=查询长度，L=目标长度，hit/nq=命中比例，contained=查询是否整体出现 */
   function composeScore(n, L, hits, total, contained) {
     if (!n || !L) return 0;
     if (n === 1) return contained ? 0.55 * Math.min(1, Math.sqrt(1.25 / L)) : 0;
@@ -43,194 +43,138 @@
     return (hits / total) * lf * 0.95;
   }
 
-  /* 字面字段打分（T 为归一化后的台词） */
-  function fieldScore(q, qb, T) {
-    if (T.indexOf(q) !== -1) return composeScore(q.length, T.length, 0, 1, true);
-    if (q.length === 1) return 0;
-    var hit = 0;
-    for (var i = 0; i < qb.length; i++) if (T.indexOf(qb[i]) !== -1) hit++;
-    return composeScore(q.length, T.length, hit, qb.length, false);
-  }
-
-  /* 拼音字段打分（按音节 bigram，避免字母级 bigram 的误命中） */
-  function pinyinScore(syl, sylBg, it) {
-    var n = syl.length, L = it.pl;
-    if (!n || !L) return 0;
-    var joined = syl.join(' ');
-    if (it.pp.indexOf(' ' + joined + ' ') !== -1) return composeScore(n, L, 0, 1, true);
-    if (n === 1) return 0;
-    var hit = 0;
-    for (var i = 0; i < sylBg.length; i++) if (it.pp.indexOf(' ' + sylBg[i] + ' ') !== -1) hit++;
-    return composeScore(n, L, hit, sylBg.length, false);
-  }
-
+  /* 把所有归一化台词拼成一个长字符串，用原生 String.indexOf 直接定位候选行。
+     这比逐条扫描 5.9 万条快两个数量级，又不需要在浏览器里预先构建庞大的倒排表
+     （旧方案建索引会卡主线程 ~0.7s、占 ~100MB 内存）。 */
   function buildIndex(data) {
     var src = data.lines, pyMap = (data.meta && data.meta.py) || {};
-    var items = new Array(src.length);
-    for (var i = 0; i < src.length; i++) {
+    var n = src.length;
+    var items = new Array(n);
+    var litParts = new Array(n), pyParts = new Array(n);
+    var litOffsets = new Uint32Array(n + 1), pyOffsets = new Uint32Array(n + 1);
+    var lpos = 0, ppos = 0;
+    for (var i = 0; i < n; i++) {
       var r = src[i];
       var p = r[5] || '';
+      var pp = ' ' + p + ' ';
+      var m = normalize(r[0]);
       items[i] = {
         t: r[0], n: r[1], k: r[2], g: r[3], s: r[4], a: r[6] || '',
-        p: p, pp: ' ' + p + ' ', pl: p ? p.split(' ').length : 0,
-        m: normalize(r[0])
+        p: p, pp: pp, pl: p ? p.split(' ').length : 0, m: m
       };
+      litParts[i] = m; litOffsets[i] = lpos; lpos += m.length + 1;
+      pyParts[i] = pp; pyOffsets[i] = ppos; ppos += pp.length + 1;
     }
-    return { items: items, pyMap: pyMap, meta: data.meta || {}, postings: null };
-  }
-
-  /* 倒排索引：字面 2-gram → 条目号；拼音音节 2-gram → 条目号。
-     异步分块构建，构建完成前 query 自动走全量扫描的旧路径。 */
-  function buildPostings(idx, sync) {
-    var items = idx.items, n = items.length;
-    var litMap = new Map(), pyBgMap = new Map();
-    var done = 0, CHUNK = 4000;
-
-    function run() {
-      var end = Math.min(done + CHUNK, n);
-      for (var i = done; i < end; i++) {
-        var m = items[i].m;
-        for (var j = 0; j < m.length - 1; j++) {
-          var bg = m.slice(j, j + 2);
-          var a = litMap.get(bg);
-          if (!a) { a = []; litMap.set(bg, a); }
-          if (a[a.length - 1] !== i) a.push(i);
-        }
-        var p = items[i].p;
-        if (p) {
-          var syl = p.split(' ');
-          for (var k = 0; k < syl.length - 1; k++) {
-            var sb = syl[k] + ' ' + syl[k + 1];
-            var b = pyBgMap.get(sb);
-            if (!b) { b = []; pyBgMap.set(sb, b); }
-            if (b[b.length - 1] !== i) b.push(i);
-          }
-        }
-      }
-      done = end;
-      if (done < n) {
-        if (sync) run(); else setTimeout(run, 0);
-      } else {
-        idx.postings = {
-          litMap: litMap, pyBgMap: pyBgMap,
-          cntL: new Uint16Array(n), cntP: new Uint16Array(n), best: new Float64Array(n)
-        };
-      }
-    }
-    run();
-  }
-
-  function schedulePostings(idx) {
-    if (typeof setTimeout !== 'function' || idx.postings || idx._building) return;
-    idx._building = true;
-    var start = function () {
-      idx._building = false;
-      if (!idx.postings) buildPostings(idx, false);
+    litOffsets[n] = lpos;
+    pyOffsets[n] = ppos;
+    return {
+      items: items, pyMap: pyMap, meta: data.meta || {},
+      litBlob: litParts.join('\u0001') + '\u0001',
+      pyBlob: pyParts.join('\u0002') + '\u0002',
+      litOffsets: litOffsets, pyOffsets: pyOffsets,
+      cntL: new Uint16Array(n), cntP: new Uint16Array(n),
+      best: new Float64Array(n), seen: new Int32Array(n), seenId: 0
     };
-    if (typeof requestIdleCallback === 'function') {
-      requestIdleCallback(start, { timeout: 900 });
-    } else {
-      setTimeout(start, 80);
-    }
   }
 
-  /* 旧的全量扫描：用于倒排索引尚未构建完成时 */
-  function querySlow(idx, raw) {
-    var qn = normalize(raw);
-    if (!qn) return { qn: '', hits: [] };
-    var syl = toSyllables(qn, idx.pyMap);
-    var sylBg = [];
-    for (var k = 0; k < syl.length - 1; k++) sylBg.push(syl[k] + ' ' + syl[k + 1]);
-    var qbg = bigrams(qn);
-    var joined = syl.join(' ');
-    var items = idx.items, out = [];
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      var a = fieldScore(qn, qbg, it.m);
-      var b = 0;
-      if (syl.length) {
-        if (it.pp.indexOf(' ' + joined + ' ') !== -1) {
-          b = composeScore(syl.length, it.pl, 0, 1, true);
-        } else if (syl.length > 1 && it.pl) {
-          var hit = 0;
-          for (var h = 0; h < sylBg.length; h++) if (it.pp.indexOf(' ' + sylBg[h] + ' ') !== -1) hit++;
-          b = composeScore(syl.length, it.pl, hit, sylBg.length, false);
-        }
-        b *= 0.97;
+  /* 字符位置 → 行号（偏移表单调递增，二分即可） */
+  function lineAt(off, pos, n) {
+    var lo = 0, hi = n - 1;
+    while (lo < hi) {
+      var mid = (lo + hi + 1) >> 1;
+      if (off[mid] <= pos) lo = mid; else hi = mid - 1;
+    }
+    return lo;
+  }
+
+  /* 在拼串里找出 pattern 出现的所有行（每行只回调一次，跳过同一行内的重复出现） */
+  function scanPattern(idx, blob, off, pat, cb) {
+    var n = idx.items.length, seen = idx.seen;
+    var sid = ++idx.seenId;
+    var pos = blob.indexOf(pat);
+    while (pos !== -1) {
+      var li = lineAt(off, pos, n);
+      if (seen[li] !== sid) {
+        seen[li] = sid;
+        cb(li);
       }
-      var s = a > b ? a : b;
-      if (s >= MIN_SHOW) out.push({ i: i, s: s, m: it.m.length });
+      if (li + 1 >= n) break;
+      pos = blob.indexOf(pat, off[li + 1]);
     }
-    out.sort(function (x, y) { return y.s - x.s || x.m - y.m || x.i - y.i; });
-    return { qn: qn, hits: out.slice(0, 8) };
   }
 
-  /* 走倒排索引的查询 */
-  function queryFast(idx, raw) {
+  function query(idx, raw) {
     var qn = normalize(raw);
     if (!qn) return { qn: '', hits: [] };
-    var items = idx.items, n = items.length;
+    var items = idx.items;
     var syl = toSyllables(qn, idx.pyMap);
-
-    // 单字（或单音节拼音）无法用 2-gram 倒排，退回扫描
-    if (qn.length === 1 || syl.length === 1) return querySlow(idx, raw);
-
-    var P = idx.postings;
-    var cntL = P.cntL, cntP = P.cntP, best = P.best;
+    var cntL = idx.cntL, cntP = idx.cntP, best = idx.best;
     var touchedL = [], touchedP = [], touchedAll = [];
 
-    // 字面 2-gram 聚合（查询里重复的 bigram 记权重）
-    var qbg = bigrams(qn), totalL = qbg.length;
-    var agg = new Map();
-    for (var a = 0; a < qbg.length; a++) agg.set(qbg[a], (agg.get(qbg[a]) || 0) + 1);
-    agg.forEach(function (w, bg) {
-      var post = P.litMap.get(bg);
-      if (!post) return;
-      for (var k = 0; k < post.length; k++) {
-        var i = post[k];
-        if (cntL[i] === 0) touchedL.push(i);
-        cntL[i] += w;
+    function addScore(i, s) {
+      if (s >= MIN_SHOW && s > best[i]) {
+        if (best[i] === 0) touchedAll.push(i);
+        best[i] = s;
       }
-    });
-
-    // 拼音音节 2-gram
-    var sylBg = [], totalP = syl.length - 1;
-    for (var b = 0; b < totalP; b++) sylBg.push(syl[b] + ' ' + syl[b + 1]);
-    var aggP = new Map();
-    for (var c = 0; c < sylBg.length; c++) aggP.set(sylBg[c], (aggP.get(sylBg[c]) || 0) + 1);
-    aggP.forEach(function (w, bg) {
-      var post = P.pyBgMap.get(bg);
-      if (!post) return;
-      for (var k = 0; k < post.length; k++) {
-        var i = post[k];
-        if (cntP[i] === 0) touchedP.push(i);
-        cntP[i] += w;
-      }
-    });
-
-    var joined = syl.join(' ');
-    for (var x = 0; x < touchedL.length; x++) {
-      var i = touchedL[x], it = items[i], L = it.m.length, s;
-      if (cntL[i] === totalL && it.m.indexOf(qn) !== -1) {
-        s = composeScore(qn.length, L, 0, totalL, true);
-      } else {
-        s = composeScore(qn.length, L, cntL[i], totalL, false);
-      }
-      if (s >= MIN_SHOW) { best[i] = s; touchedAll.push(i); }
     }
-    for (var y = 0; y < touchedP.length; y++) {
-      var j = touchedP[y], jt = items[j], pl = jt.pl;
-      if (!pl) continue;
-      var ps;
-      if (cntP[j] === totalP && jt.pp.indexOf(' ' + joined + ' ') !== -1) {
-        ps = composeScore(syl.length, pl, 0, totalP, true);
-      } else {
-        ps = composeScore(syl.length, pl, cntP[j], totalP, false);
+
+    /* ---- 字面通道 ---- */
+    if (qn.length === 1) {
+      scanPattern(idx, idx.litBlob, idx.litOffsets, qn, function (li) {
+        addScore(li, composeScore(1, items[li].m.length, 0, 1, true));
+      });
+    } else {
+      var qbg = bigrams(qn), totalL = qbg.length;
+      var agg = new Map();
+      for (var a = 0; a < qbg.length; a++) agg.set(qbg[a], (agg.get(qbg[a]) || 0) + 1);
+      agg.forEach(function (w, bg) {
+        scanPattern(idx, idx.litBlob, idx.litOffsets, bg, function (li) {
+          if (cntL[li] === 0) touchedL.push(li);
+          cntL[li] += w;
+        });
+      });
+      for (var x = 0; x < touchedL.length; x++) {
+        var i = touchedL[x], it = items[i], L = it.m.length, s;
+        if (cntL[i] === totalL && it.m.indexOf(qn) !== -1) {
+          s = composeScore(qn.length, L, 0, totalL, true);
+        } else {
+          s = composeScore(qn.length, L, cntL[i], totalL, false);
+        }
+        cntL[i] = 0;
+        addScore(i, s);
       }
-      ps *= 0.97;
-      if (ps >= MIN_SHOW && ps > best[j]) {
-        if (best[j] === 0) touchedAll.push(j);
-        best[j] = ps;
+    }
+
+    /* ---- 拼音通道 ---- */
+    if (syl.length) {
+      var joined = syl.join(' ');
+      if (syl.length === 1) {
+        scanPattern(idx, idx.pyBlob, idx.pyOffsets, ' ' + joined + ' ', function (li) {
+          var pl = items[li].pl;
+          if (pl) addScore(li, composeScore(1, pl, 0, 1, true) * 0.97);
+        });
+      } else {
+        var totalP = syl.length - 1, sylBg = [];
+        for (var b = 0; b < totalP; b++) sylBg.push(syl[b] + ' ' + syl[b + 1]);
+        var aggP = new Map();
+        for (var c = 0; c < sylBg.length; c++) aggP.set(sylBg[c], (aggP.get(sylBg[c]) || 0) + 1);
+        aggP.forEach(function (w, bg) {
+          scanPattern(idx, idx.pyBlob, idx.pyOffsets, ' ' + bg + ' ', function (li) {
+            if (cntP[li] === 0) touchedP.push(li);
+            cntP[li] += w;
+          });
+        });
+        for (var y = 0; y < touchedP.length; y++) {
+          var j = touchedP[y], jt = items[j], pl2 = jt.pl, ps;
+          if (!pl2) { cntP[j] = 0; continue; }
+          if (cntP[j] === totalP && jt.pp.indexOf(' ' + joined + ' ') !== -1) {
+            ps = composeScore(syl.length, pl2, 0, totalP, true);
+          } else {
+            ps = composeScore(syl.length, pl2, cntP[j], totalP, false);
+          }
+          cntP[j] = 0;
+          addScore(j, ps * 0.97);
+        }
       }
     }
 
@@ -240,22 +184,14 @@
       out.push({ i: ii, s: best[ii], m: items[ii].m.length });
       best[ii] = 0;
     }
-    for (var r1 = 0; r1 < touchedL.length; r1++) cntL[touchedL[r1]] = 0;
-    for (var r2 = 0; r2 < touchedP.length; r2++) cntP[touchedP[r2]] = 0;
     out.sort(function (p1, p2) { return p2.s - p1.s || p1.m - p2.m || p1.i - p2.i; });
     return { qn: qn, hits: out.slice(0, 8) };
-  }
-
-  function query(idx, raw) {
-    return idx.postings ? queryFast(idx, raw) : querySlow(idx, raw);
   }
 
   var api = {
     normalize: normalize,
     toSyllables: toSyllables,
     buildIndex: buildIndex,
-    buildPostings: buildPostings,
-    schedulePostings: schedulePostings,
     query: query,
     HIT_THRESHOLD: HIT_THRESHOLD,
     MAYBE_THRESHOLD: MAYBE_THRESHOLD
@@ -283,17 +219,19 @@
     var data = global.HS_DATA;
     if (!data) return;
     var idx = buildIndex(data);
-    schedulePostings(idx);
     var meta = data.meta || {};
 
     var $q = document.getElementById('q');
     var $clear = document.getElementById('clear');
     var $hint = document.getElementById('hint');
+    var $loading = document.getElementById('loading');
     var $verdict = document.getElementById('verdict');
     var $verdictText = document.getElementById('verdictText');
     var $list = document.getElementById('list');
     var $examples = document.getElementById('examples');
     var $stats = document.getElementById('stats');
+
+    if ($loading) $loading.hidden = true;
 
     if ($stats) {
       var audioNote = meta.audioLines ? (' · ' + meta.audioLines.toLocaleString() + ' 条带语音') : '';
@@ -312,7 +250,7 @@
       $examples.appendChild(b);
     });
 
-    function render(prevRaw) {
+    function render() {
       var res = query(idx, $q.value);
       $list.textContent = '';
       $clear.hidden = !$q.value;
@@ -440,10 +378,10 @@
     }
 
     function fetchAudioUrlReady(id) {
-      var meta = (global.HS_AUDIO || {})[id];
-      if (!meta) return Promise.reject(new Error('no audio meta'));
-      var url = 'audio/pack-' + ('0' + meta[0]).slice(-2) + '.bin';
-      var start = meta[1], len = meta[2];
+      var meta2 = (global.HS_AUDIO || {})[id];
+      if (!meta2) return Promise.reject(new Error('no audio meta'));
+      var url = 'audio/pack-' + ('0' + meta2[0]).slice(-2) + '.bin';
+      var start = meta2[1], len = meta2[2];
       return fetch(url, { headers: { Range: 'bytes=' + start + '-' + (start + len - 1) } }).then(function (r) {
         if (r.status === 206) return r.arrayBuffer();
         if (r.ok) return r.arrayBuffer().then(function (b) { return b.slice(start, start + len); });
@@ -509,13 +447,19 @@
       } catch (e) { /* ignore */ }
     }
 
-    $q.addEventListener('input', function () {
+    var composing = false;
+    function schedule() {
       clearTimeout(timer);
+      timer = setTimeout(run, 30);
+    }
+    $q.addEventListener('compositionstart', function () { composing = true; });
+    $q.addEventListener('compositionend', function () { composing = false; schedule(); });
+    $q.addEventListener('input', function () {
       $clear.hidden = !$q.value;
-      timer = setTimeout(run, 80);
+      if (!composing) schedule();
     });
     $q.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { $q.value = ''; run(); }
+      if (e.key === 'Escape' && !composing) { $q.value = ''; run(); }
     });
     $clear.addEventListener('click', function () {
       $q.value = '';
