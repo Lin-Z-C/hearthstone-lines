@@ -541,6 +541,33 @@ def main():
             n_manual += 1
     stats["by_src"]["manual_lines.json"] = n_manual
 
+    # ---- 酒馆战棋页面（wiki 的「酒馆战棋/」前缀页）里的语音 ----
+    n_bg = 0
+    bg_path = ROOT / "data_src" / "wiki_bg_voice.json"
+    if bg_path.exists():
+        existing_keys = set((re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", x[0].lower()), x[1]) for x in lines)
+        for it in json.load(open(bg_path, encoding="utf-8")):
+            t = (it.get("t") or "").strip()
+            if not t:
+                continue
+            name = it.get("n") or ""
+            m = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", t.lower())
+            if not m:
+                continue
+            key = (m, name)
+            if key in existing_keys:
+                continue
+            existing_keys.add(key)
+            aid = (it.get("a") or "").strip()
+            af = safe_audio(aid) if aid else ""
+            if af not in audio_set:
+                af = ""
+            lines.append([t, name, it.get("k") or "其他", aid or ("BGTXT_%d" % n_bg), 7, to_py(m), af])
+            if af:
+                stats["audio"] += 1
+            n_bg += 1
+    stats["by_src"]["wiki_bg_voice.json"] = n_bg
+
     meta = {
         "total": len(lines),
         "bySrc": stats["by_src"],

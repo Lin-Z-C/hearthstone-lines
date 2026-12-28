@@ -5,6 +5,7 @@
 data_src/*
 !data_src/wiki_voice.json
 !data_src/manual_lines.json
+!data_src/wiki_bg_voice.json
 
 # 助手工作区记录
 .workbuddy/
