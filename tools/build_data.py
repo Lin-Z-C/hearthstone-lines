@@ -1,0 +1,455 @@
+# -*- coding: utf-8 -*-
+"""从本地炉石客户端提取台词，生成 docs/data.js（供纯静态网页使用）。
+
+用法：D:/python/python.exe tools/build_data.py
+输入：
+  D:/hearthstone/Hearthstone/Strings/zhCN/{GAMEPLAY,MISSION,TUTORIAL}_AUDIO.txt
+  data_src/cards_zhcn.json  data_src/cards_enus.json   （HearthstoneJSON 导出）
+输出：
+  docs/data.js  →  window.HS_DATA = { meta, lines: [[t, n, k, g, s, p], ...] }
+    t=台词原文（已把字面 \n 换成真换行）  n=角色/卡牌中文名  k=台词类型
+    g=原始 TAG  s=来源  p=无声调拼音串（音节用空格分隔，匹配用）
+"""
+import json, re, sys, time
+from collections import Counter
+from pathlib import Path
+
+from pypinyin import lazy_pinyin
+
+ROOT = Path(__file__).resolve().parent.parent
+STR_DIR = Path(r"D:/hearthstone/Hearthstone/Strings/zhCN")
+CARDS_ZH = ROOT / "data_src" / "cards_zhcn.json"
+CARDS_EN = ROOT / "data_src" / "cards_enus.json"
+OUT = ROOT / "docs" / "data.js"
+
+# 性别 / 种族 token（不是角色名）
+RACE_GENDER = {
+    "male", "female", "human", "orc", "nightelf", "draenei", "dwarf", "gnome", "troll",
+    "tauren", "undead", "bloodelf", "worgen", "goblin", "pandaren", "demon", "dragon",
+    "elemental", "beast", "murloc", "mech", "mechagnome", "naga", "ogre", "furbolg",
+    "vulpera", "undeadhuman", "highelf", "felorc", "halfelf", "nightborne", "titan",
+    "dracthyr", "earthen", "haranir", "ethereal", "gnoll", "quilboar", "centaur",
+    "venthyr", "kyrian", "necrolord", "nightfae", "goblin", "kobold", "murloc", "ogre",
+}
+# 台词类型词（不会出现在角色名里）
+KIND_WORDS = {
+    "attack", "attacked", "death", "start", "intro", "greetings", "threaten", "thanks", "wow",
+    "oops", "thinking", "think", "picked", "concede", "idle", "play", "played", "trigger",
+    "summon", "time", "timer", "lowcards", "nocards", "sorry", "emote", "well", "mirror",
+    "bossstart", "heropower", "cheer", "celebrate", "brawl", "puzzle", "restart", "victory",
+    "defeat", "defeatplayer", "exchange", "misc", "shrine", "complete", "lorebook",
+    "coineselect", "error", "generic", "full", "minions", "hand", "mana", "weapon", "stealth",
+    "target", "taunt", "just", "need", "lowhealth", "greetings", "response", "festival",
+    "holidays", "halloween", "new", "year", "lunar", "winterveil", "winter", "frost", "end",
+    "noblegarden", "fire", "pirate", "day", "happy", "holiday", "card", "cards", "turn",
+}
+# 代码/标签 token（不是角色名）
+STOP_TOKENS = {
+    "story", "prologue", "mission", "boss", "tutorial", "tb", "hm", "vo", "emote",
+    "hero", "announcer", "anno", "expert", "intro", "start", "end", "inmm", "in_game", "hls",
+}
+# 常见英文短名 → 中文名（en 全名对不上的）
+ALIAS = {
+    "innkeeper": "旅店老板",
+    "announcer": "播报员",
+    "bob": "鲍勃",
+    "annoyo": "吵吵机器人",
+    "ahune": "艾胡恩",
+    "mechajar": "机械加拉克苏斯",
+    "leeroy": "火车王里诺艾",
+    "elise": "伊莉斯·逐星",
+    "reno": "雷诺·杰克逊",
+    "brann": "布莱恩·铜须",
+    "finley": "芬利·莫格顿爵士",
+    "uther": "乌瑟尔·光明使者",
+    "arthas": "阿尔萨斯",
+    "rexxar": "雷克萨",
+    "guldan": "古尔丹",
+    "anduin": "安度因",
+    "thrall": "萨尔",
+    "jaina": "吉安娜",
+    "malfurion": "玛法里奥",
+    "valeera": "瓦莉拉",
+    "illidan": "伊利丹",
+    "garrosh": "加尔鲁什",
+}
+
+
+def norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", s.lower())
+
+
+CHAR_PY = {}
+
+
+def to_py(m: str) -> str:
+    """逐字转无声调拼音，音节用空格分隔；同时收集 汉字→拼音 字典（给前端转查询用）。"""
+    out = []
+    for ch in m:
+        if "\u4e00" <= ch <= "\u9fff":
+            v = CHAR_PY.get(ch)
+            if v is None:
+                v = lazy_pinyin(ch)[0]
+                CHAR_PY[ch] = v
+            out.append(v)
+        else:
+            out.append(ch)
+    return " ".join(out)
+
+
+EN_FUZZY = {}   # 英文名片段（前缀/后缀）→ 中文名；有歧义的不收
+
+
+def load_cards():
+    zh = {c["id"]: (c.get("name") or "").strip() for c in json.load(open(CARDS_ZH, encoding="utf-8"))}
+    en = {c["id"]: (c.get("name") or "").strip() for c in json.load(open(CARDS_EN, encoding="utf-8"))}
+    en2zh = {}
+    for cid, en_name in en.items():
+        z = zh.get(cid, "")
+        key = norm(en_name)
+        if key and z and key not in en2zh:
+            en2zh[key] = z
+    # 英文名前后缀 → 中文名（处理 "Denathrius" ↔ "Sire Denathrius" 这类）
+    # 同一片段对应多个不同中文名时，取英文原名最短的那个（通常就是本体）
+    for key in sorted(en2zh, key=len):
+        z = en2zh[key]
+        for n in range(4, len(key) + 1):
+            for frag in (key[:n], key[-n:]):
+                if frag == key or frag in EN_FUZZY:
+                    continue
+                EN_FUZZY[frag] = z
+    return zh, en2zh
+
+
+def lookup_en(tok):
+    """英文名/片段 → 中文名，找不到返回空串。"""
+    k = norm(tok)
+    if not k:
+        return ""
+    return EN_FUZZY.get(k, "")
+
+
+# ---------- 台词类型（先具体后宽泛，子串匹配） ----------
+KIND_RULES = [
+    (("ERROR_FULL_MINIONS",), "提示·随从已满"),
+    (("ERROR_HAND_FULL",), "提示·手牌已满"),
+    (("ERROR_I_ATTACKED",), "提示·已攻击过"),
+    (("ERROR_MINION_ATTACKED",), "提示·随从已攻击"),
+    (("ERROR_NEED_MANA",), "提示·法力不足"),
+    (("ERROR_NEED_WEAPON",), "提示·需要武器"),
+    (("ERROR_STEALTH",), "提示·目标潜行"),
+    (("ERROR_TARGET",), "提示·无效目标"),
+    (("ERROR_TAUNT",), "提示·嘲讽阻挡"),
+    (("ERROR_JUST_PLAYED",), "提示·刚上场"),
+    (("ERROR_SUMMON_SICKNESS",), "提示·尚未就绪"),
+    (("ERROR_SUMMON",), "提示·无法召唤"),
+    (("ERROR_GENERIC",), "提示·无法这么做"),
+    (("ERROR",), "提示·无法这么做"),
+    (("MIRROR_GREETINGS",), "镜像问候"),
+    (("MIRROR_START",), "镜像开场"),
+    (("GREETINGS_RESPONSE",), "问候回应"),
+    (("HAPPY_HOLIDAYS",), "节日祝福"),
+    (("HAPPY_HALLOWEEN",), "万圣节"),
+    (("HAPPY_NEW_YEAR", "LUNAR_NEW_YEAR"), "春节"),
+    (("WINTERVEIL", "FROST_FESTIVAL", "WINTER"), "冬幕节"),
+    (("HALLOWS_END",), "万圣节"),
+    (("NOBLEGARDEN",), "复活节"),
+    (("FIRE_FESTIVAL",), "火焰节"),
+    (("PIRATE_DAY",), "海盗节"),
+    (("GREETINGS",), "问候"),
+    (("RESTART",), "重开"),
+    (("BOSSSTART",), "开场白"),
+    (("PREMISSION",), "任务前"),
+    (("INTRO",), "开场白"),
+    (("START",), "开场白"),
+    (("ATTACKED",), "被攻击"),
+    (("ATTACK",), "攻击"),
+    (("DEATH",), "死亡"),
+    (("CONCEDE",), "认输"),
+    (("THANKS",), "感谢"),
+    (("WELL_PLAYED", "WELLPLAYED"), "称赞"),
+    (("OOPS",), "失误"),
+    (("THREATEN",), "威胁"),
+    (("TAUNT",), "威胁"),
+    (("WOW",), "惊叹"),
+    (("THINK", "THINKING"), "思考"),
+    (("PICKED",), "选中"),
+    (("SORRY",), "抱歉"),
+    (("TIMER",), "超时警告"),
+    (("TIME",), "超时警告"),
+    (("LOWCARDS", "LOW_CARDS"), "手牌告急"),
+    (("NOCARDS", "NO_CARDS"), "无牌可出"),
+    (("LOWHEALTH", "LOW_HEALTH", "LOWHP"), "生命告急"),
+    (("IDLE",), "待机"),
+    (("VICTORY",), "胜利"),
+    (("DEFEATPLAYER",), "胜利"),
+    (("EXCHANGE",), "交换"),
+    (("COINSELECT",), "选牌"),
+    (("LOREBOOK",), "典籍"),
+    (("PLAYERSTART",), "开场白"),
+    (("MISC",), "杂项"),
+    (("SHRINE",), "神龛"),
+    (("PLAYED",), "登场"),
+    (("PLAY",), "登场"),
+    (("SUMMON",), "召唤"),
+    (("TRIGGER",), "触发"),
+    (("EMOTERESPONSE",), "表情回应"),
+    (("EMOTE",), "表情"),
+    (("DEFEAT",), "击败"),
+    (("HEROPOWER",), "英雄技能"),
+    (("PUZZLE",), "谜题"),
+    (("BRAWL",), "乱斗"),
+    (("CHEER",), "欢呼"),
+    (("CELEBRATE",), "庆祝"),
+    (("COMPLETE",), "完成"),
+]
+
+
+def classify(rest: str) -> str:
+    s = re.sub(r"[^A-Za-z0-9]+", "_", rest).upper().strip("_")
+    for keys, label in KIND_RULES:
+        for k in keys:
+            if k in s:
+                return label
+    return "其他"
+
+
+def is_code(tok: str) -> bool:
+    t = tok.lower()
+    if not t or len(t) <= 1:
+        return True
+    if t in STOP_TOKENS or t in RACE_GENDER or t in KIND_WORDS:
+        return True
+    if re.fullmatch(r"\d+[a-z]*", t):
+        return True
+    if tok.isupper() and (len(tok) <= 4 or re.search(r"\d", tok)):
+        return True
+    return False
+
+
+def _zh_variants(cand: str):
+    out = [cand]
+    if cand and cand[-1].isalpha():
+        out.append(cand[:-1] + cand[-1].lower())
+        out.append(cand[:-1] + cand[-1].upper())
+    if "_" in cand:
+        head, rest = cand.split("_", 1)
+        if head.upper() != head:
+            out.append(head.upper() + "_" + rest)  # Hero_10b → HERO_10b
+    return out
+
+
+def resolve_character(tokens, zh, en2zh):
+    """把一串 tag token 解析成中文角色名（尽力而为，失败给英文原名）。"""
+    toks = [t for t in tokens if t]
+    if not toks:
+        return ""
+    # 1) 连续片段作卡牌 ID（最长优先）：ULDA_BOSS_01h / GILA_900h / SC_004 / EX1_323h
+    best = None
+    for i in range(len(toks)):
+        for j in range(len(toks), i, -1):
+            cand = "_".join(toks[i:j])
+            hit = next((zh[v] for v in _zh_variants(cand) if zh.get(v)), "")
+            if hit and (best is None or (j - i) > (best[2] - best[1])):
+                best = (hit, i, j)
+    if best:
+        return best[0]
+    # 2) 从右往左逐 token 查：别名 → 英文名→中文名 → 片段模糊 → 原样 ID
+    for tok in reversed(toks):
+        key = tok.lower()
+        if key in ALIAS:
+            return ALIAS[key]
+        if is_code(tok):
+            continue
+        k = norm(tok)
+        if k in en2zh:
+            return en2zh[k]
+        if zh.get(tok):
+            return zh[tok]
+        fz = lookup_en(tok)
+        if fz:
+            return fz
+    # 3) 回退：最右边非代码 token 原样返回（英文）
+    for tok in reversed(toks):
+        if not is_code(tok):
+            return tok
+    return "_".join(toks)
+
+
+def _find_card_slice(tokens, zh):
+    """在 token 序列里找最长的、能映射到中文卡名的连续片段，返回 (name, i, j) 或 None。"""
+    best = None
+    for i in range(len(tokens)):
+        for j in range(len(tokens), i, -1):
+            cand = "_".join(tokens[i:j])
+            hit = next((zh[v] for v in _zh_variants(cand) if zh.get(v)), "")
+            if hit and (best is None or (j - i) > (best[2] - best[1])):
+                best = (hit, i, j)
+    return best
+
+
+def strip_digits(tokens):
+    out = list(tokens)
+    while out and out[-1].isdigit():
+        out.pop()
+    return out
+
+
+def parse_gameplay(tag, zh, en2zh):
+    t = tag.replace(" ", "").strip()
+    low = t.lower()
+    if low.startswith("vo_hero_"):
+        parts = t.split("_")
+        hid = ("HERO_" + parts[2]) if len(parts) > 2 else ""
+        name = next((zh[v] for v in _zh_variants(hid) if zh.get(v)), "")
+        rest_toks = parts[3:]
+        if not name:
+            cand = [x for x in rest_toks if x.lower() not in RACE_GENDER and x.lower() not in KIND_WORDS and not is_code(x)]
+            name = resolve_character(cand, zh, en2zh) if cand else ""
+            if not name:
+                name = hid
+        return name, classify("_".join(rest_toks))
+    if t.startswith("GAMEPLAY_EMOTE_"):
+        body = t[len("GAMEPLAY_EMOTE_"):]
+        segs = body.split("_")
+        cardid, kind, name = "", "", ""
+        for end in range(len(segs), 0, -1):
+            cand = "_".join(segs[:end])
+            hit = next((zh[v] for v in _zh_variants(cand) if zh.get(v)), "")
+            if hit:
+                name, cardid, kind = hit, cand, "_".join(segs[end:])
+                break
+        if not cardid:
+            cardid = "_".join(segs[:2]) if len(segs) > 2 else segs[0]
+            kind = "_".join(segs[2:]) if len(segs) > 2 else ""
+        return name or cardid, classify(kind)
+    if t.startswith("VO_"):
+        parts = t.split("_")
+        gi = next((i for i, x in enumerate(parts) if x in ("Male", "Female")), None)
+        if gi is not None and gi >= 1:
+            name = resolve_character(parts[1:gi], zh, en2zh)
+            kind = classify("_".join(strip_digits(list(parts[gi + 2:]))))
+            return name, kind
+        body = [x for x in parts[1:] if x]
+        while body and body[-1].isdigit():
+            body.pop()
+        for end in range(len(body), 0, -1):
+            cand = "_".join(body[:end])
+            hit = next((zh[v] for v in _zh_variants(cand) if zh.get(v)), "")
+            if hit:
+                return hit, classify("_".join(strip_digits(body[end:])))
+        name = resolve_character(body[:1], zh, en2zh)
+        return name, classify("_".join(strip_digits(body[1:])))
+    return "", classify(t)
+
+
+def _parse_event_tag(tag, zh, en2zh):
+    """处理形如 BossName_Event / BTA_BOSS_03h_BossStart_01 的 tag。"""
+    body = [x for x in tag.replace(" ", "").split("_") if x]
+    while len(body) > 1 and body[-1].isdigit():
+        body.pop()
+    if not body:
+        return "", "其他"
+    best = _find_card_slice(body, zh)
+    if best:
+        name, i, j = best
+        rest = body[:i] + body[j:]
+        return name, classify("_".join(rest))
+    name_tok = next((x for x in body if not is_code(x)), body[0])
+    rest = [x for x in body if x != name_tok]
+    return resolve_character([name_tok], zh, en2zh), classify("_".join(rest))
+
+
+def parse_mission(tag, zh, en2zh):
+    if tag.startswith("VO_"):
+        parts = tag.replace(" ", "").split("_")
+        gi = next((i for i, x in enumerate(parts) if x in ("Male", "Female")), None)
+        if gi is not None and gi >= 1:
+            name = resolve_character(parts[1:gi], zh, en2zh)
+            kind = classify("_".join(strip_digits(list(parts[gi + 2:]))))
+            return name, kind
+    return _parse_event_tag(tag, zh, en2zh)
+
+
+def parse_tutorial(tag, zh, en2zh):
+    parts = tag.split("_")
+    tok = ""
+    for x in parts:
+        if not re.search(r"TUTORIAL|\d+", x) and x not in ("Intro", "Start", "Attack", "Death"):
+            tok = x
+            break
+    return (resolve_character([tok], zh, en2zh) if tok else ""), "教程"
+
+
+def load_rows(fn):
+    rows = []
+    with open(STR_DIR / fn, encoding="utf-8", errors="replace") as f:
+        for i, line in enumerate(f):
+            if i == 0:
+                continue
+            p = line.rstrip("\n").split("\t")
+            if len(p) < 2:
+                continue
+            tag, text = p[0].strip(), p[1].strip()
+            if not tag or not text:
+                continue
+            if "replace me" in text.lower():
+                continue
+            rows.append((tag, text))
+    return rows
+
+
+def main():
+    t0 = time.time()
+    zh, en2zh = load_cards()
+    lines = []
+    stats = {"empty_norm": 0, "by_src": {}, "name_empty": 0, "name_english": Counter()}
+
+    sources = [
+        ("GAMEPLAY_AUDIO.txt", 1, parse_gameplay),
+        ("MISSION_AUDIO.txt", 2, parse_mission),
+        ("TUTORIAL_AUDIO.txt", 3, parse_tutorial),
+    ]
+    for fn, sid, parser in sources:
+        n_src = 0
+        for tag, text in load_rows(fn):
+            name, kind = parser(tag, zh, en2zh)
+            disp = text.replace("\\n", "\n")
+            disp = re.sub(r"</?[bi]>", "", disp)
+            m = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", disp.lower())
+            if not m:
+                stats["empty_norm"] += 1
+                continue
+            py = to_py(m)
+            lines.append([disp, name, kind, tag, sid, py])
+            if not name:
+                stats["name_empty"] += 1
+            elif not re.search(r"[\u4e00-\u9fff]", name):
+                stats["name_english"][name] += 1
+            n_src += 1
+        stats["by_src"][fn] = n_src
+
+    meta = {
+        "total": len(lines),
+        "bySrc": stats["by_src"],
+        "builtAt": time.strftime("%Y-%m-%d %H:%M"),
+        "nameEmpty": stats["name_empty"],
+        "nameEnglish": sum(stats["name_english"].values()),
+        "emptySkipped": stats["empty_norm"],
+        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程"},
+        "py": CHAR_PY,
+    }
+    payload = "window.HS_DATA=" + json.dumps({"meta": meta, "lines": lines}, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    OUT.write_text(payload, encoding="utf-8")
+
+    print("总条数:", len(lines), "| 用时 %.1fs" % (time.time() - t0))
+    print("各来源:", stats["by_src"])
+    print("角色名为空:", stats["name_empty"], "| 仍是英文的台词条数:", sum(stats["name_english"].values()),
+          "(%.1f%%)" % (100 * sum(stats["name_english"].values()) / max(1, len(lines))))
+    print("英文名 top20:", stats["name_english"].most_common(20))
+    print("类型分布:", Counter(x[2] for x in lines).most_common(12))
+    print("输出:", OUT, "%.1f MB" % (OUT.stat().st_size / 1e6))
+
+
+if __name__ == "__main__":
+    main()

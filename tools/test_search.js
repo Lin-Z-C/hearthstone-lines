@@ -1,0 +1,35 @@
+/* Node 回归脚本：node tools/test_search.js
+   用来验证检索打分与角色名映射效果（不依赖浏览器）。 */
+const path = require('path');
+const root = path.join(__dirname, '..');
+global.window = global;
+require(path.join(root, 'docs', 'data.js'));
+const S = require(path.join(root, 'docs', 'app.js'));
+
+const t0 = Date.now();
+const idx = S.buildIndex(window.HS_DATA);
+console.log('index built:', idx.items.length, 'lines in', Date.now() - t0, 'ms');
+
+const cases = [
+  ['面对加拉克苏斯吧', '命中'],
+  ['打的不错', '命中'],
+  ["Lok'tar", '命中'],
+  ['加拉克苏思', '命中'],
+  ['我带来了生命', '疑似'],
+  ['迅雷不及掩耳', '未找到'],
+  ['完全不存在的一句话哈哈', '未找到']
+];
+
+for (const [q, expect] of cases) {
+  const t = process.hrtime.bigint();
+  const res = S.query(idx, q);
+  const ms = Number(process.hrtime.bigint() - t) / 1e6;
+  const top = res.hits.length ? res.hits[0].s : 0;
+  const tier = top >= S.HIT_THRESHOLD ? '命中' : top >= S.MAYBE_THRESHOLD ? '疑似' : '未找到';
+  const flag = tier === expect ? 'OK ' : 'BAD';
+  console.log(`${flag} [${tier}] ${q} (${ms.toFixed(0)}ms, ${res.hits.length} hits)`);
+  res.hits.slice(0, 3).forEach(h => {
+    const it = idx.items[h.i];
+    console.log('    ', Math.round(h.s * 100) + '%', '|', it.t.replace(/\n/g, ' ').slice(0, 26), '|', it.n, '|', it.k);
+  });
+}

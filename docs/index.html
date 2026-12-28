@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>炉石台词查询 · 输入半句台词，找到它出自哪张卡</title>
+<meta name="description" content="炉石传说台词模糊查询：输入你记得的一句台词，定位到角色、卡牌与出场语音。离线可用，纯静态网页。">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%231e2a3a%27 stroke=%27%23b8862b%27 stroke-width=%274%27/%3E%3Cpath d=%27M32 14l4.2 12.3L49 30l-12.8 3.7L32 46l-4.2-12.3L15 30l12.8-3.7z%27 fill=%27%23f3d68a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="emblem" aria-hidden="true"><span>✦</span></div>
+    <h1>炉石台词查询</h1>
+    <p class="sub">想到半句台词？打出来，帮你找到它出自哪张卡、哪个角色。</p>
+    <p class="stats" id="stats"></p>
+  </header>
+
+  <section class="search">
+    <div class="box">
+      <input id="q" type="search" placeholder="输入你记得的半句台词…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-label="输入台词">
+      <button id="clear" class="clear" type="button" aria-label="清空" hidden>×</button>
+    </div>
+    <div class="examples" id="examples" aria-label="示例"></div>
+  </section>
+
+  <section id="results" class="results" aria-live="polite">
+    <div class="hint" id="hint">
+      <p>怎么查：记得多少打多少，记不全、错一两个字、只会念不会写都没关系——同音字也会被找出来；完全没印象的句子会明确提示「未找到」。</p>
+    </div>
+    <div class="verdict" id="verdict" hidden><span class="dot"></span><span id="verdictText"></span></div>
+    <ol class="list" id="list"></ol>
+  </section>
+
+  <footer class="foot">
+    <p>台词文本来自《炉石传说》客户端本地化文件 <code>Strings/zhCN/*_AUDIO.txt</code>，版权归暴雪娱乐所有，本页仅供爱好者检索使用。</p>
+    <p>当前覆盖：英雄 / 皮肤语音、表情、冒险模式首领与教程台词。普通随从、法术的入场与攻击语音没有官方文本，暂未收录。</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

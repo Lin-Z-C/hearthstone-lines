@@ -1,0 +1,269 @@
+/* 炉石台词查询 —— 纯前端：归一化 + 字面/拼音双通道模糊匹配 + 分档展示 */
+(function (global) {
+  'use strict';
+
+  var CJK_RE = /[\u4e00-\u9fff]/;
+  var HIT_THRESHOLD = 0.78;   // 很可能就是这句
+  var MAYBE_THRESHOLD = 0.42; // 疑似
+  var MIN_SHOW = 0.30;        // 低于这个分不进入候选
+
+  function normalize(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
+  }
+
+  /* 查询串 → 拼音音节数组；英文/数字连续段算一个音节 */
+  function toSyllables(qn, pyMap) {
+    var out = [], buf = '';
+    for (var i = 0; i < qn.length; i++) {
+      var ch = qn.charAt(i);
+      if (CJK_RE.test(ch)) {
+        if (buf) { out.push(buf); buf = ''; }
+        var v = pyMap[ch];
+        if (v) out.push(v);
+      } else {
+        buf += ch;
+      }
+    }
+    if (buf) out.push(buf);
+    return out;
+  }
+
+  function bigrams(s) {
+    var arr = [];
+    for (var i = 0; i < s.length - 1; i++) arr.push(s.slice(i, i + 2));
+    return arr;
+  }
+
+  /* 通用打分：n=查询长度，L=目标长度，hit/nq=命中比例，contain=查询是否整体出现 */
+  function composeScore(n, L, hits, total, contained) {
+    if (!n || !L) return 0;
+    if (n === 1) return contained ? 0.55 * Math.min(1, Math.sqrt(1.25 / L)) : 0;
+    if (contained) return 1 / (1 + 0.15 * Math.max(0, L - n) / n); // 整体出现，目标越长略微降权
+    var lf = Math.min(1, Math.sqrt(1.25 * n / L));
+    return (hits / total) * lf * 0.95;
+  }
+
+  /* 字面字段打分（T 为归一化后的台词） */
+  function fieldScore(q, qb, T) {
+    if (T.indexOf(q) !== -1) return composeScore(q.length, T.length, 0, 1, true);
+    if (q.length === 1) return 0;
+    var hit = 0;
+    for (var i = 0; i < qb.length; i++) if (T.indexOf(qb[i]) !== -1) hit++;
+    return composeScore(q.length, T.length, hit, qb.length, false);
+  }
+
+  /* 拼音字段打分（按音节 bigram，避免字母级 bigram 的误命中） */
+  function pinyinScore(syl, sylBg, it) {
+    var n = syl.length, L = it.pl;
+    if (!n || !L) return 0;
+    var joined = syl.join(' ');
+    if (it.pp.indexOf(' ' + joined + ' ') !== -1) return composeScore(n, L, 0, 1, true);
+    if (n === 1) return 0;
+    var hit = 0;
+    for (var i = 0; i < sylBg.length; i++) if (it.pp.indexOf(' ' + sylBg[i] + ' ') !== -1) hit++;
+    return composeScore(n, L, hit, sylBg.length, false);
+  }
+
+  function buildIndex(data) {
+    var src = data.lines, pyMap = (data.meta && data.meta.py) || {};
+    var items = new Array(src.length);
+    for (var i = 0; i < src.length; i++) {
+      var r = src[i];
+      var p = r[5] || '';
+      items[i] = {
+        t: r[0], n: r[1], k: r[2], g: r[3], s: r[4],
+        p: p, pp: ' ' + p + ' ', pl: p ? p.split(' ').length : 0,
+        m: normalize(r[0])
+      };
+    }
+    return { items: items, pyMap: pyMap, meta: data.meta || {} };
+  }
+
+  function query(idx, raw) {
+    var qn = normalize(raw);
+    if (!qn) return { qn: '', hits: [] };
+    var syl = toSyllables(qn, idx.pyMap);
+    var sylBg = [];
+    for (var k = 0; k < syl.length - 1; k++) sylBg.push(syl[k] + ' ' + syl[k + 1]);
+    var qbg = bigrams(qn);
+    var items = idx.items, out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var a = fieldScore(qn, qbg, it.m);
+      var b = pinyinScore(syl, sylBg, it) * 0.97; // 拼音略降权
+      var s = a > b ? a : b;
+      if (s >= MIN_SHOW) out.push({ i: i, s: s, m: it.m.length });
+    }
+    out.sort(function (x, y) { return y.s - x.s || x.m - y.m || x.i - y.i; });
+    return { qn: qn, hits: out.slice(0, 8) };
+  }
+
+  var api = {
+    normalize: normalize,
+    toSyllables: toSyllables,
+    buildIndex: buildIndex,
+    query: query,
+    HIT_THRESHOLD: HIT_THRESHOLD,
+    MAYBE_THRESHOLD: MAYBE_THRESHOLD
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.HSSearch = api;
+
+  if (typeof document === 'undefined') return;
+
+  /* ================= UI ================= */
+  var EXAMPLES = ['面对加拉克苏斯吧', '让火焰净化一切', '打得不错', '拉格纳罗斯', '我是火车王', 'Lok\'tar'];
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function initUI() {
+    var data = global.HS_DATA;
+    if (!data) return;
+    var idx = buildIndex(data);
+    var meta = data.meta || {};
+
+    var $q = document.getElementById('q');
+    var $clear = document.getElementById('clear');
+    var $hint = document.getElementById('hint');
+    var $verdict = document.getElementById('verdict');
+    var $verdictText = document.getElementById('verdictText');
+    var $list = document.getElementById('list');
+    var $examples = document.getElementById('examples');
+    var $stats = document.getElementById('stats');
+
+    if ($stats) {
+      $stats.textContent = '已收录 ' + (meta.total || data.lines.length).toLocaleString() +
+        ' 条台词 · 英雄皮肤 / 表情 / 冒险首领 / 教程 · 数据生成于 ' + (meta.builtAt || '');
+    }
+
+    EXAMPLES.forEach(function (ex) {
+      var b = el('button', 'chip', ex);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        $q.value = ex;
+        run();
+        $q.focus();
+      });
+      $examples.appendChild(b);
+    });
+
+    function render(prevRaw) {
+      var res = query(idx, $q.value);
+      $list.textContent = '';
+      $clear.hidden = !$q.value;
+
+      if (!res.qn) {
+        $hint.hidden = false;
+        $verdict.hidden = true;
+        return;
+      }
+      $hint.hidden = true;
+      $verdict.hidden = false;
+      $verdict.className = 'verdict';
+
+      var hits = res.hits;
+      var top = hits.length ? hits[0].s : 0;
+      var tier, verdictText, showN;
+
+      if (top >= HIT_THRESHOLD) {
+        tier = 'hit';
+        verdictText = '很可能就是这句（相似度 ' + Math.round(top * 100) + '%）';
+        // 命中时只展示还算靠谱的候选（至少保留第一条）
+        var strong = 0;
+        for (var k = 0; k < hits.length; k++) if (hits[k].s >= MAYBE_THRESHOLD) strong++;
+        showN = Math.max(1, Math.min(strong, 6));
+      } else if (top >= MAYBE_THRESHOLD) {
+        tier = 'maybe';
+        verdictText = '没找到完全吻合的，以下是疑似台词（按相似度排序）';
+        showN = hits.length;
+      } else {
+        tier = 'none';
+        verdictText = hits.length ? '未找到匹配的台词 —— 下面是库里最接近的几条，仅供参考' : '未找到匹配的台词';
+        showN = Math.min(hits.length, 3);
+      }
+      $verdict.classList.add(tier);
+      $verdictText.textContent = verdictText;
+
+      if (!hits.length) {
+        var empty = el('div', 'empty', '换个说法试试：只打记得的那几个字，或者只打你念得出来的音。');
+        $list.appendChild(empty);
+        return;
+      }
+
+      for (var j = 0; j < showN; j++) {
+        var h = hits[j];
+        var it = idx.items[h.i];
+        var li = el('li', 'item ' + (h.s >= HIT_THRESHOLD ? 'hit' : h.s >= MAYBE_THRESHOLD ? 'maybe' : 'low'));
+
+        var score = el('div', 'score');
+        score.appendChild(document.createTextNode(String(Math.round(h.s * 100))));
+        score.appendChild(el('small', null, '%'));
+        li.appendChild(score);
+
+        var body = el('div', 'body');
+        body.appendChild(el('p', 'line', it.t));
+
+        var metaRow = el('div', 'meta');
+        var who = el('span', 'who' + (it.n ? '' : ' unknown'), it.n || '未知角色');
+        metaRow.appendChild(who);
+        if (it.k) metaRow.appendChild(el('span', 'kind', it.k));
+        metaRow.appendChild(el('span', 'src', (meta.srcLabels && meta.srcLabels[it.s]) || ''));
+        metaRow.appendChild(el('span', 'tag', it.g));
+        body.appendChild(metaRow);
+
+        li.appendChild(body);
+        $list.appendChild(li);
+      }
+    }
+
+    var timer = null;
+    function run() {
+      render();
+      syncUrl();
+    }
+
+    function syncUrl() {
+      try {
+        if (location.protocol === 'file:') return;
+        var v = $q.value.trim();
+        var url = v ? ('?q=' + encodeURIComponent(v)) : location.pathname;
+        history.replaceState(null, '', url);
+      } catch (e) { /* ignore */ }
+    }
+
+    $q.addEventListener('input', function () {
+      clearTimeout(timer);
+      $clear.hidden = !$q.value;
+      timer = setTimeout(run, 120);
+    });
+    $q.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { $q.value = ''; run(); }
+    });
+    $clear.addEventListener('click', function () {
+      $q.value = '';
+      run();
+      $q.focus();
+    });
+
+    // 预填 ?q= 参数
+    var m = /[?&]q=([^&]*)/.exec(location.search);
+    if (m) {
+      try { $q.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { $q.value = m[1]; }
+    }
+    render();
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initUI);
+    } else {
+      initUI();
+    }
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
