@@ -7,7 +7,7 @@
 <meta name="description" content="炉石传说台词模糊查询：输入你记得的一句台词，定位到角色、卡牌与出场语音。离线可用，纯静态网页。">
 <meta name="theme-color" content="#f6f1e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%231e2a3a%27 stroke=%27%23b8862b%27 stroke-width=%274%27/%3E%3Cpath d=%27M32 14l4.2 12.3L49 30l-12.8 3.7L32 46l-4.2-12.3L15 30l12.8-3.7z%27 fill=%27%23f3d68a%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261228c">
+<link rel="stylesheet" href="style.css?v=20261228e">
 </head>
 <body>
 <main class="wrap">
@@ -24,10 +24,11 @@
       <button id="clear" class="clear" type="button" aria-label="清空" hidden>×</button>
     </div>
     <div class="examples" id="examples" aria-label="示例"></div>
+    <p class="pynote" id="pynote" hidden>拼音库还在加载，同音字检索稍后自动生效…</p>
   </section>
 
   <section id="results" class="results" aria-live="polite">
-    <div class="hint" id="loading"><p>正在加载台词库（首次约 3 MB，加载过一次后浏览器会缓存，再打开就快了）…</p></div>
+    <div class="hint" id="loading"><p id="loadingText">正在加载台词库…</p></div>
     <div class="hint" id="hint" hidden>
       <p>怎么查：记得多少打多少，记不全、错一两个字、只会念不会写都没关系——同音字也会被找出来；完全没印象的句子会明确提示「未找到」。结果右侧有 ▶ 的条目可以直接播放语音。除了语音台词，卡牌的「趣闻」（风味文本，含简体和繁体两个版本）也一起收录了——有些印象里的“台词”其实出自卡牌趣闻。</p>
     </div>
@@ -40,7 +41,100 @@
     <p>当前覆盖：英雄 / 皮肤语音与表情、冒险模式首领、教程，普通随从 / 法术 / 地标的登场、攻击、死亡等语音（维基补充），以及所有可收集卡牌的卡牌趣闻（简中 + 繁中）；语音已转码为 mp3 随页面托管。</p>
   </footer>
 </main>
-<script defer src="data.js?v=20261228c"></script>
-<script defer src="app.js?v=20261228c"></script>
+<script>
+/* 加载器：台词库优先走 jsDelivr（国内通常比 github.io 快数倍），失败或卡住就并行回退到同源，谁先到用谁；
+   data.js 到货即可字面检索，拼音库 data-py.js 随后补上同音字检索。 */
+(function () {
+  var V = '20261228e';
+  var CDN = 'https://cdn.jsdelivr.net/gh/Lin-Z-C/hearthstone-lines@PINNED_SHA/docs/';
+  var $lt = document.getElementById('loadingText');
+  var t0 = Date.now();
+  function say(t) { if ($lt) $lt.textContent = t; }
+
+  function addScript(src, ok, fail) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = function () { if (ok) ok(); };
+    s.onerror = function () { if (fail) fail(); };
+    document.head.appendChild(s);
+  }
+
+  function fetchScript(url, onProgress) {
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var promise = fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      var got = 0, chunks = [];
+      if (!r.body || !r.body.getReader) return r.text().then(function (t) { return new Blob([t]); });
+      var reader = r.body.getReader();
+      return (function pump() {
+        return reader.read().then(function (res) {
+          if (res.done) return new Blob(chunks);
+          chunks.push(res.value); got += res.value.length;
+          if (onProgress) onProgress(got);
+          return pump();
+        });
+      })();
+    }).then(function (blob) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = URL.createObjectURL(blob);
+        s.onload = resolve; s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    });
+    return { promise: promise, abort: function () { try { if (ctrl) ctrl.abort(); } catch (e) {} } };
+  }
+
+  /* CDN 优先；CDN 失败或 4 秒内没有新数据就并行起同源下载，先完成者胜出并中止另一路（避免脚本被执行两次） */
+  var cdnBad = false; // CDN 一旦失败或输给同源，后续文件直接走同源，不再白等
+  function load(name, onProgress, cb) {
+    var settled = false, cdnJob = null, localJob = null, localStarted = false, cdnFailed = false, localFailed = false, stall = null;
+    function finish(ok, winJob) {
+      if (settled) return;
+      settled = true; clearTimeout(stall);
+      if (winJob === localJob) cdnBad = true;
+      if (cdnJob && cdnJob !== winJob) cdnJob.abort();
+      if (localJob && localJob !== winJob) localJob.abort();
+      cb(ok);
+    }
+    function arm() { clearTimeout(stall); stall = setTimeout(startLocal, 4000); }
+    function startLocal() {
+      if (localStarted || settled) return;
+      localStarted = true;
+      localJob = fetchScript(name + '?v=' + V, onProgress);
+      localJob.promise.then(function () { finish(true, localJob); }, function () { localFailed = true; if (cdnFailed || !cdnJob) finish(false); });
+    }
+    if (cdnBad) { startLocal(); return; }
+    cdnJob = fetchScript(CDN + name + '?v=' + V, function (got) { arm(); if (onProgress) onProgress(got); });
+    cdnJob.promise.then(function () { finish(true, cdnJob); }, function () { cdnBad = true; cdnFailed = true; startLocal(); });
+    arm();
+  }
+
+  function progress(got) {
+    say('正在加载台词库… 已下载 ' + (got / 1048576).toFixed(1) + ' MB（' + Math.round((Date.now() - t0) / 1000) + ' 秒）');
+  }
+  function boot() {
+    say('台词库已下载，正在建立索引…');
+    load('app.js', null, function (ok) { if (!ok) say('台词库加载失败，请刷新页面重试。'); });
+  }
+  window.__HS_PY_LOAD = function () {
+    load('data-py.js', null, function (ok) { if (ok && window.__HS_ON_PY) window.__HS_ON_PY(); });
+  };
+
+  /* 本地双击打开（file://）或浏览器不支持 fetch 时：直接按顺序插 <script> */
+  if (location.protocol === 'file:' || !window.fetch) {
+    window.__HS_PY_LOAD = function () {
+      addScript('data-py.js', function () { if (window.__HS_ON_PY) window.__HS_ON_PY(); });
+    };
+    addScript('data.js', function () { addScript('app.js'); }, function () { say('台词库加载失败，请刷新页面重试。'); });
+    return;
+  }
+
+  load('data.js', progress, function (ok) {
+    if (!ok) { say('台词库加载失败，请刷新页面重试。'); return; }
+    boot();
+  });
+})();
+</script>
 </body>
 </html>

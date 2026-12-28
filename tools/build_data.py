@@ -579,8 +579,14 @@ def main():
         "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基", "5": "卡牌趣闻", "6": "卡牌趣闻·繁中", "7": "酒馆战棋"},
         "py": CHAR_PY,
     }
-    payload = "window.HS_DATA=" + json.dumps({"meta": meta, "lines": lines}, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    # 拼音单独拆成 docs/data-py.js（window.HS_PY，与 lines 下标一一对应）：
+    # 台词正文先到就能先搜（字面匹配），拼音到了再补上同音字检索，首屏少下载约 0.8MB。
+    py_list = [x[5] for x in lines]
+    slim = [x[:5] + ["", x[6]] for x in lines]
+    payload = "window.HS_DATA=" + json.dumps({"meta": meta, "lines": slim}, ensure_ascii=False, separators=(",", ":")) + ";\n"
     OUT.write_text(payload, encoding="utf-8")
+    OUT_PY = ROOT / "docs" / "data-py.js"
+    OUT_PY.write_text("window.HS_PY=" + json.dumps(py_list, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
     print("总条数:", len(lines), "| 用时 %.1fs" % (time.time() - t0))
     print("各来源:", stats["by_src"], "| 维基去重跳过:", n_wiki_dup)
@@ -588,7 +594,7 @@ def main():
     print("角色名为空:", stats["name_empty"], "| 仍是英文的台词条数:", sum(stats["name_english"].values()),
           "(%.1f%%)" % (100 * sum(stats["name_english"].values()) / max(1, len(lines))))
     print("类型分布:", Counter(x[2] for x in lines).most_common(12))
-    print("输出:", OUT, "%.1f MB" % (OUT.stat().st_size / 1e6))
+    print("输出:", OUT, "%.1f MB" % (OUT.stat().st_size / 1e6), "|", OUT_PY.name, "%.1f MB" % (OUT_PY.stat().st_size / 1e6))
 
 
 if __name__ == "__main__":
