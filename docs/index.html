@@ -7,7 +7,7 @@
 <meta name="description" content="炉石传说台词模糊查询：输入你记得的一句台词，定位到角色、卡牌与出场语音。离线可用，纯静态网页。">
 <meta name="theme-color" content="#f6f1e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%231e2a3a%27 stroke=%27%23b8862b%27 stroke-width=%274%27/%3E%3Cpath d=%27M32 14l4.2 12.3L49 30l-12.8 3.7L32 46l-4.2-12.3L15 30l12.8-3.7z%27 fill=%27%23f3d68a%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261228e">
+<link rel="stylesheet" href="style.css?v=20261229a">
 </head>
 <body>
 <main class="wrap">
@@ -38,14 +38,14 @@
 
   <footer class="foot">
     <p>台词文本与语音来自《炉石传说》客户端本地化文件 <code>Strings/zhCN/*_AUDIO.txt</code> 及<a href="https://wiki.ifindhs.com" rel="noopener" target="_blank">炉石传说中文维基</a>（wiki.ifindhs.com），台词与语音版权归暴雪娱乐所有，本页仅供爱好者检索使用。</p>
-    <p>当前覆盖：英雄 / 皮肤语音与表情、冒险模式首领、教程，普通随从 / 法术 / 地标的登场、攻击、死亡等语音（维基补充），以及所有可收集卡牌的卡牌趣闻（简中 + 繁中）；语音已转码为 mp3 随页面托管。</p>
+    <p>当前覆盖：英雄 / 皮肤语音与表情、冒险模式首领、教程，普通随从 / 法术 / 地标的登场、攻击、死亡等语音（维基补充），酒馆战棋随从 / 调酒师 / 英雄皮肤 / 伙伴语音（从游戏本地音频包提取，无官方字幕的文本为语音转写），以及所有可收集卡牌的卡牌趣闻（简中 + 繁中）；语音已转码为 mp3 随页面托管。</p>
   </footer>
 </main>
 <script>
 /* 加载器：台词库优先走 jsDelivr（国内通常比 github.io 快数倍），失败或卡住就并行回退到同源，谁先到用谁；
    data.js 到货即可字面检索，拼音库 data-py.js 随后补上同音字检索。 */
 (function () {
-  var V = '20261228e';
+  var V = '20261229a';
   var CDN = 'https://cdn.jsdelivr.net/gh/Lin-Z-C/hearthstone-lines@82ed5655ca4813cea1b41119dd669e561b6442ee/docs/';
   var $lt = document.getElementById('loadingText');
   var t0 = Date.now();

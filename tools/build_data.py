@@ -570,6 +570,34 @@ def main():
             n_bg += 1
     stats["by_src"]["wiki_bg_voice.json"] = n_bg
 
+    # ---- 酒馆战棋本地语音（从游戏音频包提取 + 语音识别转写） ----
+    n_bgl = 0
+    bg_local_path = ROOT / "data_src" / "bg_local_voice.json"
+    if bg_local_path.exists():
+        existing_keys = set((re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", x[0].lower()), x[1]) for x in lines)
+        for it in json.load(open(bg_local_path, encoding="utf-8")):
+            t = (it.get("t") or "").strip()
+            if not t:
+                continue
+            name = it.get("n") or ""
+            m = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", t.lower())
+            if not m:
+                continue
+            key = (m, name)
+            if key in existing_keys:
+                continue
+            existing_keys.add(key)
+            aid = (it.get("a") or "").strip()
+            af = safe_audio(aid) if aid else ""
+            if af not in audio_set:
+                af = ""
+            sid = 8 if int(it.get("s") or 8) == 8 else 7
+            lines.append([t, name, it.get("k") or "其他", aid or ("BGLTXT_%d" % n_bgl), sid, to_py(m), af])
+            if af:
+                stats["audio"] += 1
+            n_bgl += 1
+    stats["by_src"]["bg_local_voice.json"] = n_bgl
+
     meta = {
         "total": len(lines),
         "bySrc": stats["by_src"],
@@ -578,7 +606,7 @@ def main():
         "nameEnglish": sum(stats["name_english"].values()),
         "emptySkipped": stats["empty_norm"],
         "audioLines": stats["audio"],
-        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基", "5": "卡牌趣闻", "6": "卡牌趣闻·繁中", "7": "酒馆战棋"},
+        "srcLabels": {"1": "语音文本", "2": "冒险台词", "3": "新手教程", "4": "中文维基", "5": "卡牌趣闻", "6": "卡牌趣闻·繁中", "7": "酒馆战棋", "8": "酒馆战棋·语音转写"},
         "py": CHAR_PY,
     }
     # 语音位置（包号:偏移:长度）直接写进 data.js：页面点击 ▶ 时不必再单独下载 1.4MB 的 packidx.js

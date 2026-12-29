@@ -130,3 +130,19 @@ git push -u origin main
 - 结果渲染后 350ms 自动预取前 3 条语音（每条十几 KB），点 ▶ 基本秒播。
 - 语音分片来源见 `docs/app.js` 里的 `AUDIO_BASES`：先试 GitHub 镜像（`gh-proxy.com` / `ghfast.top`），失败、6 秒超时或返回长度不符就回退到同源。不想用第三方镜像，删掉数组前两项即可。
 - 音频包（`docs/audio/pack-*.bin`，共 ~216MB）超过 jsDelivr 的仓库体积上限，所以语音不走 jsDelivr。
+
+### 酒馆战棋本地语音（tools/bg_local_voice.py）
+
+炉石安装目录的 `Data/Win` 音频包（`soundmission_bgs_zhcn`、`playsound_base_zhcn`、`soundotherminion_base_zhcn` 等）带酒馆战棋中文配音，但游戏文本表里没有对应字幕；`tools/bg_local_voice.py` 负责从本地音频包补全：
+
+1. `python tools/bg_local_voice.py scan`（首次）→ `.tmp/audio_names.json`
+2. `python tools/bg_local_voice.py map` → `.tmp/bg_map.json`（中文维基音频 ID / 卡牌代码 / 英文维基兜底 → 卡名、类型）
+3. `python tools/bg_local_voice.py extract`、`encode` → 解码 wav → 裁剪并转 mp3
+4. `python tools/bg_local_voice.py batches` → 生成识别批次；逐批跑语音识别，结果按 `[0:start,end,说话人] 文本` 写入 `.tmp/bg_asr/batch-NNN.txt`
+5. `python tools/bg_local_voice.py import` → `.tmp/bg_asr_text.json`
+6. `python tools/bg_local_voice.py finalize` → `data_src/bg_local_voice.json`（`s=7` 维基原文，`s=8` 语音转写）
+7. `python tools/bg_local_voice.py pack` → 追加 `docs/audio/pack-03.bin` 与 `packidx.js` 条目
+8. `python tools/build_data.py` 重建 `docs/data.js` / `data-py.js`
+
+依赖 `UnityPy` 与 `imageio-ffmpeg`（都装在 `D://python`）。语音转写文本不是官方字幕，来源标记为「酒馆战棋·语音转写」。
+
