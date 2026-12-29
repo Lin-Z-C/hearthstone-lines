@@ -51,6 +51,7 @@ data_src/             ← 中间数据（大多不进 git，见下）
 - 仍有约 5.6% 的条目角色名显示为英文或内部 ID（很新的皮肤、部分冒险代号，HearthstoneJSON 只更新到泰坦版本）
 - 约 2,000 条维基台词未识别出中文类型，归为「其他」
 - 酒馆战棋的死亡 / 攻击「吼叫音」没有台词文本，作为「仅音效」条目挂到对应角色名下（共 642 条，来源「酒馆战棋·音效」），搜角色名即可看到并播放
+- 本地文本表（语音文本 + 冒险台词 + 教程）里的台词，只要本地中文音频包里有同名片段，都已提取并带 ▶（含触发类 1,606 条）；仍有约 1,500 条本地台词在本地包中找不到中文音频（多为占位 TAG 的旧英雄触发词、少数冒险 / 教程），没有 ▶
 - 台词与语音版权归暴雪娱乐所有，本项目仅作爱好者学习交流使用，请勿商用
 
 ## 检索怎么做的
@@ -148,3 +149,14 @@ git push -u origin main
 
 依赖 `UnityPy` 与 `imageio-ffmpeg`（都装在 `D://python`）。语音转写文本不是官方字幕，来源标记为「酒馆战棋·语音转写」。
 
+### 本地音频补齐（tools/fill_local_audio.py）
+
+`Strings/zhCN/*_AUDIO.txt` 里不少台词（冒险模式为主，还有触发 / 英雄技能等）原本没有 ▶，只是因为它们的音频在本地 `Data/Win` 音频包中而没有被打包。该脚本按 TAG 去 `.tmp/audio_names.json` 找同名的 zhcn 片段，提取 → 裁剪 → 转 mp3 → 追加到 `pack-NN.bin` 并更新 `packidx.js`：
+
+```bash
+python tools/fill_local_audio.py scan     # 生成 .tmp/lf_targets.json（显式跳过 packidx 已有）
+python tools/fill_local_audio.py extract  # UnityPy 解码
+python tools/fill_local_audio.py encode   # 裁剪 + ffmpeg
+python tools/fill_local_audio.py pack     # 打包 + 更新 packidx.js
+python tools/build_data.py                # 重建 data.js，自动按 TAG 挂上音频
+```

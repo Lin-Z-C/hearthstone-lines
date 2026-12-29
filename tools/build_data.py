@@ -434,7 +434,12 @@ def main():
                 continue
             py = to_py(m)
             ab = safe_audio(tag.replace(" ", ""))
-            af = ab if ab in audio_set else ""
+            if ab in audio_set:
+                af = ab
+            elif (ab + "_01") in audio_set:  # 少数占位 TAG 与本地片段名差一个 _01 后缀
+                af = ab + "_01"
+            else:
+                af = ""
             if af:
                 stats["audio"] += 1
             lines.append([disp, name, kind, tag, sid, py, af])
