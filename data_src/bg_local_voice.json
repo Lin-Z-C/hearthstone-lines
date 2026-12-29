@@ -1,10 +1,24 @@
 [
 {
+"n": "烈火飞鱼",
+"k": "登场",
+"a": "VO_BG25_040_X_MurlocDragon_Play_01",
+"t": "",
+"s": 9
+},
+{
 "n": "迷你侍从",
 "k": "登场",
 "a": "VO_BG23_000_Female_Naga_Play_01",
 "t": "呀哈哈。",
 "s": 8
+},
+{
+"n": "黏冻大肚怪",
+"k": "登场",
+"a": "VO_BG25_005_Male_SlimeGiant_Play_01",
+"t": "",
+"s": 9
 },
 {
 "n": "机鱼圣者",
@@ -26,6 +40,13 @@
 "a": "VO_BG27_007_Male_MurlocMech_Play_01",
 "t": "Man go man go.",
 "s": 8
+},
+{
+"n": "奔波尔霸",
+"k": "登场",
+"a": "VO_BG24_012_Male_Murloc_Play_01",
+"t": "",
+"s": 9
 },
 {
 "n": "裁脍鱼人",
@@ -1883,6 +1904,13 @@
 "s": 8
 },
 {
+"n": "冽泉鱼人",
+"k": "登场",
+"a": "VO_BG31_029_Female_Murloc_Play_01",
+"t": "",
+"s": 9
+},
+{
 "n": "时空扭曲小号手",
 "k": "登场",
 "a": "VO_BG26_029_Male_AirElemental_Play_01",
@@ -2000,6 +2028,13 @@
 "a": "VO_BG31_017_Female_Elemental_Play_01",
 "t": "凝望着美妙的光芒。",
 "s": 8
+},
+{
+"n": "极速野猪骑士",
+"k": "登场",
+"a": "VO_BG31_043_Male_Quilboar_Play_01",
+"t": "",
+"s": 9
 },
 {
 "n": "时空扭曲百夫长",
@@ -3473,6 +3508,13 @@
 },
 {
 "n": "胡桃夹子王",
+"k": "淘汰对手",
+"a": "VO_TB_BaconShop_HERO_12_SKIN_C_Male_Beast_Emote_Knockout_01",
+"t": "",
+"s": 9
+},
+{
+"n": "胡桃夹子王",
 "k": "战斗开始",
 "a": "VO_TB_BaconShop_HERO_12_SKIN_C_Male_Beast_Emote_Greetings_02",
 "t": "哈哈哈，是哈哈！",
@@ -3501,6 +3543,13 @@
 },
 {
 "n": "胡桃夹子王",
+"k": "表情·英雄问候",
+"a": "VO_TB_BaconShop_HERO_12_SKIN_C_Male_Beast_Emote_HeroGreetings_01",
+"t": "",
+"s": 9
+},
+{
+"n": "胡桃夹子王",
 "k": "选中",
 "a": "VO_TB_BaconShop_HERO_12_SKIN_C_Male_Beast_Emote_Picked_01",
 "t": "诶。",
@@ -3526,6 +3575,13 @@
 "a": "VO_TB_BaconShop_HERO_12_SKIN_C_Male_Beast_Emote_Knockout_02",
 "t": "切。我。",
 "s": 8
+},
+{
+"n": "胡桃夹子王",
+"k": "吃鸡",
+"a": "VO_TB_BaconShop_HERO_12_SKIN_C_Male_Beast_Emote_Winstreak_01",
+"t": "",
+"s": 9
 },
 {
 "n": "盛装麦迪文",
@@ -4767,6 +4823,13 @@
 "s": 8
 },
 {
+"n": "天灾巨龙辛达苟萨",
+"k": "战斗开始",
+"a": "VO_TB_BaconShop_HERO_27_SKIN_C_Female_Dragon_Emote_Greetings_01",
+"t": "",
+"s": 9
+},
+{
 "n": "混乱之球",
 "k": "游戏开始",
 "a": "VO_TB_BaconShop_HERO_29_SKIN_D_Male_ElderGod_Emote_NewGame_01",
@@ -5213,6 +5276,13 @@
 "a": "VO_TB_BaconShop_HERO_44_SKIN_B_Sylvanas_Undead_BG_HeroGreetings_LichKing_01",
 "t": "对于你这种人死亡会很痛苦。",
 "s": 8
+},
+{
+"n": "学习中的阿凯",
+"k": "战斗开始",
+"a": "VO_TB_BaconShop_HERO_16_SKIN_F_Female_Human_BG_Greetings_01",
+"t": "",
+"s": 9
 },
 {
 "n": "牌桌恶棍帕奇斯",
@@ -6130,6 +6200,13 @@
 "a": "VO_BG25_HERO_105_SKIN_E_Male_Tauren_Emote_Winstreak_01",
 "t": "太棒了。",
 "s": 8
+},
+{
+"n": "鲨鱼帕奇维克",
+"k": "淘汰对手",
+"a": "VO_TB_BaconShop_HERO_34_SKIN_E_Male_Undead_BG_Knockout_01",
+"t": "",
+"s": 9
 },
 {
 "n": "滑雪的拉格纳罗斯",
@@ -9513,6 +9590,13 @@
 "s": 8
 },
 {
+"n": "鱼人鲍勃",
+"k": "招募中型随从",
+"a": "VO_BGBAR_17_Male_Murloc_RecruitMediumMinion_01",
+"t": "",
+"s": 9
+},
+{
 "n": "耐普图隆",
 "k": "冻结",
 "a": "VO_BGBAR_16_Male_Elemental_AfterFreezing_02",
@@ -9805,6 +9889,13 @@
 "a": "VO_BGBAR_17_Male_Murloc_ShopToCombat_01",
 "t": "预备就位出发。",
 "s": 8
+},
+{
+"n": "鱼人鲍勃",
+"k": "选择英雄",
+"a": "VO_BGBAR_17_Male_Murloc_Dancin' Deryl_01",
+"t": "",
+"s": 9
 },
 {
 "n": "耐普图隆",
@@ -10134,6 +10225,13 @@
 "a": "VO_BGBAR_16_Male_Elemental_AfterShopUpgrade_03",
 "t": "海洋虽然深邃，但我的库存更深。",
 "s": 8
+},
+{
+"n": "鱼人鲍勃",
+"k": "闲聊",
+"a": "VO_BGBAR_17_Male_Murloc_Idle_02",
+"t": "",
+"s": 9
 },
 {
 "n": "耐普图隆",
@@ -17668,6 +17766,13 @@
 "s": 8
 },
 {
+"n": "鱼人鲍勃",
+"k": "战斗失利",
+"a": "VO_BGBAR_17_Male_Murloc_CombatLoss_03",
+"t": "",
+"s": 9
+},
+{
 "n": "超能鲍勃",
 "k": "招募大型随从",
 "a": "VO_BGBAR_06_Male_Human_RecruitLargeMinion_02",
@@ -17785,6 +17890,13 @@
 "a": "VO_BGBAR_06_Male_Human_AfterShopUpgrade_02",
 "t": "你的力量提升了？",
 "s": 8
+},
+{
+"n": "鱼人鲍勃",
+"k": "冻结",
+"a": "VO_BGBAR_17_Male_Murloc_AfterFreezing_01",
+"t": "",
+"s": 9
 },
 {
 "n": "超能鲍勃",
@@ -17969,6 +18081,20 @@
 "s": 8
 },
 {
+"n": "黏冻大肚怪",
+"k": "死亡",
+"a": "VO_BG25_005_Male_SlimeGiant_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "熔岩鱼人",
+"k": "死亡",
+"a": "VO_BG25_046_Female_MurlocElemental_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "管理者埃克索图斯",
 "k": "死亡",
 "a": "VO_BGS_105_Male_Flamewaker_Death_01",
@@ -17976,11 +18102,39 @@
 "s": 8
 },
 {
+"n": "帝国之手",
+"k": "死亡",
+"a": "VO_BGS_110_Female_Draenei_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "熔岩鱼人",
+"k": "攻击",
+"a": "VO_BG25_046_Female_MurlocElemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "裁脍鱼人",
 "k": "攻击",
 "a": "VO_BG24_013_Female_Murloc_Attack_01",
 "t": "Well.",
 "s": 8
+},
+{
+"n": "烈火飞鱼",
+"k": "攻击",
+"a": "VO_BG25_040_X_MurlocDragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "“厨房煞星”诺米",
+"k": "死亡",
+"a": "VO_BGS_104_Male_Pandaren_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "小拉格",
@@ -17997,11 +18151,32 @@
 "s": 8
 },
 {
+"n": "古神的卫士",
+"k": "死亡",
+"a": "VO_BGS_107_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "裁脍鱼人",
 "k": "死亡",
 "a": "VO_BG24_013_Female_Murloc_Death_01",
 "t": "出来 all。",
 "s": 8
+},
+{
+"n": "烈火飞鱼",
+"k": "死亡",
+"a": "VO_BG25_040_X_MurlocDragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "黏冻大肚怪",
+"k": "攻击",
+"a": "VO_BG25_005_Male_SlimeGiant_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "奔波尔霸",
@@ -18018,11 +18193,39 @@
 "s": 8
 },
 {
+"n": "迷你侍从",
+"k": "攻击",
+"a": "VO_BG23_000_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "钢铁鱼人II型",
 "k": "死亡",
 "a": "VO_BG27_007_Male_MurlocMech_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "机鱼圣者",
+"k": "死亡",
+"a": "VO_BG20_401_Male_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "钢铁鱼人II型",
+"k": "攻击",
+"a": "VO_BG27_007_Male_MurlocMech_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "机鱼圣者",
+"k": "攻击",
+"a": "VO_BG20_401_Male_Mech_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "调酒师鲍勃",
@@ -18039,6 +18242,20 @@
 "s": 8
 },
 {
+"n": "闪鳞纳迦",
+"k": "攻击",
+"a": "VO_BG23_008_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "蓝壳始祖龟",
+"k": "死亡",
+"a": "VO_BG24_018_Male_Tortollan_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "刺背骑士",
 "k": "攻击",
 "a": "VO_BG20_204_Male_Quilboar_Attack_01",
@@ -18053,6 +18270,69 @@
 "s": 8
 },
 {
+"n": "炫目的光耀之子",
+"k": "死亡",
+"a": "VO_BG21_020_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "震地者",
+"k": "死亡",
+"a": "VO_BG20_106_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "晾膘的游客",
+"k": "死亡",
+"a": "VO_BG20_301_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "复仇者帕什玛",
+"k": "攻击",
+"a": "VO_BG23_014_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "贝类收藏家",
+"k": "攻击",
+"a": "VO_BG23_002_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "雷矛军官",
+"k": "攻击",
+"a": "VO_BG22_HERO_003_Buddy_Female_Dwarf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "飞行训练师",
+"k": "攻击",
+"a": "VO_BG20_HERO_283_Buddy_Female_Dwarf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "亡首圣贤",
+"k": "攻击",
+"a": "VO_BG20_HERO_103_Buddy_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "暗视长者",
+"k": "攻击",
+"a": "VO_BG23_018_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "贝类收藏家",
 "k": "死亡",
 "a": "VO_BG23_002_Male_Naga_Death_01",
@@ -18060,11 +18340,32 @@
 "s": 8
 },
 {
+"n": "垂滴的蜡烛巨龙",
+"k": "攻击",
+"a": "VO_BG25_025_Male_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "霜狼军官",
 "k": "攻击",
 "a": "VO_BG22_HERO_002_Buddy_Female_Orc_Attack_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "缤纷冰灵",
+"k": "攻击",
+"a": "VO_BG24_000_Female_IceElemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "剃刀沼泽地卜师",
+"k": "死亡",
+"a": "VO_BG20_100_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "雏龙走私商",
@@ -18079,6 +18380,13 @@
 "a": "VO_BG23_013_Female_Naga_Attack_01",
 "t": "可以啊。",
 "s": 8
+},
+{
+"n": "潮汐主母阿茜萨",
+"k": "死亡",
+"a": "VO_BG23_013_Female_Naga_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "海上走私贩",
@@ -18109,6 +18417,27 @@
 "s": 8
 },
 {
+"n": "诗情笔友",
+"k": "死亡",
+"a": "VO_BG24_019_Female_Kobold_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲废料铁匠",
+"k": "攻击",
+"a": "VO_BG23_019_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "刺背骑士",
+"k": "死亡",
+"a": "VO_BG20_204_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "震地者",
 "k": "攻击",
 "a": "VO_BG20_106_Female_Quilboar_Attack_01",
@@ -18116,11 +18445,46 @@
 "s": 7
 },
 {
+"n": "狂棍野猪人",
+"k": "攻击",
+"a": "VO_BG20_104_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "烟雾元素",
+"k": "攻击",
+"a": "VO_BG21_021_Male_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "路霸野猪人",
 "k": "死亡",
 "a": "VO_BG20_101_Male_Quilboar_Death_01",
 "t": "哦。嗯。",
 "s": 8
+},
+{
+"n": "挑衅的船工",
+"k": "死亡",
+"a": "VO_BG21_018_Female_Dwarf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "獠牙队长",
+"k": "攻击",
+"a": "VO_BG20_206_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "复仇者帕什玛",
+"k": "死亡",
+"a": "VO_BG23_014_Female_Naga_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "熔岩潜伏者",
@@ -18144,11 +18508,32 @@
 "s": 8
 },
 {
+"n": "加德林大师",
+"k": "攻击",
+"a": "VO_BG20_HERO_201_Buddy_Male_Troll_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "纳萨诺斯·凋零者",
 "k": "攻击",
 "a": "VO_BG25_026_Male_Forsaken_Attack_01",
 "t": "呵。",
 "s": 8
+},
+{
+"n": "德拉诺什·萨鲁法尔",
+"k": "攻击",
+"a": "VO_BG20_HERO_102_Buddy_Male_Orc_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "怪物",
+"k": "死亡",
+"a": "VO_BG20_HERO_282_Buddy_Death",
+"t": "",
+"s": 9
 },
 {
 "n": "路霸野猪人",
@@ -18158,11 +18543,39 @@
 "s": 7
 },
 {
+"n": "日暮蛮兵",
+"k": "攻击",
+"a": "VO_BG23_010_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "雏龙走私商",
 "k": "攻击",
 "a": "VO_BG21_013_Female_Gnome_Attack_01",
 "t": "要雏龙帮忙吗？",
 "s": 7
+},
+{
+"n": "獠牙队长",
+"k": "死亡",
+"a": "VO_BG20_206_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "不耐烦的末日预言者",
+"k": "死亡",
+"a": "VO_BG21_007_Female_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "已腐蚀的侍从",
+"k": "攻击",
+"a": "VO_BG23_012_Male_Naga_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "海鲜投喂手",
@@ -18172,6 +18585,13 @@
 "s": 7
 },
 {
+"n": "折跃之翼",
+"k": "死亡",
+"a": "VO_BG24_004_Female_FaerieDragon_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "螳螂妖女皇",
 "k": "攻击",
 "a": "VO_BG22_402_Female_Mantid_Attack_01",
@@ -18179,11 +18599,32 @@
 "s": 8
 },
 {
+"n": "谋略大师伦德尔",
+"k": "攻击",
+"a": "VO_BG24_022_Male_Dredger_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "纳萨诺斯·凋零者",
+"k": "死亡",
+"a": "VO_BG25_026_Male_Forsaken_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "挑衅的船工",
 "k": "攻击",
 "a": "VO_BG21_018_Female_Dwarf_Attack_01",
 "t": "我要扳手，你别伸手。",
 "s": 7
+},
+{
+"n": "步行坦克",
+"k": "死亡",
+"a": "VO_BG21_023_Male_Gnome_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "小动物照管员",
@@ -18214,11 +18655,67 @@
 "s": 8
 },
 {
+"n": "躁动欺诈者",
+"k": "攻击",
+"a": "VO_BG21_006_Female_Demon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "烟雾元素",
+"k": "死亡",
+"a": "VO_BG21_021_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "谋略大师伦德尔",
+"k": "死亡",
+"a": "VO_BG24_022_Male_Dredger_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "小动物照管员",
+"k": "攻击",
+"a": "VO_BG23_003_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "皇家守护者",
+"k": "攻击",
+"a": "VO_BG25_024_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "狂棍野猪人",
+"k": "死亡",
+"a": "VO_BG20_104_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "蓝壳始祖龟",
+"k": "攻击",
+"a": "VO_BG24_018_Male_Tortollan_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "深海钓客",
 "k": "死亡",
 "a": "VO_BG23_004_Female_Naga_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "阿迦玛甘，野猪之神",
+"k": "攻击",
+"a": "VO_BG20_205_Male_Beast_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "坚牙野猪人",
@@ -18242,6 +18739,27 @@
 "s": 8
 },
 {
+"n": "诗情笔友",
+"k": "攻击",
+"a": "VO_BG24_019_Female_Kobold_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "茶水大师西塔尔",
+"k": "死亡",
+"a": "VO_BG24_020_Male_Venthyr_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "剃刀沼泽地卜师",
+"k": "攻击",
+"a": "VO_BG20_100_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "皇家守护者",
 "k": "死亡",
 "a": "VO_BG25_024_Male_Naga_Death_01",
@@ -18254,6 +18772,41 @@
 "a": "VO_BG23_012_Male_Naga_Death_01",
 "t": "爹呀。",
 "s": 8
+},
+{
+"n": "提克迪奥斯",
+"k": "攻击",
+"a": "VO_BG24_010_Male_Nathrezim_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "鲜血勇士",
+"k": "攻击",
+"a": "VO_BG23_017_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "卡尔加",
+"k": "死亡",
+"a": "VO_BG20_303_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "躁动欺诈者",
+"k": "死亡",
+"a": "VO_BG21_006_Female_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "飞行训练师",
+"k": "死亡",
+"a": "VO_BG20_HERO_283_Buddy_Female_Dwarf_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "深海钓客",
@@ -18270,11 +18823,46 @@
 "s": 7
 },
 {
+"n": "闪鳞纳迦",
+"k": "死亡",
+"a": "VO_BG23_008_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲废料铁匠",
+"k": "死亡",
+"a": "VO_BG23_019_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "泰蕾苟萨",
 "k": "攻击",
 "a": "VO_BG21_015_Female_Dragon_Attack_01",
 "t": "当心凡人。",
 "s": 7
+},
+{
+"n": "螳螂妖女皇",
+"k": "死亡",
+"a": "VO_BG22_402_Female_Mantid_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "加德林大师",
+"k": "死亡",
+"a": "VO_BG20_HERO_201_Buddy_Male_Troll_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "雷矛军官",
+"k": "死亡",
+"a": "VO_BG22_HERO_003_Buddy_Female_Dwarf_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "阿格姆·棘咒",
@@ -18284,11 +18872,53 @@
 "s": 8
 },
 {
+"n": "阿迦玛甘，野猪之神",
+"k": "死亡",
+"a": "VO_BG20_205_Male_Beast_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "德拉诺什·萨鲁法尔",
 "k": "死亡",
 "a": "VO_BG20_HERO_102_Buddy_Male_Orc_Death_01",
 "t": "哎。",
 "s": 8
+},
+{
+"n": "海礁探险者",
+"k": "死亡",
+"a": "VO_BG23_016_Male_Tauren_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "刺背蛮兵",
+"k": "死亡",
+"a": "VO_BG20_103_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "报废废铁回收机",
+"k": "死亡",
+"a": "VO_BG24_007_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "鲜血勇士",
+"k": "死亡",
+"a": "VO_BG23_017_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "垂滴的蜡烛巨龙",
+"k": "死亡",
+"a": "VO_BG25_025_Male_Dragon_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "提克迪奥斯",
@@ -18298,11 +18928,32 @@
 "s": 8
 },
 {
+"n": "茶水大师西塔尔",
+"k": "攻击",
+"a": "VO_BG24_020_Male_Venthyr_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "暗视长者",
 "k": "死亡",
 "a": "VO_BG23_018_Male_Quilboar_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "荆棘召唤者",
+"k": "死亡",
+"a": "VO_BG20_105_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "海礁探险者",
+"k": "攻击",
+"a": "VO_BG23_016_Male_Tauren_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "刺背蛮兵",
@@ -18326,6 +18977,13 @@
 "s": 8
 },
 {
+"n": "荆棘召唤者",
+"k": "攻击",
+"a": "VO_BG20_105_Female_Quilboar_Attack_02",
+"t": "",
+"s": 9
+},
+{
 "n": "折跃之翼",
 "k": "攻击",
 "a": "VO_BG24_004_Female_FaerieDragon_Attack_01",
@@ -18347,6 +19005,13 @@
 "s": 8
 },
 {
+"n": "海鲜投喂手",
+"k": "死亡",
+"a": "VO_BG21_011_Male_Dwarf_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "阿格姆·棘咒",
 "k": "攻击",
 "a": "VO_BG20_302_Male_Quilboar_Attack_01",
@@ -18361,11 +19026,32 @@
 "s": 8
 },
 {
+"n": "烟火狂热者",
+"k": "死亡",
+"a": "VO_BG25_030_Male_HighElf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "深沉蓝调歌手",
+"k": "死亡",
+"a": "VO_BG26_043_Male_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "饥饿的憎恶",
 "k": "死亡",
 "a": "VO_BG25_014_Male_Abomination_Death_01",
 "t": "哎呦。",
 "s": 8
+},
+{
+"n": "后台保安",
+"k": "死亡",
+"a": "VO_BG26_027_Male_Darkglare_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "后台保安",
@@ -18375,11 +19061,53 @@
 "s": 8
 },
 {
+"n": "油彩画家",
+"k": "死亡",
+"a": "VO_BG26_052_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲宝石走私商",
+"k": "死亡",
+"a": "VO_BG24_011_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "蓄势二重唱",
+"k": "攻击",
+"a": "VO_BG26_000_Male_Ogre_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "海中召唤师",
 "k": "死亡",
 "a": "VO_BG27_012_Female_NagaElemental_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "多面辅助无人机",
+"k": "死亡",
+"a": "VO_BG26_037_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "奇瑰打击乐手",
+"k": "攻击",
+"a": "VO_BG26_026_Female_Shivarra_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "死亡群居蛛魔",
+"k": "死亡",
+"a": "VO_BG25_011_Female_NerubianSpider_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "永恒召唤者",
@@ -18389,11 +19117,32 @@
 "s": 8
 },
 {
+"n": "唱片走私犯",
+"k": "攻击",
+"a": "VO_BG26_017_Female_Goblin_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "复活的骑兵",
 "k": "攻击",
 "a": "VO_BG25_001_Male_OrcZombie_Attack_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "渣滓招募官",
+"k": "死亡",
+"a": "VO_BG26_018_Male_Troll_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "多面辅助无人机",
+"k": "攻击",
+"a": "VO_BG26_037_Female_Mech_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "海中召唤师",
@@ -18403,11 +19152,39 @@
 "s": 8
 },
 {
+"n": "尸体提炼师",
+"k": "死亡",
+"a": "VO_BG25_033_Female_DarkIronDwarf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "火药运输工",
+"k": "死亡",
+"a": "VO_BG25_017_Female_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "灵魂回溯者",
+"k": "攻击",
+"a": "VO_BG26_025_Male_Jailer_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "刀剑收藏家",
 "k": "攻击",
 "a": "VO_BG25_018_Male_Human_Attack_01",
 "t": "Yeah.",
 "s": 8
+},
+{
+"n": "时空扭曲盗墓贼",
+"k": "死亡",
+"a": "VO_BG25_012_Female_Geist_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "沉默的泳者",
@@ -18424,11 +19201,39 @@
 "s": 8
 },
 {
+"n": "风暴使者",
+"k": "攻击",
+"a": "VO_BG26_011_Male_StormDrake_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "手风琴机器人",
 "k": "攻击",
 "a": "VO_BG26_034_Female_Mech_Attack_01",
 "t": "嗯。",
 "s": 8
+},
+{
+"n": "恐惧胡子王",
+"k": "死亡",
+"a": "VO_BG27_011_Male_DemonPirate_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "蛛魔之王阿努巴拉克",
+"k": "攻击",
+"a": "VO_BG25_007_Male_CryptLord_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "饥饿的憎恶",
+"k": "攻击",
+"a": "VO_BG25_014_Male_Abomination_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "棘化荆蔓女巫",
@@ -18438,6 +19243,62 @@
 "s": 8
 },
 {
+"n": "火药运输工",
+"k": "攻击",
+"a": "VO_BG25_017_Female_Human_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲盗墓贼",
+"k": "攻击",
+"a": "VO_BG25_012_Female_Geist_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "催眠机器人",
+"k": "攻击",
+"a": "VO_BG26_035_Female_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "采集者猎手",
+"k": "攻击",
+"a": "VO_BG25_027_Female_Dragonspawn_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "刺头吹笛人",
+"k": "死亡",
+"a": "VO_BG26_049_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "深沉蓝调歌手",
+"k": "攻击",
+"a": "VO_BG26_043_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "作曲鬃师",
+"k": "攻击",
+"a": "VO_BG26_051_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "灵魂回溯者",
+"k": "死亡",
+"a": "VO_BG26_025_Male_Jailer_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "灵魂切分者",
 "k": "死亡",
 "a": "VO_BG25_023_Male_CentaurSkeleton_Death_01",
@@ -18445,11 +19306,46 @@
 "s": 8
 },
 {
+"n": "风暴使者",
+"k": "死亡",
+"a": "VO_BG26_011_Male_StormDrake_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "辛多雷直射手",
 "k": "死亡",
 "a": "VO_BG25_016_Female_BloodElf_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "南海卖艺者",
+"k": "攻击",
+"a": "VO_BG26_016_Female_HumanKulTiran_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "热情沙锤手",
+"k": "攻击",
+"a": "VO_BG26_044_Female_NagaCentaur_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "佩吉·斯特迪伯",
+"k": "攻击",
+"a": "VO_BG25_032_Female_Human_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "永恒召唤者",
+"k": "攻击",
+"a": "VO_BG25_009_Female_DrakkariTroll_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "棘化荆蔓女巫",
@@ -18473,11 +19369,74 @@
 "s": 8
 },
 {
+"n": "摇滚岩石",
+"k": "攻击",
+"a": "VO_BG26_030_Male_EarthElemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "断手被遗忘者",
+"k": "死亡",
+"a": "VO_BG25_010_Female_ElfForsaken_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "摇滚岩石",
+"k": "死亡",
+"a": "VO_BG26_030_Male_EarthElemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "南海卖艺者",
+"k": "死亡",
+"a": "VO_BG26_016_Female_HumanKulTiran_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "开挂荷官",
+"k": "死亡",
+"a": "VO_BG25_035_Female_Gnome_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "杉德尔船长",
+"k": "死亡",
+"a": "VO_BG25_034_Male_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "极性B-Box拳手",
 "k": "攻击",
 "a": "VO_BG26_033_Male_Mech_Attack_01",
 "t": "火力全开。",
 "s": 8
+},
+{
+"n": "沉默的泳者",
+"k": "死亡",
+"a": "VO_BG26_047_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲宝石走私商",
+"k": "攻击",
+"a": "VO_BG24_011_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "杉德尔船长",
+"k": "攻击",
+"a": "VO_BG25_034_Male_Human_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "血色骷髅",
@@ -18487,6 +19446,48 @@
 "s": 8
 },
 {
+"n": "油彩画家",
+"k": "攻击",
+"a": "VO_BG26_052_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "刺棘船长",
+"k": "死亡",
+"a": "VO_BG25_045_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "渣滓招募官",
+"k": "攻击",
+"a": "VO_BG26_018_Male_Troll_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "舰队上将特塞斯",
+"k": "攻击",
+"a": "VO_BG26_019_Male_Human_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "作曲鬃师",
+"k": "死亡",
+"a": "VO_BG26_051_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "苦情民谣歌手",
+"k": "死亡",
+"a": "VO_BG26_014_NB_Gnome_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "蓄势二重唱",
 "k": "死亡",
 "a": "VO_BG26_000_Male_Ogre_Death_01",
@@ -18494,11 +19495,53 @@
 "s": 8
 },
 {
+"n": "恐惧胡子王",
+"k": "攻击",
+"a": "VO_BG27_011_Male_DemonPirate_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "金枪格蕾塔",
 "k": "攻击",
 "a": "VO_BG25_044_Female_Naga_Attack_01",
 "t": "切。",
 "s": 8
+},
+{
+"n": "手风琴机器人",
+"k": "死亡",
+"a": "VO_BG26_034_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "低保真飞龙",
+"k": "死亡",
+"a": "VO_BG26_008_Female_Dracthyr_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "鬼火钢琴家",
+"k": "死亡",
+"a": "VO_BG26_024_Male_Doomguard_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "低保真飞龙",
+"k": "攻击",
+"a": "VO_BG26_008_Female_Dracthyr_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "爆裂邦戈鼓手",
+"k": "攻击",
+"a": "VO_BG26_048_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "疾涛吉他手",
@@ -18515,11 +19558,25 @@
 "s": 8
 },
 {
+"n": "附灵女妖",
+"k": "死亡",
+"a": "VO_BG25_004_Female_Banshee_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "迪斯科曳步舞者",
 "k": "攻击",
 "a": "VO_BG26_009_Male_Dragonspawn_Attack_01",
 "t": "哈。",
 "s": 8
+},
+{
+"n": "刺头吹笛人",
+"k": "攻击",
+"a": "VO_BG26_049_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "亡语者姐妹",
@@ -18541,6 +19598,27 @@
 "a": "VO_BG25_013_Male_Gnoll_Attack_01",
 "t": "哇。",
 "s": 8
+},
+{
+"n": "暗膘爵士乐手",
+"k": "攻击",
+"a": "VO_BG26_050_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "极性B-Box拳手",
+"k": "死亡",
+"a": "VO_BG26_033_Male_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "阴蔽的权贵",
+"k": "攻击",
+"a": "VO_BG24_021_Male_Venthyr_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "灵魂切分者",
@@ -18585,6 +19663,20 @@
 "s": 8
 },
 {
+"n": "奇瑰打击乐手",
+"k": "死亡",
+"a": "VO_BG26_026_Female_Shivarra_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "布吉舞怪兽",
+"k": "死亡",
+"a": "VO_BG26_003_Male_Monster_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "暗膘爵士乐手",
 "k": "死亡",
 "a": "VO_BG26_050_Male_Quilboar_Death_01",
@@ -18592,11 +19684,32 @@
 "s": 8
 },
 {
+"n": "催眠机器人",
+"k": "死亡",
+"a": "VO_BG26_035_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "佩吉·斯特迪伯",
+"k": "死亡",
+"a": "VO_BG25_032_Female_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "断手被遗忘者",
 "k": "攻击",
 "a": "VO_BG25_010_Female_ElfForsaken_Attack_01",
 "t": "嗨。",
 "s": 8
+},
+{
+"n": "农场热舞旋风",
+"k": "攻击",
+"a": "VO_BG26_031_Male_AirElemental_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "血色骷髅",
@@ -18613,11 +19726,25 @@
 "s": 8
 },
 {
+"n": "舰队上将特塞斯",
+"k": "死亡",
+"a": "VO_BG26_019_Male_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "刀剑收藏家",
 "k": "死亡",
 "a": "VO_BG25_018_Male_Human_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "布吉舞怪兽",
+"k": "攻击",
+"a": "VO_BG26_003_Male_Monster_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "电台明星",
@@ -18627,6 +19754,41 @@
 "s": 8
 },
 {
+"n": "迪斯科曳步舞者",
+"k": "死亡",
+"a": "VO_BG26_009_Male_Dragonspawn_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "复活的骑兵",
+"k": "死亡",
+"a": "VO_BG25_001_Male_OrcZombie_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "苦情民谣歌手",
+"k": "攻击",
+"a": "VO_BG26_014_NB_Gnome_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "农场热舞旋风",
+"k": "死亡",
+"a": "VO_BG26_031_Male_AirElemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "蛛魔之王阿努巴拉克",
+"k": "死亡",
+"a": "VO_BG25_007_Male_CryptLord_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "附灵女妖",
 "k": "攻击",
 "a": "VO_BG25_004_Female_Banshee_Attack_01",
@@ -18634,11 +19796,39 @@
 "s": 8
 },
 {
+"n": "辛多雷直射手",
+"k": "攻击",
+"a": "VO_BG25_016_Female_BloodElf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "刺棘船长",
+"k": "攻击",
+"a": "VO_BG25_045_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "爆裂邦戈鼓手",
 "k": "死亡",
 "a": "VO_BG26_048_Female_Quilboar_Death_01",
 "t": "哇。",
 "s": 8
+},
+{
+"n": "阴蔽的权贵",
+"k": "死亡",
+"a": "VO_BG24_021_Male_Venthyr_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "采集者猎手",
+"k": "死亡",
+"a": "VO_BG25_027_Female_Dragonspawn_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "亡语者姐妹",
@@ -18655,11 +19845,46 @@
 "s": 8
 },
 {
+"n": "开挂荷官",
+"k": "攻击",
+"a": "VO_BG25_035_Female_Gnome_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "尸体提炼师",
+"k": "攻击",
+"a": "VO_BG25_033_Female_DarkIronDwarf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "散漫的睡魔",
+"k": "死亡",
+"a": "VO_BG37_006_Male_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "裂地元素",
+"k": "攻击",
+"a": "VO_BG37_014_Male_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "复仇的布道者",
 "k": "死亡",
 "a": "VO_BG37_054_X_Aberration_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "被缚的影魔",
+"k": "死亡",
+"a": "VO_BG36_061_Male_Shade_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "鳞甲龙君",
@@ -18676,11 +19901,60 @@
 "s": 8
 },
 {
+"n": "裂地元素",
+"k": "死亡",
+"a": "VO_BG37_014_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "恶意砍价者",
+"k": "攻击",
+"a": "VO_BG37_031_Male_Pirate_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "硬锤英雄",
 "k": "死亡",
 "a": "VO_BG37_019_Female_Mech_Death_01",
 "t": "慢人。",
 "s": 8
+},
+{
+"n": "蹒跚的暗影魔",
+"k": "攻击",
+"a": "VO_BG37_052_Male_Aberration_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "热火舞者",
+"k": "攻击",
+"a": "VO_BG37_016_Female_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "地穴爬行者",
+"k": "死亡",
+"a": "VO_BG37_042_Female_Undead_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "未来的斗士",
+"k": "死亡",
+"a": "VO_BG37_009_Female_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "散漫的睡魔",
+"k": "攻击",
+"a": "VO_BG37_006_Male_Demon_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "复仇的布道者",
@@ -18704,11 +19978,25 @@
 "s": 8
 },
 {
+"n": "蹒跚的暗影魔",
+"k": "死亡",
+"a": "VO_BG37_052_Male_Aberration_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "海啸冲浪者",
 "k": "攻击",
 "a": "VO_BG37_015_Female_Elemental_Attack_01",
 "t": "哎呀。",
 "s": 8
+},
+{
+"n": "着魔的工匠",
+"k": "攻击",
+"a": "VO_BG37_001_Female_Dwarf_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "恶意砍价者",
@@ -18725,11 +20013,67 @@
 "s": 8
 },
 {
+"n": "海啸冲浪者",
+"k": "死亡",
+"a": "VO_BG37_015_Female_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "小鬼大帝",
+"k": "攻击",
+"a": "VO_BG37_008_Male_Demon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "自由斗士",
+"k": "攻击",
+"a": "VO_BG37_033_Female_Goblin_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "自由斗士",
+"k": "死亡",
+"a": "VO_BG37_033_Female_Goblin_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "无畏的冒险者",
 "k": "攻击",
 "a": "VO_BG37_035_Female_Quilboar_Attack_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "虚触大地祭司",
+"k": "攻击",
+"a": "VO_BG37_034_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "痛苦汇集者",
+"k": "死亡",
+"a": "VO_BG37_007_X_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "鳞甲龙君",
+"k": "死亡",
+"a": "VO_BG37_011_Male_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "着魔的工匠",
+"k": "死亡",
+"a": "VO_BG37_001_Female_Dwarf_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "顽强的棘刺女巫",
@@ -18739,11 +20083,53 @@
 "s": 8
 },
 {
+"n": "虚触大地祭司",
+"k": "死亡",
+"a": "VO_BG37_034_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "痛苦汇集者",
+"k": "攻击",
+"a": "VO_BG37_007_X_Demon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "残暴的刺棘野猪人",
+"k": "死亡",
+"a": "VO_BG37_038_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "暮光截击飞龙",
+"k": "攻击",
+"a": "VO_BG37_012_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "无畏的冒险者",
 "k": "死亡",
 "a": "VO_BG37_035_Female_Quilboar_Death_01",
 "t": "你要。",
 "s": 8
+},
+{
+"n": "小鬼大帝",
+"k": "死亡",
+"a": "VO_BG37_008_Male_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "地穴爬行者",
+"k": "攻击",
+"a": "VO_BG37_042_Female_Undead_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "残暴的刺棘野猪人",
@@ -18753,6 +20139,27 @@
 "s": 8
 },
 {
+"n": "暮光截击飞龙",
+"k": "死亡",
+"a": "VO_BG37_012_Female_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "顽强的棘刺女巫",
+"k": "死亡",
+"a": "VO_BG37_037_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "未来的斗士",
+"k": "攻击",
+"a": "VO_BG37_009_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "血帆炮手",
 "k": "死亡",
 "a": "VO_BGS_053_Male_Orc_Death_01",
@@ -18760,11 +20167,32 @@
 "s": 8
 },
 {
+"n": "白赚赌徒",
+"k": "死亡",
+"a": "VO_BGS_049_Female_Goblin_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "管理者埃克索图斯",
 "k": "攻击",
 "a": "VO_BGS_105_Male_Flamewaker_Attack_01",
 "t": "鲁莽的凡人。",
 "s": 7
+},
+{
+"n": "嚎叫司机",
+"k": "攻击",
+"a": "VO_BG28_028_SnarlingConductor_Quilboar_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "萨格拉斯的勇士",
+"k": "攻击",
+"a": "VO_BG27_016_Female_Demon_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "棘背荷官",
@@ -18816,6 +20244,13 @@
 "s": 8
 },
 {
+"n": "甲板杂兵",
+"k": "攻击",
+"a": "VO_BGS_055_Male_Human_Attack_02",
+"t": "",
+"s": 9
+},
+{
 "n": "海盗无赖",
 "k": "攻击",
 "a": "VO_BGS_061_Female_Troll_Attack_01",
@@ -18837,11 +20272,53 @@
 "s": 8
 },
 {
+"n": "集市摊贩",
+"k": "攻击",
+"a": "VO_BG28_015_BazaarDealer_Demon_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "生火专家",
+"k": "攻击",
+"a": "VO_BG28_019_IgnitionsSpecialist_Dragon_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "嚎叫司机",
+"k": "死亡",
+"a": "VO_BG28_028_SnarlingConductor_Quilboar_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "刺脊刺击者",
 "k": "死亡",
 "a": "VO_BG27_024_Female_Naga_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "重伤的强盗",
+"k": "死亡",
+"a": "VO_BG28_029_MangledBandit_Quilboar_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "沙石幼龙",
+"k": "死亡",
+"a": "VO_BG28_006_SandstoneDrake_Dragon_Elemental_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "活化艾泽里特",
+"k": "死亡",
+"a": "VO_BG28_021_LivingAzerite_Elemental_BG_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "地卜大师鲁古格",
@@ -18879,11 +20356,25 @@
 "s": 8
 },
 {
+"n": "黑曜石掠夺者",
+"k": "攻击",
+"a": "VO_BG27_017_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "角逗士",
 "k": "攻击",
 "a": "VO_BG27_025_Male_Naga_Attack_01",
 "t": "哇。",
 "s": 8
+},
+{
+"n": "颤动车厢",
+"k": "攻击",
+"a": "VO_BG28_024_TremblingTrolley_Mech_BG_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "“厨房煞星”诺米",
@@ -18900,11 +20391,32 @@
 "s": 7
 },
 {
+"n": "撕心狼队长",
+"k": "死亡",
+"a": "VO_BGS_056_Male_Worgen_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "南海勇夫",
 "k": "死亡",
 "a": "VO_BGS_048_Female_Human_Death_01",
 "t": "哦。",
 "s": 8
+},
+{
+"n": "萨格拉斯的勇士",
+"k": "死亡",
+"a": "VO_BG27_016_Female_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "南海勇夫",
+"k": "攻击",
+"a": "VO_BGS_048_Female_Human_Attack_02",
+"t": "",
+"s": 9
 },
 {
 "n": "白赚赌徒",
@@ -18914,11 +20426,25 @@
 "s": 7
 },
 {
+"n": "内陆喷火龙",
+"k": "攻击",
+"a": "VO_BG28_018_OutbackGriller_Dragon_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "沙石幼龙",
 "k": "攻击",
 "a": "VO_BG28_006_SandstoneDrake_Dragon_Elemental_BG_Attack_01",
 "t": "是。",
 "s": 8
+},
+{
+"n": "角逗士",
+"k": "死亡",
+"a": "VO_BG27_025_Male_Naga_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "黑曜石掠夺者",
@@ -18928,11 +20454,53 @@
 "s": 8
 },
 {
+"n": "活化艾泽里特",
+"k": "攻击",
+"a": "VO_BG28_021_LivingAzerite_Elemental_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "海盗无赖",
+"k": "死亡",
+"a": "VO_BGS_061_Female_Troll_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "撕心狼队长",
+"k": "攻击",
+"a": "VO_BGS_056_Male_Worgen_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "冒进的锚手",
 "k": "攻击",
 "a": "VO_BG27_026_Nonbinary_Human_Attack_01",
 "t": "呀。",
 "s": 8
+},
+{
+"n": "竞技表演者",
+"k": "死亡",
+"a": "VO_BG28_002_RodeoPerformer_Pandaren_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "棘背荷官",
+"k": "攻击",
+"a": "VO_BG27_028_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "重伤的强盗",
+"k": "攻击",
+"a": "VO_BG28_029_MangledBandit_Quilboar_BG_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "古神的卫士",
@@ -18947,6 +20515,13 @@
 "a": "VO_BGS_100_Male_Elemental_Attack_01",
 "t": "可怜的虫子。",
 "s": 7
+},
+{
+"n": "兵主的勇士",
+"k": "死亡",
+"a": "VO_BG27_029_Male_Undead_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "舰长伊丽扎·刺刃",
@@ -18970,6 +20545,13 @@
 "s": 8
 },
 {
+"n": "内陆喷火龙",
+"k": "死亡",
+"a": "VO_BG28_018_OutbackGriller_Dragon_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "骤燃烈焰",
 "k": "死亡",
 "a": "VO_BG27_018_Male_Elemental_Death_01",
@@ -18984,11 +20566,67 @@
 "s": 7
 },
 {
+"n": "颤动车厢",
+"k": "死亡",
+"a": "VO_BG28_024_TremblingTrolley_Mech_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "集市摊贩",
+"k": "死亡",
+"a": "VO_BG28_015_BazaarDealer_Demon_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "竞技表演者",
+"k": "攻击",
+"a": "VO_BG28_002_RodeoPerformer_Pandaren_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "迦拉克隆的使徒",
 "k": "攻击",
 "a": "VO_TB_BaconShop_HERO_02_Buddy_Male_Kobold_Attack_01",
 "t": "哎。",
 "s": 8
+},
+{
+"n": "帽商艾舍尔",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_36_Buddy_Male_Dwarf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "帽商艾舍尔",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_36_Buddy_Male_Dwarf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "迷你憎恶",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_34_Buddy_Male_Abomination_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "奖券收集者",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_94_Buddy_Female_Pandaren_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "护灯人",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_75_Buddy_Male_Kobold_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "巴罗夫的扈从",
@@ -18998,11 +20636,46 @@
 "s": 8
 },
 {
+"n": "巴罗夫的扈从",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_72_Buddy_Female_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "希奈丝特拉",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_52_Buddy_Female_BloodElf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "奖券收集者",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_94_Buddy_Female_Pandaren_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "常青绿植",
 "k": "攻击",
 "a": "VO_TB_BaconShop_HERO_74_Buddy_Male_Botani_Attack_01",
 "t": "哈。",
 "s": 8
+},
+{
+"n": "亚煞极幼体",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_92_Buddy_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "解冻的勇士",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_27_Buddy_Male_Human_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "鸽群领主",
@@ -19019,6 +20692,13 @@
 "s": 8
 },
 {
+"n": "解冻的勇士",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_27_Buddy_Male_Human_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "詹迪斯的学徒",
 "k": "攻击",
 "a": "VO_TB_BaconShop_HERO_71_Buddy_Male_Human_Attack_01",
@@ -19033,11 +20713,95 @@
 "s": 8
 },
 {
+"n": "布尔斯",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_90_Buddy_Male_Ogre_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "护灯人",
 "k": "死亡",
 "a": "VO_TB_BaconShop_HERO_75_Buddy_Male_Kobold_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "锈水大亨",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_10_Buddy_Female_Goblin_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "恩佐斯幼体",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_93_Buddy_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "弗里斯杰",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_91_Buddy_Female_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "街头魔术师",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_21_Buddy_Female_Goblin_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "沙龙舞者",
+"k": "死亡",
+"a": "VO_BG28_003_RowdyPartnerOgre_Ogre_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "邪能野猪人",
+"k": "死亡",
+"a": "VO_BG28_009_Felboar_Demon_Quilboar_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "零食商人",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_16_Buddy_Male_Dwarf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "玛格努斯·法力风暴",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_49_Buddy_Male_Gnome_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "詹迪斯的学徒",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_71_Buddy_Male_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "锈水大亨",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_10_Buddy_Female_Goblin_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "魔枢领主",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_58_Buddy_Female_BloodElf_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "炽手百夫长",
@@ -19047,11 +20811,25 @@
 "s": 8
 },
 {
+"n": "布尔斯",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_90_Buddy_Male_Ogre_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "暗影守望者",
 "k": "死亡",
 "a": "VO_TB_BaconShop_HERO_62_Buddy_Male_NightElf_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "街头魔术师",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_21_Buddy_Female_Goblin_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "炽手百夫长",
@@ -19061,11 +20839,32 @@
 "s": 8
 },
 {
+"n": "迷你憎恶",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_34_Buddy_Male_Abomination_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "零食商人",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_16_Buddy_Male_Dwarf_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "玛格努斯·法力风暴",
 "k": "攻击",
 "a": "VO_TB_BaconShop_HERO_49_Buddy_Male_Gnome_Attack_01",
 "t": "谁呀。",
 "s": 8
+},
+{
+"n": "迦拉克隆的使徒",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_02_Buddy_Male_Kobold_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "破土杂兵",
@@ -19082,11 +20881,46 @@
 "s": 7
 },
 {
+"n": "鸽群领主",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_12_Buddy_Male_Tauren_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "常青绿植",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_74_Buddy_Male_Botani_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "弗里斯杰",
+"k": "死亡",
+"a": "VO_TB_BaconShop_HERO_91_Buddy_Female_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "小克",
 "k": "死亡",
 "a": "VO_TB_BaconShop_HERO_70_Buddy_Male_Lich_Death_01",
 "t": "别。",
 "s": 8
+},
+{
+"n": "强能劳工",
+"k": "死亡",
+"a": "VO_BG28_010_AugmentedLaborer_Demon_Mech_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "破土杂兵",
+"k": "攻击",
+"a": "VO_TB_BaconShop_HERO_25_Buddy_Male_Tauren_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "假冒鬼儡",
@@ -19096,6 +20930,13 @@
 "s": 8
 },
 {
+"n": "防晒专家",
+"k": "死亡",
+"a": "VO_BG30_002_X_Venthyr_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "古墓捣蛋鬼",
 "k": "攻击",
 "a": "VO_BG30_022_Male_Ghoul_Attack_01",
@@ -19103,11 +20944,32 @@
 "s": 8
 },
 {
+"n": "宫殿苔藓",
+"k": "死亡",
+"a": "VO_BG30_010_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "睿智的哈尔弗斯",
+"k": "攻击",
+"a": "VO_BG29_002_Ettin_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "噬月者的勇士",
 "k": "死亡",
 "a": "VO_BG29_003_Orc_BG_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "时空扭曲废铁残械",
+"k": "攻击",
+"a": "VO_BG29_027_PounderRobot_BG_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "庄严乐师",
@@ -19124,11 +20986,25 @@
 "s": 8
 },
 {
+"n": "螺号鼓吹手",
+"k": "攻击",
+"a": "VO_BG26_045_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "拔线机",
 "k": "死亡",
 "a": "VO_BG29_026_ClockworkRobot_BG_Death_01",
 "t": "你。",
 "s": 8
+},
+{
+"n": "增援系统",
+"k": "死亡",
+"a": "VO_BG29_022_Vigilant_BG_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "对子六",
@@ -19138,11 +21014,46 @@
 "s": 8
 },
 {
+"n": "蓄能女沙皇",
+"k": "攻击",
+"a": "VO_BG29_024_Mechagnome_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "机械侏儒解译者",
 "k": "死亡",
 "a": "VO_BG31_021_Male_Mech_Death_01",
 "t": "Ow.",
 "s": 8
+},
+{
+"n": "时空扭曲废铁残械",
+"k": "死亡",
+"a": "VO_BG29_027_PounderRobot_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲高效机师",
+"k": "死亡",
+"a": "VO_BG31_014_Male_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "黑客鱼人",
+"k": "攻击",
+"a": "VO_BG31_025_Female_Murloc_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "狂怒的骑手",
+"k": "攻击",
+"a": "VO_BG31_011_Female_Demon_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "桅台哨卫",
@@ -19159,6 +21070,13 @@
 "s": 8
 },
 {
+"n": "砰砰博士的怪物",
+"k": "攻击",
+"a": "VO_BG29_025_Mech_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "野猪老水手",
 "k": "死亡",
 "a": "VO_BG31_003_Female_Quilboar_Death_01",
@@ -19166,11 +21084,39 @@
 "s": 8
 },
 {
+"n": "时空船长钩尾",
+"k": "攻击",
+"a": "VO_BG27_005_Female_PirateDragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "双面末日守卫",
+"k": "死亡",
+"a": "VO_BG31_008_Male_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "防晒专家",
 "k": "攻击",
 "a": "VO_BG30_002_X_Venthyr_Attack_01",
 "t": "大。",
 "s": 8
+},
+{
+"n": "旅游大奖得主",
+"k": "死亡",
+"a": "VO_BG30_001_Male_Troll_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "鲁莽的跳崖鱼人",
+"k": "死亡",
+"a": "VO_BG30_014_Male_Saltscale_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "富饶的基岩",
@@ -19187,6 +21133,41 @@
 "s": 8
 },
 {
+"n": "噬月者的勇士",
+"k": "攻击",
+"a": "VO_BG29_003_Orc_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "萨莱因铭文师",
+"k": "攻击",
+"a": "VO_BG25_021_Female_Sanlayn_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "老大哥",
+"k": "死亡",
+"a": "VO_BG31_010_Male_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲混响幼龙",
+"k": "攻击",
+"a": "VO_BG31_015_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "焦渴的流浪者",
+"k": "死亡",
+"a": "VO_BG30_015_Female_Winterfin_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "格雷迈恩的勇士",
 "k": "死亡",
 "a": "VO_BG29_004_Worgen_BG_Death_01",
@@ -19194,11 +21175,88 @@
 "s": 8
 },
 {
+"n": "培植实验体",
+"k": "攻击",
+"a": "VO_BG31_027_Male_Murloc_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "墓后解说员",
+"k": "死亡",
+"a": "VO_BG29_038_UndeadHuman_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "睿智的哈尔弗斯",
+"k": "死亡",
+"a": "VO_BG29_002_Ettin_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "野猪玩家",
+"k": "死亡",
+"a": "VO_BG29_033_Quilboar_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "古墓捣蛋鬼",
 "k": "死亡",
 "a": "VO_BG30_022_Male_Ghoul_Death_01",
 "t": "不要结婚。",
 "s": 8
+},
+{
+"n": "砰砰博士的怪物",
+"k": "死亡",
+"a": "VO_BG29_025_Mech_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "蓄能女沙皇",
+"k": "死亡",
+"a": "VO_BG29_024_Mechagnome_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "格雷迈恩的勇士",
+"k": "攻击",
+"a": "VO_BG29_004_Worgen_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "热气球测绘员",
+"k": "攻击",
+"a": "VO_BG30_020_Male_Bristleback_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "冰上钓客",
+"k": "死亡",
+"a": "VO_BG30_018_X_Goblin_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "私房主厨",
+"k": "死亡",
+"a": "VO_BG25_019_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "执念诗心龙",
+"k": "死亡",
+"a": "VO_BG29_018_BronzeWhelp_BG_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "狂怒的骑手",
@@ -19215,6 +21273,48 @@
 "s": 8
 },
 {
+"n": "对子六",
+"k": "攻击",
+"a": "VO_BG29_023_Mechagnome_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "热心的沙龙酒保",
+"k": "死亡",
+"a": "VO_BG28_004_FriendlySaloonkeeper_Tauren_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "鱼人王子",
+"k": "攻击",
+"a": "VO_BG29_030_ShoalfinMurloc_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "迟到的旅行者",
+"k": "攻击",
+"a": "VO_BG31_009_X_Demon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "打劫共犯",
+"k": "死亡",
+"a": "VO_BG24_014_Male_Dwarf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "双面末日守卫",
+"k": "攻击",
+"a": "VO_BG31_008_Male_Demon_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "冰上钓客",
 "k": "攻击",
 "a": "VO_BG30_018_X_Goblin_Attack_01",
@@ -19222,11 +21322,32 @@
 "s": 8
 },
 {
+"n": "自动漩涡套索装置",
+"k": "死亡",
+"a": "VO_BG28_023_WhirlingLassomatic_Mech_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "时空扭曲混响幼龙",
 "k": "死亡",
 "a": "VO_BG31_015_Female_Dragon_Death_01",
 "t": "哦。",
 "s": 8
+},
+{
+"n": "时空扭曲魔巫",
+"k": "攻击",
+"a": "VO_BG29_039_UndeadOgre_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "堕落者信使",
+"k": "死亡",
+"a": "VO_BG29_014_Manari_BG_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "阴燃园丁",
@@ -19241,6 +21362,27 @@
 "a": "VO_BG30_009_Female_RedDragon_Attack_01",
 "t": "去。",
 "s": 8
+},
+{
+"n": "时空扭曲魔巫",
+"k": "死亡",
+"a": "VO_BG29_039_UndeadOgre_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "宫殿苔藓",
+"k": "攻击",
+"a": "VO_BG30_010_Male_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "护雏的龙希尔",
+"k": "死亡",
+"a": "VO_BG29_017_EmeraldDracthyr_BG_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "焦渴的流浪者",
@@ -19264,6 +21406,13 @@
 "s": 8
 },
 {
+"n": "执念诗心龙",
+"k": "攻击",
+"a": "VO_BG29_018_BronzeWhelp_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "滑道滑行者",
 "k": "死亡",
 "a": "VO_BG30_016_Male_Naga_Death_01",
@@ -19271,11 +21420,53 @@
 "s": 8
 },
 {
+"n": "无私的观光客",
+"k": "死亡",
+"a": "VO_BG30_008_Male_BronzeDracthyr_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "镜中鬼怪",
+"k": "死亡",
+"a": "VO_BG29_005_Ghoul_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "迟到的旅行者",
+"k": "死亡",
+"a": "VO_BG31_009_X_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "招牌计时机",
+"k": "死亡",
+"a": "VO_BG31_020_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "火山访客",
+"k": "死亡",
+"a": "VO_BG30_017_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "博物馆木乃伊",
 "k": "攻击",
 "a": "VO_BG30_023_Female_Mummy_Attack_01",
 "t": "嘿。",
 "s": 8
+},
+{
+"n": "老大哥",
+"k": "攻击",
+"a": "VO_BG31_010_Male_Demon_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "兽人指挥",
@@ -19299,11 +21490,46 @@
 "s": 8
 },
 {
+"n": "庄严乐师",
+"k": "死亡",
+"a": "VO_BG29_037_IronVrykul_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "大方的地卜师",
+"k": "死亡",
+"a": "VO_BG29_032_Quilboar_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "辉金水手",
+"k": "死亡",
+"a": "VO_BG25_036_X_Tauren_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "朝圣小鬼",
+"k": "死亡",
+"a": "VO_BG30_006_Male_Imp_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "助理警卫",
 "k": "攻击",
 "a": "VO_BG25_015_X_BloodElf_Attack_01",
 "t": "啊这。",
 "s": 8
+},
+{
+"n": "移动投影仪",
+"k": "死亡",
+"a": "VO_BG31_022_Male_Mech_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "招牌计时机",
@@ -19313,11 +21539,32 @@
 "s": 8
 },
 {
+"n": "遗骸看管者",
+"k": "攻击",
+"a": "VO_BG26_004_Female_Faldorei_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "富饶的基岩",
 "k": "死亡",
 "a": "VO_BG29_020_EarthElemental_BG_Death_01",
 "t": "哦哦哦哦。",
 "s": 8
+},
+{
+"n": "巡游舵手",
+"k": "攻击",
+"a": "VO_BG30_019_Female_Human_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "兽人指挥",
+"k": "死亡",
+"a": "VO_BG26_002_Female_Orc_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "培植实验体",
@@ -19334,11 +21581,130 @@
 "s": 8
 },
 {
+"n": "井边许愿者",
+"k": "死亡",
+"a": "VO_BG29_001_Dwarf_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "萨莱因铭文师",
 "k": "死亡",
 "a": "VO_BG25_021_Female_Sanlayn_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "热气球测绘员",
+"k": "死亡",
+"a": "VO_BG30_020_Male_Bristleback_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "骤落飓风",
+"k": "攻击",
+"a": "VO_BG31_016_Male_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "堕落者信使",
+"k": "攻击",
+"a": "VO_BG29_014_Manari_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "骤落飓风",
+"k": "死亡",
+"a": "VO_BG31_016_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "井边许愿者",
+"k": "攻击",
+"a": "VO_BG29_001_Dwarf_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "荧灯特工",
+"k": "死亡",
+"a": "VO_BG31_028_Female_Murloc_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "沉睡的海玻璃",
+"k": "死亡",
+"a": "VO_BG30_011_Female_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "巡游舵手",
+"k": "死亡",
+"a": "VO_BG30_019_Female_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "助理警卫",
+"k": "死亡",
+"a": "VO_BG25_015_X_BloodElf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "机械侏儒解译者",
+"k": "攻击",
+"a": "VO_BG31_021_Male_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "幻象咒术师",
+"k": "攻击",
+"a": "VO_BG28_016_MirageConjurer_Demon_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "冽泉鱼人",
+"k": "攻击",
+"a": "VO_BG31_029_Female_Murloc_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "鱼人王子",
+"k": "死亡",
+"a": "VO_BG29_030_ShoalfinMurloc_BG_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "气泡枪手",
+"k": "攻击",
+"a": "VO_BG31_026_Female_Murloc_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "迟钝的刺鬃",
+"k": "死亡",
+"a": "VO_BG27_027_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "无私的观光客",
+"k": "攻击",
+"a": "VO_BG30_008_Male_BronzeDracthyr_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "幻象咒术师",
@@ -19362,6 +21728,41 @@
 "s": 8
 },
 {
+"n": "辉金水手",
+"k": "攻击",
+"a": "VO_BG25_036_X_Tauren_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "遗骸看管者",
+"k": "死亡",
+"a": "VO_BG26_004_Female_Faldorei_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "私房主厨",
+"k": "攻击",
+"a": "VO_BG25_019_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "打劫共犯",
+"k": "攻击",
+"a": "VO_BG24_014_Male_Dwarf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "野猪玩家",
+"k": "攻击",
+"a": "VO_BG29_033_Quilboar_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "火山访客",
 "k": "攻击",
 "a": "VO_BG30_017_Female_Naga_Attack_01",
@@ -19376,6 +21777,13 @@
 "s": 8
 },
 {
+"n": "移动投影仪",
+"k": "攻击",
+"a": "VO_BG31_022_Male_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "迟钝的刺鬃",
 "k": "攻击",
 "a": "VO_BG27_027_Male_Quilboar_Attack_01",
@@ -19383,11 +21791,46 @@
 "s": 8
 },
 {
+"n": "气泡枪手",
+"k": "死亡",
+"a": "VO_BG31_026_Female_Murloc_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空船长钩尾",
+"k": "死亡",
+"a": "VO_BG27_005_Female_PirateDragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "螺号鼓吹手",
+"k": "死亡",
+"a": "VO_BG26_045_Male_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "假冒鬼儡",
 "k": "攻击",
 "a": "VO_BG29_015_Imp_BG_Attack_01",
 "t": "别吃。",
 "s": 8
+},
+{
+"n": "极紫外升腾者",
+"k": "攻击",
+"a": "VO_BG31_017_Female_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "野猪老水手",
+"k": "攻击",
+"a": "VO_BG31_003_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "冽泉鱼人",
@@ -19404,6 +21847,27 @@
 "s": 8
 },
 {
+"n": "沉睡的海玻璃",
+"k": "攻击",
+"a": "VO_BG30_011_Female_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "增援系统",
+"k": "攻击",
+"a": "VO_BG29_022_Vigilant_BG_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "坑谷矿工",
+"k": "死亡",
+"a": "VO_BG31_042_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "冲浪的希尔梵",
 "k": "死亡",
 "a": "VO_BG32_036_X_Sylvar_Death_01",
@@ -19416,6 +21880,20 @@
 "a": "VO_BG32_039_Male_Spriggan_Death_01",
 "t": "啦。",
 "s": 8
+},
+{
+"n": "杂耍奇术师",
+"k": "攻击",
+"a": "VO_BG31_034_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "晶能灌注者",
+"k": "死亡",
+"a": "VO_BG31_041_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "顶尖大盗",
@@ -19432,11 +21910,81 @@
 "s": 8
 },
 {
+"n": "睡梦织棘者",
+"k": "攻击",
+"a": "VO_BG32_045_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "致命打击者",
+"k": "死亡",
+"a": "VO_BG31_047_Female_Undead_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "显眼的骑手",
+"k": "攻击",
+"a": "VO_BG31_031_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "优秀保育员",
+"k": "死亡",
+"a": "VO_BG33_001_Male_Tortollan_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "金币诈骗犯",
+"k": "死亡",
+"a": "VO_BG31_039_Female_Goblin_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "星眸探险者",
+"k": "攻击",
+"a": "VO_BG32_038_Female_VoidElf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "鲜血精研者",
+"k": "攻击",
+"a": "VO_BG33_032_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "摇晃的修理机器人",
 "k": "攻击",
 "a": "VO_BG32_020_Male_Mech_Attack_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "惊异长牙猪",
+"k": "死亡",
+"a": "VO_BG33_031_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "动物低语者",
+"k": "攻击",
+"a": "VO_BG32_031_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "复仇的护巢龙",
+"k": "攻击",
+"a": "VO_BG33_007_Male_Dragon_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "顽砂猎头",
@@ -19446,11 +21994,25 @@
 "s": 8
 },
 {
+"n": "碎地者",
+"k": "死亡",
+"a": "VO_BG31_035_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "厄运先知",
 "k": "死亡",
 "a": "VO_BG31_033_Female_Naga_Death_01",
 "t": "对。",
 "s": 8
+},
+{
+"n": "晶能灌注者",
+"k": "攻击",
+"a": "VO_BG31_041_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "怒鳞潜行者",
@@ -19474,11 +22036,46 @@
 "s": 8
 },
 {
+"n": "闪亮的商贩",
+"k": "死亡",
+"a": "VO_BG33_011_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "废墟修理机",
+"k": "攻击",
+"a": "VO_BG33_012_Female_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲齿械保镖",
+"k": "死亡",
+"a": "VO_BG33_010_Male_Mechagnome_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "忠实的帮凶",
 "k": "死亡",
 "a": "VO_BG31_045_Male_Quilboar_Death_01",
 "t": "不。",
 "s": 8
+},
+{
+"n": "魅惑之翼",
+"k": "死亡",
+"a": "VO_BG33_004_Male_Drake_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "暗潮战略专家",
+"k": "死亡",
+"a": "VO_BG31_030_Female_Naga_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "忠实的帮凶",
@@ -19493,6 +22090,20 @@
 "a": "VO_BG31_034_Male_Naga_Death_01",
 "t": "恨死。",
 "s": 8
+},
+{
+"n": "极速野猪骑士",
+"k": "攻击",
+"a": "VO_BG31_043_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "老迈的船长",
+"k": "攻击",
+"a": "VO_BG33_027_Female_Tortollan_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "鲜血精研者",
@@ -19516,6 +22127,13 @@
 "s": 8
 },
 {
+"n": "全视长者",
+"k": "攻击",
+"a": "VO_BG33_000_Female_Tortollan_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "灯中熔岩",
 "k": "攻击",
 "a": "VO_BG33_009_Female_Elemental_Attack_01",
@@ -19523,11 +22141,67 @@
 "s": 8
 },
 {
+"n": "黑暗炫魔",
+"k": "攻击",
+"a": "VO_BG33_003_Male_Voidwalker_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "龟甲祈唤师",
+"k": "攻击",
+"a": "VO_BG33_033_Female_UndeadTroll_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "精英导航员",
+"k": "死亡",
+"a": "VO_BG32_040_Female_Vorkai_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "骄傲的私掠者",
+"k": "死亡",
+"a": "VO_BG33_025_Male_Orc_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "霜鳞女祭司",
+"k": "死亡",
+"a": "VO_BG33_020_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "影舞者",
+"k": "攻击",
+"a": "VO_BG32_009_Female_Satyr_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "裂骨船长",
 "k": "死亡",
 "a": "VO_BG28_011_CaptainBonerender_Undead_Pirate_BG_Death_01",
 "t": "Go.，告诉你。",
 "s": 8
+},
+{
+"n": "时空扭曲失落之城掠夺者",
+"k": "死亡",
+"a": "VO_BG33_026_Female_Tauren_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "“凋零之枝”奥拉诺莫诺斯",
+"k": "攻击",
+"a": "VO_BG32_016_Female_Elemental_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "显眼的骑手",
@@ -19544,6 +22218,13 @@
 "s": 8
 },
 {
+"n": "千面恶兽诺伊祖",
+"k": "死亡",
+"a": "VO_BG32_047_Male_WickerBrute_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "碎地者",
 "k": "攻击",
 "a": "VO_BG31_035_Female_Naga_Attack_01",
@@ -19551,11 +22232,39 @@
 "s": 8
 },
 {
+"n": "破碎主母",
+"k": "死亡",
+"a": "VO_BG33_019_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "刺棘开拓者",
+"k": "攻击",
+"a": "VO_BG31_044_X_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "亮喉士兵",
 "k": "死亡",
 "a": "VO_BG32_041_Female_Quilboar_Death_01",
 "t": "你啦。",
 "s": 8
+},
+{
+"n": "梦境审判官",
+"k": "攻击",
+"a": "VO_BG32_011_Female_Inquisitor_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "牛头人灵魂行者",
+"k": "攻击",
+"a": "VO_BG32_000_Male_Tauren_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "闪亮的商贩",
@@ -19572,6 +22281,20 @@
 "s": 8
 },
 {
+"n": "精英导航员",
+"k": "攻击",
+"a": "VO_BG32_040_Female_Vorkai_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "獠牙露营者",
+"k": "攻击",
+"a": "VO_BG33_028_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "沃卡伊卫士",
 "k": "攻击",
 "a": "VO_BG32_002_Female_Vorkai_Attack_01",
@@ -19579,11 +22302,39 @@
 "s": 8
 },
 {
+"n": "睡梦织棘者",
+"k": "死亡",
+"a": "VO_BG32_045_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "灯中熔岩",
 "k": "死亡",
 "a": "VO_BG33_009_Female_Elemental_Death_01",
 "t": "你。",
 "s": 8
+},
+{
+"n": "顶尖大盗",
+"k": "死亡",
+"a": "VO_BG33_024_Male_BloodElf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "糕点商贩",
+"k": "死亡",
+"a": "VO_BG27_015_Male_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "空间眺望者",
+"k": "死亡",
+"a": "VO_BG31_037_X_NightElf_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "糕点商贩",
@@ -19600,6 +22351,34 @@
 "s": 8
 },
 {
+"n": "坑谷矿工",
+"k": "攻击",
+"a": "VO_BG31_042_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "攀藤元素",
+"k": "死亡",
+"a": "VO_BG33_008_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "动物低语者",
+"k": "死亡",
+"a": "VO_BG32_031_Male_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "魅惑之翼",
+"k": "攻击",
+"a": "VO_BG33_004_Male_Drake_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "冲浪的希尔梵",
 "k": "攻击",
 "a": "VO_BG32_036_X_Sylvar_Attack_01",
@@ -19607,11 +22386,25 @@
 "s": 8
 },
 {
+"n": "千面恶兽诺伊祖",
+"k": "攻击",
+"a": "VO_BG32_047_Male_WickerBrute_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "破碎主母",
 "k": "攻击",
 "a": "VO_BG33_019_Female_Naga_Attack_01",
 "t": "下。",
 "s": 8
+},
+{
+"n": "废墟领主",
+"k": "攻击",
+"a": "VO_BG33_002_Male_Annihilan_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "摇晃的修理机器人",
@@ -19626,6 +22419,20 @@
 "a": "VO_BG31_038_Male_Dwarf_Attack_01",
 "t": "哎呀。",
 "s": 8
+},
+{
+"n": "潜藏的刺鬃野猪人",
+"k": "攻击",
+"a": "VO_BG32_046_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "獠牙露营者",
+"k": "死亡",
+"a": "VO_BG33_028_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "卑鄙的德鲁斯特",
@@ -19649,6 +22456,13 @@
 "s": 8
 },
 {
+"n": "废墟领主",
+"k": "死亡",
+"a": "VO_BG33_002_Male_Annihilan_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "摩托水手",
 "k": "死亡",
 "a": "VO_BG31_038_Male_Dwarf_Death_01",
@@ -19656,11 +22470,46 @@
 "s": 8
 },
 {
+"n": "梦境审判官",
+"k": "死亡",
+"a": "VO_BG32_011_Female_Inquisitor_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "废墟修理机",
 "k": "死亡",
 "a": "VO_BG33_012_Female_Mech_Death_01",
 "t": "哎我。",
 "s": 8
+},
+{
+"n": "骄傲的私掠者",
+"k": "攻击",
+"a": "VO_BG33_025_Male_Orc_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "偷金捣蛋鬼",
+"k": "攻击",
+"a": "VO_BG32_039_Male_Spriggan_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "“凋零之枝”奥拉诺莫诺斯",
+"k": "死亡",
+"a": "VO_BG32_016_Female_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "暮光守望巨龙",
+"k": "死亡",
+"a": "VO_BG33_005_Female_Dragon_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "空间眺望者",
@@ -19675,6 +22524,13 @@
 "a": "VO_BG33_031_Male_Quilboar_Attack_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "刺针巫婆",
+"k": "攻击",
+"a": "VO_BG32_044_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "灰烬腐蚀者",
@@ -19698,11 +22554,32 @@
 "s": 8
 },
 {
+"n": "时空扭曲齿械保镖",
+"k": "攻击",
+"a": "VO_BG33_010_Male_Mechagnome_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲工兵",
+"k": "死亡",
+"a": "VO_BG32_033_Male_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "贪婪的蛇信纳迦",
 "k": "攻击",
 "a": "VO_BG33_021_Male_Naga_Attack_01",
 "t": "嗯，去啦。",
 "s": 8
+},
+{
+"n": "攀藤元素",
+"k": "攻击",
+"a": "VO_BG33_008_Male_Elemental_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "贪婪的蛇信纳迦",
@@ -19712,11 +22589,39 @@
 "s": 8
 },
 {
+"n": "护植绿龙",
+"k": "死亡",
+"a": "VO_BG32_015_Male_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲棘刺野猪人",
+"k": "死亡",
+"a": "VO_BG32_042_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "贪睡的援护巨龙",
 "k": "死亡",
 "a": "VO_BG33_006_Female_Dragon_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "沉睡的巫术师",
+"k": "攻击",
+"a": "VO_BG32_032_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "弹簧林鬼",
+"k": "死亡",
+"a": "VO_BG32_022_Female_Mech_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "护植绿龙",
@@ -19726,11 +22631,25 @@
 "s": 8
 },
 {
+"n": "复仇的护巢龙",
+"k": "死亡",
+"a": "VO_BG33_007_Male_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "亮喉士兵",
 "k": "攻击",
 "a": "VO_BG32_041_Female_Quilboar_Attack_01",
 "t": "呵。",
 "s": 8
+},
+{
+"n": "宁静的冥想者",
+"k": "攻击",
+"a": "VO_BG32_030_Female_Naga_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "裂骨船长",
@@ -19747,6 +22666,41 @@
 "s": 8
 },
 {
+"n": "血吻督军",
+"k": "死亡",
+"a": "VO_BG33_030_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "刺针巫婆",
+"k": "死亡",
+"a": "VO_BG32_044_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "老迈的船长",
+"k": "死亡",
+"a": "VO_BG33_027_Female_Tortollan_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "双持海盗",
+"k": "攻击",
+"a": "VO_BG31_036_Female_Human_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "牛头人灵魂行者",
+"k": "死亡",
+"a": "VO_BG32_000_Male_Tauren_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "星眸探险者",
 "k": "死亡",
 "a": "VO_BG32_038_Female_VoidElf_Death_01",
@@ -19754,11 +22708,74 @@
 "s": 8
 },
 {
+"n": "剃刀沼泽织藤者",
+"k": "死亡",
+"a": "VO_BG33_029_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "血吻督军",
+"k": "攻击",
+"a": "VO_BG33_030_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "船难海贼",
+"k": "死亡",
+"a": "VO_BG33_023_Male_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "困倦的法师",
+"k": "死亡",
+"a": "VO_BG32_034_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "致命打击者",
+"k": "攻击",
+"a": "VO_BG31_047_Female_Undead_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "潜藏的刺鬃野猪人",
+"k": "死亡",
+"a": "VO_BG32_046_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "时空扭曲棘刺野猪人",
 "k": "攻击",
 "a": "VO_BG32_042_Male_Quilboar_Attack_01",
 "t": "哎呀。",
 "s": 8
+},
+{
+"n": "散逃的萨特",
+"k": "死亡",
+"a": "VO_BG30_007_Female_Satyr_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "船难海贼",
+"k": "攻击",
+"a": "VO_BG33_023_Male_Human_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "双持海盗",
+"k": "死亡",
+"a": "VO_BG31_036_Female_Human_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "困倦的法师",
@@ -19775,6 +22792,13 @@
 "s": 8
 },
 {
+"n": "卑鄙的德鲁斯特",
+"k": "攻击",
+"a": "VO_BG32_037_Male_Drust_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "散逃的萨特",
 "k": "攻击",
 "a": "VO_BG30_007_Female_Satyr_Attack_01",
@@ -19782,11 +22806,60 @@
 "s": 8
 },
 {
+"n": "沃卡伊卫士",
+"k": "死亡",
+"a": "VO_BG32_002_Female_Vorkai_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲工兵",
+"k": "攻击",
+"a": "VO_BG32_033_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "贪睡的援护巨龙",
+"k": "攻击",
+"a": "VO_BG33_006_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "奥术火炮手",
+"k": "攻击",
+"a": "VO_BG31_032_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "虔诚的萨特唤魔者",
+"k": "死亡",
+"a": "VO_BG32_010_Male_Satyr_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "怒鳞潜行者",
+"k": "攻击",
+"a": "VO_BG33_022_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "暮光守望巨龙",
 "k": "攻击",
 "a": "VO_BG33_005_Female_Dragon_Attack_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "黑暗炫魔",
+"k": "死亡",
+"a": "VO_BG33_003_Male_Voidwalker_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "全视长者",
@@ -19803,11 +22876,74 @@
 "s": 8
 },
 {
+"n": "暗潮战略专家",
+"k": "攻击",
+"a": "VO_BG31_030_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "虔诚的萨特唤魔者",
+"k": "攻击",
+"a": "VO_BG32_010_Male_Satyr_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "亮喉督军",
+"k": "攻击",
+"a": "VO_BG32_043_X_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "顽砂猎头",
+"k": "攻击",
+"a": "VO_BG31_040_Male_Orc_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "亮喉督军",
+"k": "死亡",
+"a": "VO_BG32_043_X_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "被遗忘者纺织工",
 "k": "攻击",
 "a": "VO_BG34_046_Female_Undead_Attack_01",
 "t": "唉。",
 "s": 8
+},
+{
+"n": "堑壕斗士",
+"k": "攻击",
+"a": "VO_BG34_043_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "赶潮纳迦",
+"k": "攻击",
+"a": "VO_BG35_034_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "海上双雄",
+"k": "死亡",
+"a": "VO_BG27_004_Male_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲新秀",
+"k": "攻击",
+"a": "VO_BG26_028_Female_FireSpirit_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "营火幽影",
@@ -19838,11 +22974,46 @@
 "s": 8
 },
 {
+"n": "被遗忘者纺织工",
+"k": "死亡",
+"a": "VO_BG34_046_Female_Undead_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲劫掠者",
+"k": "死亡",
+"a": "VO_BG34_039_Male_Orc_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "沉没的鼓吹者",
+"k": "攻击",
+"a": "VO_BG34_034_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "深沉的思想者",
+"k": "死亡",
+"a": "VO_BG34_030_Male_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "迷雾幼龙",
 "k": "死亡",
 "a": "VO_BG34_012_Female_Dragon_Death_01",
 "t": "对啊。",
 "s": 8
+},
+{
+"n": "泰凯斯·芬利",
+"k": "死亡",
+"a": "VO_BG33_038_Male_Terran_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "时空扭曲破坏魔",
@@ -19852,6 +23023,13 @@
 "s": 8
 },
 {
+"n": "防腐专家",
+"k": "死亡",
+"a": "VO_BG34_045_Male_Ghoul_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "时空扭曲小号手",
 "k": "死亡",
 "a": "VO_BG26_029_Male_AirElemental_Death_01",
@@ -19859,11 +23037,67 @@
 "s": 8
 },
 {
+"n": "深渊打手",
+"k": "攻击",
+"a": "VO_BG35_035_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "勤劳的水手",
+"k": "死亡",
+"a": "VO_BG34_035_Female_Dwarf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "阿兰纳丝炼金师",
+"k": "攻击",
+"a": "VO_BG34_006_Female_Demon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "英勇的逆袭者",
+"k": "攻击",
+"a": "VO_BG34_000_Female_NightElf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "史前修补匠",
+"k": "攻击",
+"a": "VO_BG34_020_Female_Mechagnome_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "浪荡水手",
 "k": "死亡",
 "a": "VO_BG35_038_X_Vulpera_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "“钓鱼王”纳特·帕格",
+"k": "死亡",
+"a": "VO_BGS_046_Male_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "阿兰纳丝炼金师",
+"k": "死亡",
+"a": "VO_BG34_006_Female_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "营火幽影",
+"k": "攻击",
+"a": "VO_BG33_034_Male_Shadow_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "龙族看护员",
@@ -19885,6 +23119,34 @@
 "a": "VO_BG35_016_Male_Satyr_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "时空扭曲先锋",
+"k": "死亡",
+"a": "VO_BG34_033_Male_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "迷雾幼龙",
+"k": "攻击",
+"a": "VO_BG34_012_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "火炮海盗",
+"k": "攻击",
+"a": "VO_BG34_037_Male_Gnome_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "刺背恶霸",
+"k": "死亡",
+"a": "VO_BG35_043_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "坚定的防御者",
@@ -19922,6 +23184,13 @@
 "s": 7
 },
 {
+"n": "无情的女王护卫",
+"k": "死亡",
+"a": "VO_BG35_036_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "酸雨元素",
 "k": "攻击",
 "a": "VO_BG34_017_Male_Elemental_Attack_01",
@@ -19929,11 +23198,32 @@
 "s": 8
 },
 {
+"n": "乘波骑士",
+"k": "死亡",
+"a": "VO_BG23_007_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "魔网浮灵",
 "k": "攻击",
 "a": "VO_BG35_003_Female_Elemental_Attack_01",
 "t": "好啊。",
 "s": 8
+},
+{
+"n": "废铁枪骑士",
+"k": "死亡",
+"a": "VO_BG34_022_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲新秀",
+"k": "死亡",
+"a": "VO_BG26_028_Female_FireSpirit_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "酸雨元素",
@@ -19957,6 +23247,34 @@
 "s": 7
 },
 {
+"n": "石器时代顽石",
+"k": "攻击",
+"a": "VO_BG34_015_Male_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "海上双雄",
+"k": "攻击",
+"a": "VO_BG27_004_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "通报警告机",
+"k": "死亡",
+"a": "VO_BG35_029_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "勤劳的水手",
+"k": "攻击",
+"a": "VO_BG34_035_Female_Dwarf_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "英勇的逆袭者",
 "k": "死亡",
 "a": "VO_BG34_000_Female_NightElf_Death_01",
@@ -19964,11 +23282,32 @@
 "s": 8
 },
 {
+"n": "狼人高管",
+"k": "死亡",
+"a": "VO_BG34_001_Male_Worgen_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "大地之歌萨满祭司",
+"k": "死亡",
+"a": "VO_BG35_044_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "时空扭曲小鬼渗透者",
 "k": "攻击",
 "a": "VO_BG34_007_Male_Imp_Attack_01",
 "t": "咩哈。",
 "s": 8
+},
+{
+"n": "龙族看护员",
+"k": "攻击",
+"a": "VO_BG35_020_Female_Drakonid_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "神奇的搬运工",
@@ -19985,11 +23324,53 @@
 "s": 8
 },
 {
+"n": "深渊打手",
+"k": "死亡",
+"a": "VO_BG35_035_Male_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "血色幸存飞龙",
+"k": "死亡",
+"a": "VO_BG35_021_Male_Drake_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲小号手",
+"k": "攻击",
+"a": "VO_BG26_029_Male_AirElemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "沉没的鼓吹者",
 "k": "死亡",
 "a": "VO_BG34_034_Female_Naga_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "时空扭曲套索牛仔",
+"k": "死亡",
+"a": "VO_BG34_044_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "孵化研究员",
+"k": "死亡",
+"a": "VO_BG34_011_Male_Dracthyr_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "星际海盗",
+"k": "攻击",
+"a": "VO_BG34_038_Female_Troll_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "野猪人出租司机",
@@ -19999,11 +23380,32 @@
 "s": 8
 },
 {
+"n": "受雇的祭师",
+"k": "攻击",
+"a": "VO_BG35_042_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "附魔哨卫",
 "k": "死亡",
 "a": "VO_BG35_026_Male_Golem_Death_01",
 "t": "A.",
 "s": 8
+},
+{
+"n": "赶潮纳迦",
+"k": "死亡",
+"a": "VO_BG35_034_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "灾变先锋",
+"k": "攻击",
+"a": "VO_BG35_010_Female_Human_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "摄影炸弹",
@@ -20020,6 +23422,13 @@
 "s": 8
 },
 {
+"n": "废铁枪骑士",
+"k": "攻击",
+"a": "VO_BG34_022_Female_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "蓝调海妖",
 "k": "死亡",
 "a": "VO_BG34_032_Female_Naga_Death_01",
@@ -20034,11 +23443,25 @@
 "s": 8
 },
 {
+"n": "鳗缚弓箭手",
+"k": "死亡",
+"a": "VO_BG23_006_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "食力征服者",
 "k": "死亡",
 "a": "VO_BG35_014_Female_Shivarra_Death_01",
 "t": "这啊。",
 "s": 8
+},
+{
+"n": "迷你泽里克",
+"k": "攻击",
+"a": "VO_BG33_036_Male_Ethereal_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "时空扭曲百夫长",
@@ -20069,11 +23492,25 @@
 "s": 8
 },
 {
+"n": "剃刀沼泽舞扇者",
+"k": "死亡",
+"a": "VO_BG34_040_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "赤牙荆棘培育师",
 "k": "攻击",
 "a": "VO_BG35_008_Female_Quilboar_Attack_01",
 "t": "Cl.",
 "s": 8
+},
+{
+"n": "时空扭曲劫掠者",
+"k": "攻击",
+"a": "VO_BG34_039_Male_Orc_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "附魔哨卫",
@@ -20090,6 +23527,13 @@
 "s": 8
 },
 {
+"n": "棘背鼓手",
+"k": "攻击",
+"a": "VO_BG34_041_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "虚空幼犬训练师",
 "k": "死亡",
 "a": "VO_BG35_015_Male_Nathrezim_Death_01",
@@ -20104,11 +23548,25 @@
 "s": 8
 },
 {
+"n": "刺背恶霸",
+"k": "攻击",
+"a": "VO_BG35_043_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "大漩涡涌流纳迦",
 "k": "死亡",
 "a": "VO_BG35_006_Male_Naga_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "时空扭曲实验室助理",
+"k": "死亡",
+"a": "VO_BG35_017_Female_Wyrmtongue_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "魔网浮灵",
@@ -20118,11 +23576,46 @@
 "s": 8
 },
 {
+"n": "受雇的祭师",
+"k": "死亡",
+"a": "VO_BG35_042_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲岩石幼龙",
+"k": "死亡",
+"a": "VO_BG25_038_Female_BronzeDragon_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "大漩涡涌流纳迦",
 "k": "攻击",
 "a": "VO_BG35_006_Male_Naga_Attack_01",
 "t": "哎。",
 "s": 8
+},
+{
+"n": "埃匹希斯卫士",
+"k": "攻击",
+"a": "VO_BG34_021_Male_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "灾变先锋",
+"k": "死亡",
+"a": "VO_BG35_010_Female_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "坚定的防御者",
+"k": "死亡",
+"a": "VO_BG35_011_Female_Orc_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "迷你泽里克",
@@ -20139,11 +23632,60 @@
 "s": 8
 },
 {
+"n": "史前修补匠",
+"k": "死亡",
+"a": "VO_BG34_020_Female_Mechagnome_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "虚空幼犬训练师",
+"k": "攻击",
+"a": "VO_BG35_015_Male_Nathrezim_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "埃匹希斯卫士",
+"k": "死亡",
+"a": "VO_BG34_021_Male_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "“钓鱼王”纳特·帕格",
 "k": "攻击",
 "a": "VO_BGS_046_Male_Human_Attack_01",
 "t": "你好啊。",
 "s": 7
+},
+{
+"n": "龟甲祈唤师",
+"k": "死亡",
+"a": "VO_BG33_033_Female_UndeadTroll_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "赤牙荆棘培育师",
+"k": "死亡",
+"a": "VO_BG35_008_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "泰凯斯·芬利",
+"k": "攻击",
+"a": "VO_BG33_038_Male_Terran_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "狼人高管",
+"k": "攻击",
+"a": "VO_BG34_001_Male_Worgen_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "时空扭曲书画家",
@@ -20167,6 +23709,20 @@
 "s": 8
 },
 {
+"n": "防腐专家",
+"k": "攻击",
+"a": "VO_BG34_045_Male_Ghoul_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "滩头指挥官",
+"k": "攻击",
+"a": "VO_BG23_011_Male_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "林地亵渎者",
 "k": "攻击",
 "a": "VO_BG35_016_Male_Satyr_Attack_01",
@@ -20181,11 +23737,25 @@
 "s": 8
 },
 {
+"n": "蓝调海妖",
+"k": "攻击",
+"a": "VO_BG34_032_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "跳船海盗",
 "k": "死亡",
 "a": "VO_BG35_040_Male_Human_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "剃刀沼泽舞扇者",
+"k": "攻击",
+"a": "VO_BG34_040_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "拉链",
@@ -20216,11 +23786,53 @@
 "s": 8
 },
 {
+"n": "火焰之地的逸火",
+"k": "攻击",
+"a": "VO_BG35_022_Female_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲百夫长",
+"k": "死亡",
+"a": "VO_BG34_013_Male_Drakonid_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲彩鳞龙",
+"k": "攻击",
+"a": "VO_BG34_010_Female_Drake_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "鳗缚弓箭手",
 "k": "攻击",
 "a": "VO_BG23_006_Female_Naga_Attack_01",
 "t": "唱。",
 "s": 8
+},
+{
+"n": "宴会食尸鬼",
+"k": "死亡",
+"a": "VO_BG25_002_Male_Ghoul_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲彩鳞龙",
+"k": "死亡",
+"a": "VO_BG34_010_Female_Drake_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "宴会食尸鬼",
+"k": "攻击",
+"a": "VO_BG25_002_Male_Ghoul_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "棘背鼓手",
@@ -20230,11 +23842,32 @@
 "s": 8
 },
 {
+"n": "石器时代顽石",
+"k": "死亡",
+"a": "VO_BG34_015_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "时空扭曲先锋",
 "k": "攻击",
 "a": "VO_BG34_033_Male_Naga_Attack_01",
 "t": "这。",
 "s": 8
+},
+{
+"n": "孵化研究员",
+"k": "攻击",
+"a": "VO_BG34_011_Male_Dracthyr_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲秘书",
+"k": "死亡",
+"a": "VO_BG34_031_Female_Naga_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "通报警告机",
@@ -20251,11 +23884,32 @@
 "s": 8
 },
 {
+"n": "无情的女王护卫",
+"k": "攻击",
+"a": "VO_BG35_036_Female_Naga_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "无耻的海盗",
 "k": "攻击",
 "a": "VO_BG35_007_Female_Troll_Attack_01",
 "t": "Yeah.",
 "s": 7
+},
+{
+"n": "神奇的搬运工",
+"k": "死亡",
+"a": "VO_BG33_035_Female_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "大地之歌萨满祭司",
+"k": "攻击",
+"a": "VO_BG35_044_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "永恒大亨",
@@ -20272,11 +23926,32 @@
 "s": 8
 },
 {
+"n": "摄影炸弹",
+"k": "死亡",
+"a": "VO_BG34_780_Female_Bombling_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲书画家",
+"k": "死亡",
+"a": "VO_BG34_005_Male_Satyr_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "爆焰灯神",
 "k": "死亡",
 "a": "VO_BG34_016_Female_Djinn_Death_01",
 "t": "是啊。",
 "s": 8
+},
+{
+"n": "化骨亡灵",
+"k": "死亡",
+"a": "VO_BG36_060_Female_Banshee_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "锈水爆破手",
@@ -20300,6 +23975,20 @@
 "s": 8
 },
 {
+"n": "符文奥术师",
+"k": "死亡",
+"a": "VO_BG36_012_Female_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "古老之魂",
+"k": "攻击",
+"a": "VO_BG35_049_Male_Spectre_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "时空扭曲投递员",
 "k": "攻击",
 "a": "VO_BG36_043_Male_NightborneElf_Attack_01",
@@ -20307,11 +23996,53 @@
 "s": 7
 },
 {
+"n": "青铜时光行者",
+"k": "死亡",
+"a": "VO_BG36_016_Male_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "惧之煞",
+"k": "死亡",
+"a": "VO_BG36_111_Male_Sha_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "防御机械体",
+"k": "攻击",
+"a": "VO_BG36_026_Female_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "无羁雷暴",
+"k": "攻击",
+"a": "VO_BG36_022_Male_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "基希克斯",
+"k": "死亡",
+"a": "VO_BG36_002_Male_Goblin_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "囚牢恶霸",
 "k": "攻击",
 "a": "VO_BG36_050_Female_Quilboar_Attack_01",
 "t": "哇。",
 "s": 8
+},
+{
+"n": "骷髅狂射手",
+"k": "死亡",
+"a": "VO_BG35_047_Male_BoneWraith_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "虚悯者",
@@ -20335,6 +24066,13 @@
 "s": 7
 },
 {
+"n": "海上勒索师",
+"k": "死亡",
+"a": "VO_BG36_045_Male_Troll_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "机智的机器人",
 "k": "攻击",
 "a": "VO_BG36_028_Male_Mech_Attack_01",
@@ -20342,11 +24080,60 @@
 "s": 7
 },
 {
+"n": "机智的机器人",
+"k": "死亡",
+"a": "VO_BG36_028_Male_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "警戒的刺鬃野猪人",
+"k": "攻击",
+"a": "VO_BG36_055_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "活体监牢",
+"k": "死亡",
+"a": "VO_BG36_019_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时尚魅影",
+"k": "攻击",
+"a": "VO_BG34_047_Male_Wraith_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲坚忍野猪",
+"k": "死亡",
+"a": "VO_BG36_052_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "狡猾的渗透者",
+"k": "攻击",
+"a": "VO_BG36_054_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "强制躺平怪",
 "k": "攻击",
 "a": "VO_BG36_101_Male_Mindbender_Attack_01",
 "t": "Ha ha!",
 "s": 7
+},
+{
+"n": "时尚魅影",
+"k": "死亡",
+"a": "VO_BG34_047_Male_Wraith_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "复映无人机",
@@ -20370,11 +24157,25 @@
 "s": 7
 },
 {
+"n": "虚悯者",
+"k": "死亡",
+"a": "VO_BG36_098_Female_Mindbender_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "墓地潜伏者",
 "k": "死亡",
 "a": "VO_BG36_057_Male_Geist_Death_01",
 "t": "哎呀。",
 "s": 8
+},
+{
+"n": "观潮元素",
+"k": "攻击",
+"a": "VO_BG36_021_Female_Elemental_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "游荡摧心怪",
@@ -20412,11 +24213,32 @@
 "s": 7
 },
 {
+"n": "圈套陷阱师",
+"k": "死亡",
+"a": "VO_BG36_049_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "缚魂狱卒",
 "k": "死亡",
 "a": "VO_BG36_009_Female_Demon_Death_01",
 "t": "你。",
 "s": 8
+},
+{
+"n": "受雇坐骑",
+"k": "攻击",
+"a": "VO_BG36_013_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "蛊心魔古厄夏",
+"k": "死亡",
+"a": "VO_BG36_097_Male_Mindbender_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "上进的逃兵",
@@ -20426,11 +24248,32 @@
 "s": 7
 },
 {
+"n": "炫彩机器人",
+"k": "攻击",
+"a": "VO_BG36_027_Female_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲坚忍野猪",
+"k": "攻击",
+"a": "VO_BG36_052_Male_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "无羁雷暴",
 "k": "死亡",
 "a": "VO_BG36_022_Male_Elemental_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "机巧发明机",
+"k": "攻击",
+"a": "VO_BG35_027_Female_Mechagnome_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "基希克斯",
@@ -20440,6 +24283,13 @@
 "s": 7
 },
 {
+"n": "沙漠决斗者",
+"k": "死亡",
+"a": "VO_BG35_025_Female_Djinn_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "沟渠守护元素",
 "k": "攻击",
 "a": "VO_BG35_023_Male_Elemental_Attack_01",
@@ -20447,11 +24297,32 @@
 "s": 8
 },
 {
+"n": "越时坐骑",
+"k": "攻击",
+"a": "VO_BG35_018_Male_Drake_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "小巫妖囤积者",
+"k": "死亡",
+"a": "VO_BG36_058_Female_Lichling_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "救援机器人",
 "k": "死亡",
 "a": "VO_BG35_028_Male_Mech_Death_01",
 "t": "嘣嘣嘣嘣。",
 "s": 8
+},
+{
+"n": "复映无人机",
+"k": "攻击",
+"a": "VO_BG36_025_Male_Mech_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "英勇的巢母",
@@ -20480,6 +24351,48 @@
 "a": "VO_BG27_000_Female_Vrykul_Attack_01",
 "t": "啊。",
 "s": 7
+},
+{
+"n": "受雇坐骑",
+"k": "死亡",
+"a": "VO_BG36_013_Female_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "狡猾的渗透者",
+"k": "死亡",
+"a": "VO_BG36_054_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "心灵爆破专家",
+"k": "死亡",
+"a": "VO_BG36_102_Female_Mindbender_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "越时坐骑",
+"k": "死亡",
+"a": "VO_BG35_018_Male_Drake_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "灵巧的逃亡者",
+"k": "攻击",
+"a": "VO_BG36_010_Female_Demon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "机巧发明机",
+"k": "死亡",
+"a": "VO_BG35_027_Female_Mechagnome_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "机警的咒术师",
@@ -20524,6 +24437,27 @@
 "s": 8
 },
 {
+"n": "蚀脑怪",
+"k": "死亡",
+"a": "VO_BG36_099_Male_Mindbender_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "沟渠守护元素",
+"k": "死亡",
+"a": "VO_BG35_023_Male_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "赤红守备巨龙",
+"k": "攻击",
+"a": "VO_BG36_015_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "黑暗傀儡师",
 "k": "攻击",
 "a": "VO_BG36_104_Female_Nraqi_Attack_01",
@@ -20531,11 +24465,32 @@
 "s": 7
 },
 {
+"n": "私家调查员",
+"k": "攻击",
+"a": "VO_BG36_046_Female_Human_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "恩拉其工兵",
 "k": "攻击",
 "a": "VO_BG36_103_Male_Nraqi_Attack_01",
 "t": "Nice.",
 "s": 7
+},
+{
+"n": "青铜时光行者",
+"k": "攻击",
+"a": "VO_BG36_016_Male_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "飘荡灯神",
+"k": "攻击",
+"a": "VO_BG36_018_Female_Djinni_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "希望信使",
@@ -20559,11 +24514,25 @@
 "s": 8
 },
 {
+"n": "机警的咒术师",
+"k": "死亡",
+"a": "VO_BG36_038_Female_Naga_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "整蛊灶火",
 "k": "死亡",
 "a": "VO_BG36_020_Male_Elemental_Death_01",
 "t": "No.",
 "s": 8
+},
+{
+"n": "防御机械体",
+"k": "死亡",
+"a": "VO_BG36_026_Female_Mech_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "惧之煞",
@@ -20580,11 +24549,81 @@
 "s": 7
 },
 {
+"n": "时空扭曲投递员",
+"k": "死亡",
+"a": "VO_BG36_043_Male_NightborneElf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "丧钟死灵",
+"k": "死亡",
+"a": "VO_BG36_059_Female_Forsaken_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "私家调查员",
+"k": "死亡",
+"a": "VO_BG36_046_Female_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "天诞逃生飞龙",
+"k": "死亡",
+"a": "VO_BG36_011_Male_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "被缚的影魔",
+"k": "攻击",
+"a": "VO_BG36_061_Male_Shade_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "得胜的地卜术师",
+"k": "死亡",
+"a": "VO_BG36_051_Male_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "时空扭曲梦魇",
+"k": "死亡",
+"a": "VO_BG26_055_Male_Shade_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "符文奥术师",
+"k": "攻击",
+"a": "VO_BG36_012_Female_Dragon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "灵巧的逃亡者",
+"k": "死亡",
+"a": "VO_BG36_010_Female_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "迷诱咒术师",
 "k": "攻击",
 "a": "VO_BG36_001_Female_HighElf_Attack_01",
 "t": "Ha ha!",
 "s": 7
+},
+{
+"n": "天诞逃生飞龙",
+"k": "攻击",
+"a": "VO_BG36_011_Male_Dragon_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "逃窜的纳迦",
@@ -20601,6 +24640,13 @@
 "s": 8
 },
 {
+"n": "恶魔干扰者",
+"k": "死亡",
+"a": "VO_BG36_007_Male_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "救援机器人",
 "k": "攻击",
 "a": "VO_BG35_028_Male_Mech_Attack_01",
@@ -20608,11 +24654,39 @@
 "s": 7
 },
 {
+"n": "时空扭曲梦魇",
+"k": "攻击",
+"a": "VO_BG26_055_Male_Shade_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "墓地潜伏者",
+"k": "攻击",
+"a": "VO_BG36_057_Male_Geist_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "观潮元素",
+"k": "死亡",
+"a": "VO_BG36_021_Female_Elemental_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "小巫妖囤积者",
 "k": "攻击",
 "a": "VO_BG36_058_Female_Lichling_Attack_01",
 "t": "Yeah.",
 "s": 7
+},
+{
+"n": "尘骨毁灭者",
+"k": "死亡",
+"a": "VO_BG35_046_Female_Skeleton_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "残忍的精神鞭笞者",
@@ -20636,6 +24710,34 @@
 "s": 7
 },
 {
+"n": "囚牢恶霸",
+"k": "死亡",
+"a": "VO_BG36_050_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "受困的钟舌恶魔",
+"k": "攻击",
+"a": "VO_BG36_008_Male_Demon_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "预言者阿菲拉斯",
+"k": "死亡",
+"a": "VO_BG36_105_Male_Nraqi_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "骷髅狂射手",
+"k": "攻击",
+"a": "VO_BG35_047_Male_BoneWraith_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "海上勒索师",
 "k": "攻击",
 "a": "VO_BG36_045_Male_Troll_Attack_01",
@@ -20643,11 +24745,32 @@
 "s": 7
 },
 {
+"n": "藤语野猪人",
+"k": "死亡",
+"a": "VO_BG35_045_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "火花破坏机",
+"k": "攻击",
+"a": "VO_BG36_024_Female_Mech_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "鬼影幻术师",
 "k": "攻击",
 "a": "VO_BG36_006_Male_Demon_Attack_01",
 "t": "哎。",
 "s": 8
+},
+{
+"n": "残忍的精神鞭笞者",
+"k": "死亡",
+"a": "VO_BG36_108_Female_Nraqi_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "铐住的哗变者",
@@ -20671,6 +24794,41 @@
 "s": 8
 },
 {
+"n": "老牌恶匪",
+"k": "攻击",
+"a": "VO_BG36_053_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "黑暗傀儡师",
+"k": "死亡",
+"a": "VO_BG36_104_Female_Nraqi_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "强制躺平怪",
+"k": "死亡",
+"a": "VO_BG36_101_Male_Mindbender_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "死海破坏者",
+"k": "攻击",
+"a": "VO_BG35_041_Male_Dwarf_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "受困的钟舌恶魔",
+"k": "死亡",
+"a": "VO_BG36_008_Male_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "整蛊灶火",
 "k": "攻击",
 "a": "VO_BG36_020_Male_Elemental_Attack_01",
@@ -20685,6 +24843,13 @@
 "s": 8
 },
 {
+"n": "锈水爆破手",
+"k": "死亡",
+"a": "VO_BG36_042_Female_Goblin_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "迷诱咒术师",
 "k": "死亡",
 "a": "VO_BG36_001_Female_HighElf_Death_01",
@@ -20692,11 +24857,46 @@
 "s": 8
 },
 {
+"n": "老牌恶匪",
+"k": "死亡",
+"a": "VO_BG36_053_Female_Quilboar_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "死海破坏者",
+"k": "死亡",
+"a": "VO_BG35_041_Male_Dwarf_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "飘荡灯神",
 "k": "死亡",
 "a": "VO_BG36_018_Female_Djinni_Death_01",
 "t": "No.",
 "s": 8
+},
+{
+"n": "英勇的巢母",
+"k": "死亡",
+"a": "VO_BG35_002_Female_Dragon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "活体监牢",
+"k": "攻击",
+"a": "VO_BG36_019_Male_Elemental_Attack_01",
+"t": "",
+"s": 9
+},
+{
+"n": "机智的船难海盗",
+"k": "死亡",
+"a": "VO_BG35_039_Female_Goblin_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "逃窜的纳迦",
@@ -20713,11 +24913,53 @@
 "s": 8
 },
 {
+"n": "克拉西斯破坏者",
+"k": "死亡",
+"a": "VO_BG36_107_Male_Nraqi_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "游荡摧心怪",
+"k": "死亡",
+"a": "VO_BG36_100_Female_Mindbender_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "艾瑞达逃脱大师",
+"k": "死亡",
+"a": "VO_BG36_005_Male_Demon_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "圈套陷阱师",
+"k": "攻击",
+"a": "VO_BG36_049_Female_Quilboar_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "鬼影幻术师",
 "k": "死亡",
 "a": "VO_BG36_006_Male_Demon_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "恩拉其工兵",
+"k": "死亡",
+"a": "VO_BG36_103_Male_Nraqi_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "铐住的哗变者",
+"k": "死亡",
+"a": "VO_BG36_047_Female_Dwarf_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "疑之影",
@@ -20732,6 +24974,13 @@
 "a": "VO_BG36_102_Female_Mindbender_Attack_01",
 "t": "嘿呀！",
 "s": 7
+},
+{
+"n": "火花破坏机",
+"k": "死亡",
+"a": "VO_BG36_024_Female_Mech_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "人气选手",
@@ -20788,6 +25037,13 @@
 "a": "VO_CFM_816_Male_Vermin_Attack_01",
 "t": "胡萝卜蘸。",
 "s": 8
+},
+{
+"n": "兔妖教头",
+"k": "死亡",
+"a": "VO_CFM_816_Male_Vermin_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "制毒师",
@@ -20861,6 +25117,13 @@
 },
 {
 "n": "卡德加",
+"k": "死亡",
+"a": "VO_DAL_575_Male_Human_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "卡德加",
 "k": "其他",
 "a": "VO_DAL_575_Male_Human_Trigger-Medivh_01",
 "t": "我曾击败过你老师，我还可以再来一次。",
@@ -20902,6 +25165,13 @@
 "s": 8
 },
 {
+"n": "吵吵模组",
+"k": "死亡",
+"a": "VO_BOT_911_Male_Mech_Death_02",
+"t": "",
+"s": 9
+},
+{
 "n": "吵吵机器人",
 "k": "死亡",
 "a": "VO_GVG_085_Death_03",
@@ -20928,6 +25198,13 @@
 "a": "VO_TID_713_Female_Elemental_Attack_01",
 "t": "不太尖了。",
 "s": 8
+},
+{
+"n": "可爱泡泡",
+"k": "死亡",
+"a": "VO_TID_713_Female_Elemental_Death_02",
+"t": "",
+"s": 9
 },
 {
 "n": "回收机器人",
@@ -20965,6 +25242,13 @@
 "s": 8
 },
 {
+"n": "哀嚎的女妖",
+"k": "攻击",
+"a": "VO_RLK_957_Female_Banshee_Attack_01",
+"t": "",
+"s": 9
+},
+{
 "n": "噬魂者",
 "k": "登场",
 "a": "VO_RLK_538_Male_Undead_Play_01",
@@ -20991,6 +25275,13 @@
 "a": "VO_RLK_538_Male_Undead_Death_01",
 "t": "啊。",
 "s": 8
+},
+{
+"n": "噬魂者",
+"k": "死亡",
+"a": "VO_RLK_538_Male_Undead_Death_02",
+"t": "",
+"s": 9
 },
 {
 "n": "噬魂者",
@@ -21092,6 +25383,13 @@
 },
 {
 "n": "天灾巨魔",
+"k": "死亡",
+"a": "VO_RLK_912_Female_TrollDrakkari_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "天灾巨魔",
 "k": "攻击",
 "a": "VO_RLK_912_Female_TrollDrakkari_Attack_01",
 "t": "任务还没完呢？",
@@ -21133,6 +25431,13 @@
 "s": 8
 },
 {
+"n": "始祖龟执盾者",
+"k": "死亡",
+"a": "VO_UNG_037_Female_Tortollan_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "安保巡游者",
 "k": "登场",
 "a": "VO_BOT_218_Female_Mech_Play_04",
@@ -21168,11 +25473,25 @@
 "s": 8
 },
 {
+"n": "小鬼首领",
+"k": "死亡",
+"a": "VO_BRM_006_Death_03",
+"t": "",
+"s": 9
+},
+{
 "n": "展览馆法师",
 "k": "登场",
 "a": "VO_KAR_702_Male_Goblin_Play_01",
 "t": "现在让我来表演下一个节目。",
 "s": 8
+},
+{
+"n": "展览馆法师",
+"k": "死亡",
+"a": "VO_KAR_702_Male_Goblin_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "展览馆法师",
@@ -21245,6 +25564,13 @@
 "s": 8
 },
 {
+"n": "慈祥的外婆",
+"k": "死亡",
+"a": "VO_KAR_005_Female_BigBadWolf_Death_03",
+"t": "",
+"s": 9
+},
+{
 "n": "战争机兵",
 "k": "登场",
 "a": "VO_BOT_563_Male_Mech_Play_01",
@@ -21271,6 +25597,13 @@
 "a": "VO_EX1_185_Male_Pitlord_Play_01",
 "t": "来和我打一架。",
 "s": 8
+},
+{
+"n": "攻城恶魔",
+"k": "死亡",
+"a": "VO_EX1_185_Male_Pitlord_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "攻城恶魔",
@@ -21336,11 +25669,25 @@
 "s": 8
 },
 {
+"n": "星元自动机",
+"k": "死亡",
+"a": "VO_TTN_401_Nonbinary_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "格斗陪练师",
 "k": "登场",
 "a": "VO_AT_069_PLAY_01",
 "t": "熟能生巧，勤能补拙。",
 "s": 8
+},
+{
+"n": "格斗陪练师",
+"k": "死亡",
+"a": "VO_AT_069_DEATH_03",
+"t": "",
+"s": 9
 },
 {
 "n": "格斗陪练师",
@@ -21364,11 +25711,25 @@
 "s": 8
 },
 {
+"n": "死神4000型",
+"k": "死亡",
+"a": "VO_GVG_113_Death_03",
+"t": "",
+"s": 9
+},
+{
 "n": "波戈蒙斯塔",
 "k": "登场",
 "a": "VO_OG_300_Male_Monster_Play_01",
 "t": "如此美味。",
 "s": 8
+},
+{
+"n": "波戈蒙斯塔",
+"k": "死亡",
+"a": "VO_OG_300_Male_Monster_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "波戈蒙斯塔",
@@ -21428,10 +25789,24 @@
 },
 {
 "n": "漂浮观察者",
+"k": "死亡",
+"a": "VO_GVG_100_Death_04",
+"t": "",
+"s": 9
+},
+{
+"n": "漂浮观察者",
 "k": "其他",
 "a": "VO_GVG_100_Trigger_03",
 "t": "是的。",
 "s": 8
+},
+{
+"n": "漂浮观察者",
+"k": "攻击",
+"a": "VO_GVG_100_Attack_02",
+"t": "",
+"s": 9
 },
 {
 "n": "火圈鬼母",
@@ -21439,6 +25814,13 @@
 "a": "VO_DMF_533_Female_ImpMother_Play_01",
 "t": "看他们能不能跳过这个死亡火圈。",
 "s": 8
+},
+{
+"n": "火圈鬼母",
+"k": "死亡",
+"a": "VO_DMF_533_Female_ImpMother_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "火圈鬼母",
@@ -21477,6 +25859,13 @@
 },
 {
 "n": "爆爆机器人",
+"k": "死亡",
+"a": "VO_BOT_606_Female_Mech_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "爆爆机器人",
 "k": "攻击",
 "a": "VO_BOT_606_Female_Mech_Attack_01",
 "t": "瞄准发射。",
@@ -21495,6 +25884,13 @@
 "a": "VO_GVG_021_Attack_02",
 "t": "渺小的凡人。",
 "s": 8
+},
+{
+"n": "玛尔加尼斯",
+"k": "死亡",
+"a": "VO_GVG_021_Death_04",
+"t": "",
+"s": 9
 },
 {
 "n": "瑞文戴尔男爵",
@@ -21525,6 +25921,13 @@
 "s": 8
 },
 {
+"n": "疯狂的炼金师",
+"k": "死亡",
+"a": "VO_EX1_059_Death_03",
+"t": "",
+"s": 9
+},
+{
 "n": "皮普·急智",
 "k": "登场",
 "a": "VO_EX1_finkle_Play_01",
@@ -21551,6 +25954,13 @@
 "a": "VO_LOE_012_Play_01",
 "t": "谢谢你的遗产！",
 "s": 8
+},
+{
+"n": "盗墓匪贼",
+"k": "死亡",
+"a": "VO_LOE_012_Death_03",
+"t": "",
+"s": 9
 },
 {
 "n": "盗墓匪贼",
@@ -21616,6 +26026,13 @@
 "s": 8
 },
 {
+"n": "石拳食人魔",
+"k": "死亡",
+"a": "VO_CS2_200_Death_03",
+"t": "",
+"s": 9
+},
+{
 "n": "神话观测者",
 "k": "登场",
 "a": "VO_TTN_078_Male_Mogu_Play_01",
@@ -21670,6 +26087,13 @@
 "a": "VO_LOOT_013_Male_Demon_Attack_04",
 "t": "别告诉我该怎么做。",
 "s": 8
+},
+{
+"n": "粗俗的矮劣魔",
+"k": "死亡",
+"a": "VO_LOOT_013_Male_Demon_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "粗俗的矮劣魔",
@@ -21728,11 +26152,32 @@
 "s": 8
 },
 {
+"n": "自爆憎恶",
+"k": "死亡",
+"a": "VO_ICC_099_Male_Abomination_Death_02",
+"t": "",
+"s": 9
+},
+{
 "n": "荆棘帮马仔",
 "k": "登场",
 "a": "VO_DAL_743t_Male_Murloc_Play_01",
 "t": "不要去。",
 "s": 8
+},
+{
+"n": "荆棘帮马仔",
+"k": "死亡",
+"a": "VO_DAL_743t_Male_Murloc_Death_02",
+"t": "",
+"s": 9
+},
+{
+"n": "荆棘帮马仔",
+"k": "攻击",
+"a": "VO_DAL_743t_Male_Murloc_Attack_01",
+"t": "",
+"s": 9
 },
 {
 "n": "范达尔·鹿盔",
@@ -21754,6 +26199,13 @@
 "a": "VO_OG_044_Male_Night Elf_Attack_02",
 "t": "灰飞烟灭。",
 "s": 8
+},
+{
+"n": "范达尔·鹿盔",
+"k": "死亡",
+"a": "VO_OG_044_Male_Night Elf_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "虚空领主",
@@ -21791,6 +26243,13 @@
 "s": 8
 },
 {
+"n": "虚空行者",
+"k": "死亡",
+"a": "VO_CS2_065_Death_03",
+"t": "",
+"s": 9
+},
+{
 "n": "被背小鬼",
 "k": "登场",
 "a": "VO_AV_309_Male_Imp_Play_01",
@@ -21805,11 +26264,25 @@
 "s": 8
 },
 {
+"n": "被背小鬼",
+"k": "死亡",
+"a": "VO_AV_309_Male_Imp_Death_01",
+"t": "",
+"s": 9
+},
+{
 "n": "警卫机器人",
 "k": "攻击",
 "a": "VO_BOT_218t_Male_Mech_Attack_01",
 "t": "周三。出手。",
 "s": 8
+},
+{
+"n": "警卫机器人",
+"k": "死亡",
+"a": "VO_BOT_218t_Male_Mech_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "被禁锢的矮劣魔",
@@ -21845,6 +26318,13 @@
 "a": "VO_BAR_073_Female_Orc_Play_01",
 "t": "长剑盾牌还是斧子你要什么？",
 "s": 8
+},
+{
+"n": "贫瘠之地铁匠",
+"k": "死亡",
+"a": "VO_BAR_073_Female_Orc_Death_01",
+"t": "",
+"s": 9
 },
 {
 "n": "贫瘠之地铁匠",
@@ -21995,6 +26475,13 @@
 },
 {
 "n": "阿彻鲁斯老兵",
+"k": "死亡",
+"a": "VO_ICC_092_Female_BloodElf_Death_01",
+"t": "",
+"s": 9
+},
+{
+"n": "阿彻鲁斯老兵",
 "k": "攻击",
 "a": "VO_ICC_092_Female_BloodElf_Attack_02",
 "t": "忏悔吧。",
@@ -22083,5 +26570,12 @@
 "a": "VO_DRG_235_Female_Forsaken_Death_01",
 "t": "再换个坐骑？",
 "s": 8
+},
+{
+"n": "龙骑士塔瑞萨",
+"k": "死亡",
+"a": "VO_DRG_235_Female_Forsaken_Death_02",
+"t": "",
+"s": 9
 }
 ]

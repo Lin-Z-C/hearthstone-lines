@@ -37,3 +37,11 @@ for (const [q, expect] of cases) {
     console.log('    ', Math.round(h.s * 100) + '%', '|', it.t.replace(/\n/g, ' ').slice(0, 26), '|', it.n, '|', it.k, '|', it.a ? '▶' + it.a.slice(0, 34) : '(无音频)');
   });
 }
+
+// 角色 / 卡牌名检索：精确名字应直接展开该角色的全部台词（含仅音效条目）
+for (const q of ['哈斯·石酒', '调酒师鲍勃', '烈火飞鱼', '鱼人招潮者', '雷诺·杰克逊']) {
+  const r = S.query(idx, q);
+  const top = r.roles[0];
+  const ok = top && top.n === q && top.ex && top.c > 0 && top.items.length >= top.c;
+  console.log(`${ok ? 'OK ' : 'BAD'} [名字] ${q} → ${top ? top.n + '（' + top.c + ' 条，' + top.items.filter(i => !idx.items[i].t).length + ' 条仅音效）' : '无'}`);
+}

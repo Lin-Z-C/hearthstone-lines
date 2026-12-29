@@ -68,11 +68,32 @@
     }
     litOffsets[n] = lpos;
     pyOffsets[n] = ppos;
+
+    // 角色 / 卡牌名索引：搜名字时把该名字下的全部台词（含无文本的吼叫音）都列出来
+    var nameMap = new Map();
+    for (var q = 0; q < n; q++) {
+      var nm = src[q][1];
+      if (!nm || !CJK_RE.test(nm)) continue;
+      var nk = normalize(nm);
+      if (nk.length < 2) continue;
+      var rec = nameMap.get(nk);
+      if (!rec) nameMap.set(nk, rec = { n: nm, k: nk, items: [] });
+      rec.items.push(q);
+    }
+    var names = [];
+    nameMap.forEach(function (v) {
+      var sy = toSyllables(v.k, pyMap);
+      v.py = sy.join(' ');
+      v.pl = sy.length;
+      names.push(v);
+    });
+
     return {
       items: items, pyMap: pyMap, meta: data.meta || {},
       litBlob: litParts.join('\u0001') + '\u0001',
       pyBlob: pyParts.join('\u0002') + '\u0002',
       litOffsets: litOffsets, pyOffsets: pyOffsets,
+      names: names,
       cntL: new Uint16Array(n), cntP: new Uint16Array(n),
       best: new Float64Array(n), seen: new Int32Array(n), seenId: 0,
       hasPy: !!(pyArr && pyArr.length)
@@ -105,9 +126,45 @@
     }
   }
 
+  /* 按「角色 / 卡牌名」匹配：查询本身是名字、名字包含查询、查询包含名字、或同音拼音
+     （比如搜「雷诺」「雷诺·杰克逊」「鱼人招潮者」或打错字）。 */
+  function findRoles(idx, qn, syl) {
+    if (qn.length < 2 || !idx.names || !idx.names.length) return [];
+    var joined = (syl && syl.length) ? syl.join(' ') : '';
+    var qp = joined ? (' ' + joined + ' ') : '';
+    var out = [];
+    for (var x = 0; x < idx.names.length; x++) {
+      var nm = idx.names[x], k = nm.k, s = 0, trust = 0;
+      if (k === qn) { s = 1; trust = 3; }
+      else if (qn.indexOf(k) !== -1) { s = 0.97; trust = 2; }
+      else if (k.indexOf(qn) !== -1) { s = 0.88 + 0.07 * (qn.length / k.length); trust = 2; }
+      else if (qp && nm.py) {
+        var np = ' ' + nm.py + ' ';
+        if (np === qp) { s = 0.96; trust = 1; }
+        else if (np.indexOf(qp) !== -1) { s = 0.86 + 0.07 * (syl.length / nm.pl); trust = 1; }
+        else if (qp.indexOf(np) !== -1) { s = 0.92; trust = 1; }
+      }
+      if (s > 0) {
+        // 计数时去重：同一句简繁/版本重复的趣闻只算一条，吼叫音按各自音频算
+        var seen = {}, cnt = 0;
+        for (var y = 0; y < nm.items.length; y++) {
+          var itx = idx.items[nm.items[y]];
+          var ky = itx.t ? ('t|' + itx.k + '|' + itx.m) : ('a|' + itx.a);
+          if (seen[ky]) continue;
+          seen[ky] = 1; cnt++;
+        }
+        out.push({ n: nm.n, k: k, c: cnt, items: nm.items, s: s, ex: trust === 3 });
+      }
+    }
+    out.sort(function (a, b) {
+      return b.s - a.s || a.k.length - b.k.length || b.c - a.c || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
+    });
+    return out;
+  }
+
   function query(idx, raw) {
     var qn = normalize(raw);
-    if (!qn) return { qn: '', hits: [] };
+    if (!qn) return { qn: '', hits: [], roles: [] };
     var items = idx.items;
     var syl = toSyllables(qn, idx.pyMap);
     var cntL = idx.cntL, cntP = idx.cntP, best = idx.best;
@@ -187,13 +244,14 @@
       best[ii] = 0;
     }
     out.sort(function (p1, p2) { return p2.s - p1.s || p1.m - p2.m || p1.i - p2.i; });
-    return { qn: qn, hits: out.slice(0, 8) };
+    return { qn: qn, hits: out.slice(0, 8), roles: findRoles(idx, qn, syl) };
   }
 
   var api = {
     normalize: normalize,
     toSyllables: toSyllables,
     buildIndex: buildIndex,
+    findRoles: findRoles,
     query: query,
     HIT_THRESHOLD: HIT_THRESHOLD,
     MAYBE_THRESHOLD: MAYBE_THRESHOLD
@@ -205,7 +263,7 @@
   if (typeof document === 'undefined') return;
 
   /* ================= UI ================= */
-  var EXAMPLES = ['面对加拉克苏斯吧', '让火焰净化一切', '打得不错', '拉格纳罗斯', '我是火车王', 'Lok\'tar'];
+  var EXAMPLES = ['面对加拉克苏斯吧', '让火焰净化一切', '打得不错', '拉格纳罗斯', '我是火车王', 'Lok\'tar', '哈斯·石酒'];
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -232,6 +290,7 @@
     var $verdictText = document.getElementById('verdictText');
     var $list = document.getElementById('list');
     var $examples = document.getElementById('examples');
+    var $roles = document.getElementById('roles');
     var $stats = document.getElementById('stats');
 
     if ($loading) $loading.hidden = true;
@@ -253,6 +312,111 @@
       $examples.appendChild(b);
     });
 
+    var ROLE_LINES_FIRST = 12;
+
+    /* 角色卡块里的台词按类型排序：登场 → 攻击 → 死亡 → 闲聊，卡牌趣闻放最后 */
+    var KIND_ORDER = ['游戏开始', '选择英雄', '开场白', '问候', '登场', '选中', '招揽随从', '招募', '升级酒馆', '冻结', '出售', '三连', '攻击', '英雄技能', '战斗开始', '进入战斗', '战斗胜利', '战斗失利', '战斗返回酒馆', '淘汰', '第八名', '吃鸡', '胜利', '失败', '称赞', '感谢', '抱歉', '威胁', '失误', '惊叹', '认输', '闲聊', '回应', '表情'];
+    function kindRank(k) {
+      if (!k) return 70;
+      if (k === '卡牌趣闻') return 99;
+      if (k === '其他' || k === '杂项') return 90;
+      for (var x = 0; x < KIND_ORDER.length; x++) if (k.indexOf(KIND_ORDER[x]) === 0) return x;
+      return 60;
+    }
+
+    function makePlay(it) {
+      var btn = el('button', 'play');
+      btn.type = 'button';
+      btn.title = '播放语音';
+      btn.setAttribute('aria-label', '播放语音');
+      btn.innerHTML = ICON_PLAY + ICON_PAUSE;
+      btn.addEventListener('click', function () { togglePlay(btn, it); });
+      return btn;
+    }
+
+    function roleRow(it) {
+      var li = el('li', 'rline');
+      if (it.k) li.appendChild(el('span', 'rkind', it.k));
+      li.appendChild(el('span', 'rtext' + (it.t ? '' : ' note'), it.t || '（仅音效）'));
+      if (it.a) li.appendChild(makePlay(it));
+      return li;
+    }
+
+    function buildRoleCard(role, shown) {
+      var card = el('div', 'role-card');
+      var head = el('div', 'role-head');
+      head.appendChild(el('span', 'role-name', role.n));
+      head.appendChild(el('span', 'role-sub', '共 ' + role.c + ' 条台词'));
+      card.appendChild(head);
+      var ul = el('ul', 'role-lines');
+      card.appendChild(ul);
+      var order = role.items.slice().sort(function (a, b) {
+        var r = kindRank(idx.items[a].k) - kindRank(idx.items[b].k);
+        return r || (a - b);
+      });
+      var rows = [], seenT = {};
+      for (var oi = 0; oi < order.length; oi++) {
+        var cand = idx.items[order[oi]];
+        if (cand.t) {
+          var tk = cand.k + '|' + cand.m;
+          if (seenT[tk]) continue;
+          seenT[tk] = 1;
+        }
+        rows.push(cand);
+      }
+      var rendered = 0;
+      function append(count) {
+        var end = Math.min(rows.length, rendered + count);
+        for (var x = rendered; x < end; x++) {
+          shown.push(rows[x]);
+          ul.appendChild(roleRow(rows[x]));
+        }
+        rendered = end;
+      }
+      append(ROLE_LINES_FIRST);
+      if (rows.length > rendered) {
+        var more = el('button', 'role-more', '展开全部 ' + rows.length + ' 条');
+        more.type = 'button';
+        more.addEventListener('click', function () {
+          append(order.length);
+          if (more.parentNode) more.parentNode.removeChild(more);
+        });
+        card.appendChild(more);
+      }
+      return card;
+    }
+
+    /* 搜到角色 / 卡牌名时：名字完全对得上的直接展开它的台词；其余名字做成可点的标签 */
+    function renderRoles(roles, shown) {
+      if (!$roles) return;
+      $roles.textContent = '';
+      if (!roles.length) { $roles.hidden = true; return; }
+      $roles.hidden = false;
+      var main = [], rest = [];
+      for (var x = 0; x < roles.length; x++) (roles[x].s >= 0.95 ? main : rest).push(roles[x]);
+      if (main.length > 3) { rest = main.slice(3).concat(rest); main = main.slice(0, 3); }
+      var chips = main.length ? rest : roles;
+      $roles.appendChild(el('div', 'roles-head', main.length ? '角色 / 卡牌' : '按角色 / 卡牌名匹配到以下台词（点名字查看对应角色）'));
+      if (chips.length) {
+        var box = el('div', 'role-chips');
+        if (main.length) box.appendChild(el('span', 'role-chiplabel', '其它相关：'));
+        var cap = main.length ? 16 : 24;
+        chips.slice(0, cap).forEach(function (r) {
+          var b = el('button', 'chip role-chip', r.n + '（' + r.c + '）');
+          b.type = 'button';
+          b.addEventListener('click', function () {
+            $q.value = r.n;
+            run();
+            $q.focus();
+          });
+          box.appendChild(b);
+        });
+        if (chips.length > cap) box.appendChild(el('span', 'role-chiplabel', '等 ' + chips.length + ' 个'));
+        $roles.appendChild(box);
+      }
+      main.forEach(function (r) { $roles.appendChild(buildRoleCard(r, shown)); });
+    }
+
     function render() {
       var res = query(idx, $q.value);
       $list.textContent = '';
@@ -262,11 +426,16 @@
       if (!res.qn) {
         $hint.hidden = false;
         $verdict.hidden = true;
+        if ($roles) $roles.hidden = true;
         return;
       }
       $hint.hidden = true;
       $verdict.hidden = false;
       $verdict.className = 'verdict';
+
+      var shown = [];
+      var roles = res.roles || [];
+      renderRoles(roles, shown);
 
       var hits = res.hits;
       var top = hits.length ? hits[0].s : 0;
@@ -281,23 +450,37 @@
         showN = Math.max(1, Math.min(strong, 6));
       } else if (top >= MAYBE_THRESHOLD) {
         tier = 'maybe';
-        verdictText = '没找到完全吻合的，以下是疑似台词（按相似度排序）';
+        verdictText = roles.length
+          ? '台词文本没有完全吻合的；上面按名字匹配到角色 / 卡牌，下面是文字接近的台词'
+          : '没找到完全吻合的，以下是疑似台词（按相似度排序）';
         showN = hits.length;
+      } else if (roles.length) {
+        // 台词文本没找到，但名字对上了：角色卡块已经是答案，不再显示「未找到」
+        verdictText = '';
+        showN = 0;
       } else {
         tier = 'none';
         verdictText = hits.length ? '未找到匹配的台词 —— 下面是库里最接近的几条，仅供参考' : '未找到匹配的台词';
         showN = Math.min(hits.length, 3);
       }
+
+      if (showN === 0 && roles.length) {
+        // 仅按名字匹配：角色卡块（#roles）已说明结果，隐藏台词区的 verdict
+        $verdict.hidden = true;
+        prefetchAudio(shown);
+        return;
+      }
+      $verdict.hidden = false;
       $verdict.classList.add(tier);
       $verdictText.textContent = verdictText;
 
       if (!hits.length) {
-        var empty = el('div', 'empty', '换个说法试试：只打记得的那几个字，或者只打你念得出来的音。');
+        var empty = el('div', 'empty', '换个说法试试：只打记得的那几个字，或者只打你念得出来的音；也可以直接输入角色或卡牌的名字，查看它的全部台词。');
         $list.appendChild(empty);
+        prefetchAudio(shown);
         return;
       }
 
-      var shown = [];
       for (var j = 0; j < showN; j++) {
         var h = hits[j];
         var it = idx.items[h.i];
@@ -312,17 +495,7 @@
         var body = el('div', 'body');
         var lineRow = el('div', 'line-row');
         lineRow.appendChild(el('p', 'line', it.t));
-        if (it.a) {
-          var playBtn = el('button', 'play');
-          playBtn.type = 'button';
-          playBtn.title = '播放语音';
-          playBtn.setAttribute('aria-label', '播放语音');
-          playBtn.innerHTML = ICON_PLAY + ICON_PAUSE;
-          (function (b, item) {
-            b.addEventListener('click', function () { togglePlay(b, item); });
-          })(playBtn, it);
-          lineRow.appendChild(playBtn);
-        }
+        if (it.a) lineRow.appendChild(makePlay(it));
         body.appendChild(lineRow);
 
         var metaRow = el('div', 'meta');

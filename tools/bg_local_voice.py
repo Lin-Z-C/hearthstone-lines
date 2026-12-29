@@ -533,11 +533,15 @@ def cmd_finalize():
         else:
             t = (asr.get(x["c"]) or "").strip(); src = 8
         if not t:
+            # 没有语音文本（死亡 / 攻击时的吼叫等）：仍保留为「仅音效」条目，
+            # 挂在对应角色名下，按角色名搜索时可以看到并播放
+            out.append({"n": x["n"], "k": x["k"], "a": x["c"], "t": "", "s": 9})
             continue
         t = re.sub(r"\s+", " ", t).strip()
         # 去掉首尾多余标点（保留句尾）
         t = t.strip(" -—")
         if not t:
+            out.append({"n": x["n"], "k": x["k"], "a": x["c"], "t": "", "s": 9})
             continue
         out.append({"n": x["n"], "k": x["k"], "a": x["c"], "t": t, "s": src})
     json.dump(out, open(FINAL_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
